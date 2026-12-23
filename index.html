@@ -291,6 +291,9 @@
   .pointer-events-none {
     pointer-events: none;
   }
+  .collapse {
+    visibility: collapse;
+  }
   .absolute {
     position: absolute;
   }
@@ -336,11 +339,17 @@
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
   .mr-0\.5 {
     margin-right: calc(var(--spacing) * 0.5);
   }
   .mr-1 {
     margin-right: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
   }
   .block {
     display: block;
@@ -359,6 +368,9 @@
   }
   .inline-flex {
     display: inline-flex;
+  }
+  .list-item {
+    display: list-item;
   }
   .table {
     display: table;
@@ -438,6 +450,9 @@
   .cursor-pointer {
     cursor: pointer;
   }
+  .resize {
+    resize: both;
+  }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -467,6 +482,9 @@
   }
   .justify-center {
     justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
   }
   .gap-1 {
     gap: var(--spacing);
@@ -521,9 +539,6 @@
   }
   .gap-x-4 {
     column-gap: calc(var(--spacing) * 4);
-  }
-  .gap-y-0\.5 {
-    row-gap: calc(var(--spacing) * 0.5);
   }
   .gap-y-1 {
     row-gap: var(--spacing);
@@ -746,6 +761,9 @@
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
   .leading-relaxed {
     --tw-leading: var(--leading-relaxed);
     line-height: var(--leading-relaxed);
@@ -810,6 +828,10 @@
   .accent-\[var\(--primary\)\] {
     accent-color: var(--primary);
   }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .shadow-sm {
     --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -818,8 +840,23 @@
     --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .grayscale {
+    --tw-grayscale: grayscale(100%);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .filter {
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
   .backdrop-blur-sm {
     --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-filter {
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
     backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   }
@@ -996,6 +1033,64 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-backdrop-blur {
   syntax: "*";
   inherits: false;
@@ -1063,6 +1158,20 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
       --tw-backdrop-blur: initial;
       --tw-backdrop-brightness: initial;
       --tw-backdrop-contrast: initial;
@@ -1100,6 +1209,41 @@
       border-color: var(--error) !important;
       color: var(--error) !important;
       font-weight: 600;
+    }
+    .cm-editable {
+      cursor: text;
+      transition: opacity 120ms ease;
+    }
+    .cm-editable:hover {
+      opacity: 0.78;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+    }
+    svg text.cm-editable:hover {
+      text-decoration: none;
+      fill: var(--primary) !important;
+    }
+    .wall-grip {
+      cursor: pointer;
+    }
+    .wall-grip circle, .wall-grip rect {
+      transition: transform 100ms ease, fill-opacity 100ms ease;
+    }
+    .wall-grip:hover {
+      filter: brightness(1.08);
+    }
+    #inline-cm-popover {
+      position: fixed;
+      z-index: 80;
+      min-width: 190px;
+      max-width: 310px;
+      background: var(--card);
+      color: var(--foreground);
+      border: 1.5px solid var(--primary);
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+      padding: 10px;
+      backdrop-filter: blur(10px);
     }
   </style>
 </head>
@@ -1364,7 +1508,7 @@
           </svg>
           <span>簡易空間設計平台 · 2D / 3D 空間配置工作台</span>
           <span id="header-space-tag" class="text-xs font-medium px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">分租房間</span>
-          <span id="header-dims" class="text-xs font-mono font-normal px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">422 × 302 × 250 cm</span>
+          <span id="header-dims" title="點兩下直接調整房間長寬高 (cm)" class="cm-editable text-xs font-mono font-normal px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">422 × 302 × 250 cm</span>
         </h1>
         <p class="text-xs text-[var(--muted-foreground)] mt-1">
           預設整合「分租房間」與「公共客廳」雙空間範本（60.3 cm 輕鋼架網格）· 平面／天花 RCP 雙圖層公分級編輯 · 請調好您的參數後自行下載儲存資料：）
@@ -1463,6 +1607,7 @@
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-grid" checked class="accent-[var(--primary)]" /> 輕鋼架格線</label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-dims" checked class="accent-[var(--primary)]" /> 尺寸與參考標註</label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-ac-flow" checked class="accent-[var(--primary)]" /> 冷氣出風區</label>
+            <label class="flex items-center gap-1 cursor-pointer font-medium text-[var(--primary)]"><input type="checkbox" id="chk-edit-grid" class="accent-[var(--primary)]" /> ⊹ 圖上調輕鋼架</label>
             <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
               吸附
               <select id="sel-snap" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs font-mono">
@@ -1493,7 +1638,7 @@
             <svg id="floorplan-svg" viewBox="-72 -62 566 436" class="w-full h-auto block min-w-[320px]" style="max-height:570px;"></svg>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-            <span>小提示：拖曳移動 · <code>方向鍵</code> 微調 1cm（<code>Shift</code>+方向鍵 5cm）· <code>Ctrl+Z</code> 復原</span>
+            <span>小提示：拖曳藍點調牆尺寸 · <strong>點兩下任意公分數</strong>直接改值 · <code>方向鍵</code> 微調 1cm · <code>Ctrl+Z</code> 復原</span>
             <button id="btn-reset-default" class="underline hover:opacity-80">重置目前空間預設</button>
           </div>
           <div id="warnings-box" class="space-y-1.5 text-xs"></div>
@@ -1753,28 +1898,45 @@
 
     <!-- ================= TAB 2: 3D ORBIT VIEWER ================= -->
     <section id="tab-view3d" class="hidden space-y-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+        <!-- Row 1: 3D Scope + Dual Architectural Style Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)] text-xs">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium mr-0.5">3D 顯示範圍：</span>
+            <button type="button" data-3d-scope="sublet" class="pill-btn active px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">分租房間</button>
+            <button type="button" data-3d-scope="living" class="pill-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">公共客廳</button>
+            <button type="button" data-3d-scope="whole" class="pill-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">全戶整體 3D</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium mr-0.5">視覺風格：</span>
+            <button type="button" data-3d-style="blueprint" class="pill-btn active px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">📐 建築圖紙彩模</button>
+            <button type="button" data-3d-style="sagewire" class="pill-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">🌿 草綠白線圖</button>
+            <button id="btn-export-3d" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">匯出 3D 圖檔</button>
+          </div>
+        </div>
+        <!-- Row 2: Camera presets & Display Toggles -->
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[var(--muted-foreground)] font-medium mr-1">快速視角：</span>
-            <button data-cam="iso" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">等角鳥瞰</button>
-            <button data-cam="door" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">門口望入</button>
-            <button data-cam="nw" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">對角望門</button>
-            <button data-cam="top" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">正俯視</button>
+            <button type="button" data-cam="iso" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">等角鳥瞰</button>
+            <button type="button" data-cam="door" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">門口望入</button>
+            <button type="button" data-cam="nw" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">對角望門</button>
+            <button type="button" data-cam="top" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">正俯視</button>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <label class="flex items-center gap-1 text-[var(--muted-foreground)]">水平 <input id="cam-yaw" type="range" min="0" max="360" value="38" class="accent-[var(--primary)] w-20" /></label>
             <label class="flex items-center gap-1 text-[var(--muted-foreground)]">俯角 <input id="cam-pitch" type="range" min="10" max="84" value="34" class="accent-[var(--primary)] w-16" /></label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-cutaway" checked class="accent-[var(--primary)]" /> 前牆剖視</label>
-            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-3d-grid" checked class="accent-[var(--primary)]" /> 輕鋼架格線</label>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-3d-grid" checked class="accent-[var(--primary)]" /> 地板格線</label>
+            <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-3d-labels" checked class="accent-[var(--primary)]" /> 圖紙引線標註</label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-3d-ceil" checked class="accent-[var(--primary)]" /> 顯示天花物件</label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-3d-floor" checked class="accent-[var(--primary)]" /> 顯示平面物件</label>
           </div>
         </div>
         <div class="rounded border border-[var(--border)] overflow-hidden design-canvas-surface relative">
-          <canvas id="canvas3d" width="1100" height="580" class="w-full h-auto block cursor-move"></canvas>
-          <div id="canvas3d-hint" class="absolute bottom-2 left-2 px-2 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--muted-foreground)] pointer-events-none">
-            拖曳旋轉 · 滾輪縮放 · 即時同步所有自訂尺寸、離地高度 Z、冷氣、房門與天花物件
+          <canvas id="canvas3d" width="1160" height="620" class="w-full h-auto block cursor-move"></canvas>
+          <div id="canvas3d-hint" class="absolute bottom-2 left-2 px-2.5 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--muted-foreground)] pointer-events-none">
+            拖曳旋轉 · 滾輪縮放 · <strong>點兩下圖紙標註膠囊</strong>直接修改公分數
           </div>
         </div>
       </div>
@@ -1790,9 +1952,10 @@
               <p class="text-xs text-[var(--muted-foreground)]">點選「分租」或「公共客廳」可檢視說明並一鍵進入 2D/3D 編輯（左＝廚衛、上＝北牆、右＝陽台）</p>
             </div>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+              <button id="btn-apt-open-3d" type="button" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">🧊 全戶 3D 預覽</button>
               <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="apt-chk-furn" checked class="accent-[var(--primary)]" /> 顯示雙空間即時家具</label>
               <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="apt-chk-scan" checked class="accent-[var(--primary)]" /> 走廊基準輪廓線</label>
-              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="apt-chk-dims" checked class="accent-[var(--primary)]" /> 公分標註</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="apt-chk-dims" checked class="accent-[var(--primary)]" /> 公分標註（點兩下改值）</label>
             </div>
           </div>
           <div class="w-full overflow-x-auto border border-[var(--border)] rounded design-canvas-surface p-2">
@@ -1816,22 +1979,12 @@
         <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5 text-xs">
           <h2 id="apt-detail-title" class="text-sm font-semibold border-b border-[var(--border)] pb-1.5">分租房間（可進入 2D/3D 編輯）</h2>
           <div id="apt-detail-body" class="space-y-2 leading-relaxed"></div>
-          <div class="pt-2 border-t border-[var(--border)] space-y-1">
-            <div class="font-semibold">全戶各區段參考尺寸總表（cm）</div>
-            <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 font-mono text-[var(--muted-foreground)]">
-              <span>走廊淨寬</span><span class="text-right text-[var(--foreground)]">85 cm</span>
-              <span>走廊南長牆</span><span class="text-right text-[var(--foreground)]">918 cm</span>
-              <span>廚房→分租門</span><span class="text-right text-[var(--foreground)]">337 cm</span>
-              <span>分租門洞寬</span><span class="text-right text-[var(--foreground)]">86 cm</span>
-              <span>門東→室友區</span><span class="text-right text-[var(--foreground)]">333 + 68 cm</span>
-              <span>客廳西段(南→北)</span><span class="text-right text-[var(--foreground)]">190 cm</span>
-              <span>客廳西北退縮</span><span class="text-right text-[var(--foreground)]">56 × 119 cm</span>
-              <span>客廳北長牆</span><span class="text-right text-[var(--foreground)]">442 cm</span>
-              <span>陽台側寬度</span><span class="text-right text-[var(--foreground)]">283 cm</span>
-              <span>客廳南牆</span><span class="text-right text-[var(--foreground)]">404 cm</span>
-              <span>南側退縮/玄關</span><span class="text-right text-[var(--foreground)]">119 cm</span>
-              <span>全戶參考總長</span><span class="text-right text-[var(--foreground)]">~1322 cm</span>
+          <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold">全戶各區段參考尺寸總表（cm）</div>
+              <span class="text-[11px] text-[var(--muted-foreground)]">點兩下直接調整</span>
             </div>
+            <div id="apt-dim-table" class="grid grid-cols-2 gap-x-2 gap-y-1 font-mono text-[var(--muted-foreground)]"></div>
           </div>
         </div>
       </div>
@@ -1906,6 +2059,16 @@
     <div class="px-8 py-6 rounded-xl border-2 border-dashed border-[var(--primary)] bg-[var(--card)] text-[var(--foreground)] text-center space-y-1 shadow-xl">
       <div class="text-base font-semibold">放開滑鼠即可匯入空間設計 JSON 檔</div>
       <div class="text-xs text-[var(--muted-foreground)]">支援匯入完整雙空間或單一空間 .json 設計檔</div>
+    </div>
+  </div>
+
+  <!-- Universal Double-Click Inline cm Editor Popover -->
+  <div id="inline-cm-popover" class="hidden text-xs">
+    <div id="icp-title" class="font-semibold mb-2 text-[var(--foreground)]">調整尺寸 (cm)</div>
+    <div id="icp-fields" class="grid gap-1.5 font-mono"></div>
+    <div class="flex items-center justify-end gap-1.5 mt-2.5">
+      <button id="icp-cancel" type="button" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-80">取消</button>
+      <button id="icp-apply" type="button" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">套用</button>
     </div>
   </div>
 
@@ -2118,6 +2281,10 @@
     };
     const CEIL_LIB_KEYS = ['downlight', 'flush', 'track', 'ac', 'beam', 'fan', 'curtainBox', 'projector'];
 
+    function defaultApt() {
+      return { bathW: 215, bathD: 170, mateW: 401, mateSegA: 333, corrW: 85, alcW: 56, alcD: 119, balconyW: 120, livSouthW: 404, doorPreW: 337 };
+    }
+
     function defaultState() {
       const subRoom = deepClone(SPACE_META.sublet.defaultRoom);
       const livRoom = deepClone(SPACE_META.living.defaultRoom);
@@ -2130,7 +2297,13 @@
         showGrid: true,
         showDims: true,
         showAcFlow: true,
+        editGrid: false,
         snap: 5,
+        view3dScope: 'sublet',
+        view3dStyle: 'blueprint',
+        show3dLabels: true,
+        apt: defaultApt(),
+        wholeCam: { yaw: 36, pitch: 34, zoom: 0.98, cutaway: true, grid3d: true, showCeil: true, showFloor: true },
         spaces: {
           sublet: {
             room: subRoom,
@@ -2148,6 +2321,62 @@
             cam: { yaw: 34, pitch: 34, zoom: 0.96, cutaway: true, grid3d: true, showCeil: true, showFloor: true },
           },
         },
+      };
+    }
+
+    function getActiveCam() {
+      if (state.view3dScope === 'whole') {
+        if (!state.wholeCam) state.wholeCam = { yaw: 36, pitch: 34, zoom: 0.98, cutaway: true, grid3d: true, showCeil: true, showFloor: true };
+        return state.wholeCam;
+      }
+      const key = state.view3dScope === 'living' ? 'living' : 'sublet';
+      return state.spaces[key].cam;
+    }
+
+    function ensureApt() {
+      if (!state.apt) state.apt = defaultApt();
+      else state.apt = { ...defaultApt(), ...state.apt };
+      return state.apt;
+    }
+
+    // Unified aligned whole-apartment layout calculator (zero gaps, flush walls!)
+    function computeAptLayout() {
+      const a = ensureApt();
+      const subR = state.spaces.sublet.room;
+      const livR = state.spaces.living.room;
+      const subW = Math.max(200, Number(subR.w) || 422);
+      const subD = Math.max(180, Number(subR.d) || 302);
+      const livTotalW = Math.max(240, Number(livR.w) || 498);
+      const livD = Math.max(180, Number(livR.d) || 283);
+      const alcW = Math.max(0, Math.min(Math.round(livTotalW * 0.4), Number(a.alcW) || 56));
+      const alcD = Math.max(0, Math.min(livD - 60, Number(a.alcD) || 119));
+      const livMainW = Math.max(160, livTotalW - alcW);
+      const mateW = Math.max(180, Number(a.mateW) || 401);
+      const bathW = Math.max(120, Number(a.bathW) || 215);
+      const corrW = Math.max(60, Number(a.corrW) || 85);
+      const totalBottomY = subD + corrW;
+      const bathD = Math.max(100, Math.min(totalBottomY - 100, Number(a.bathD) || 170));
+      const balconyW = Math.max(60, Number(a.balconyW) || 120);
+      const livX = subW + mateW;       // NW alcove west edge aligns flush with roommate east wall!
+      const livMainX = livX + alcW;    // Main living wall east of alcove
+      const livEndX = livX + livTotalW;
+      const corrBottomY = subD + corrW;
+      const foyerY = livD;
+      const foyerH = Math.max(40, corrBottomY - livD);
+      const livSouthW = Math.max(120, Math.min(livTotalW, Number(a.livSouthW) || 404));
+      const entryEndX = livEndX - livSouthW; // west end of living room south wall (flush with foyer passage)
+      const mateSegA = Math.max(60, Math.min(mateW - 10, Number(a.mateSegA) || 333));
+      const mateSegB = Math.max(0, mateW - mateSegA);
+      const subDoor = state.spaces.sublet.items.find(it => it.type === 'door' && (it.wall || 'south') === 'south');
+      const doorW = subDoor ? Math.round(subDoor.w) : 85;
+      const doorX = subDoor ? Math.max(0, Math.min(subW - doorW, Math.round(subDoor.x))) : Math.max(0, subW - doorW - 12);
+      return {
+        a, subW, subD, mateW, mateSegA, mateSegB, bathW, bathD, corrW, corrBottomY,
+        alcW, alcD, livX, livMainX, livMainW, livTotalW, livD, livEndX, balconyW,
+        foyerY, foyerH, livSouthW, entryEndX, doorX, doorW,
+        totalCorrLen: subW + mateW + Math.max(0, entryEndX - livX),
+        totalSpanW: bathW + subW + mateW + livTotalW + balconyW,
+        subRoom: subR, livRoom: livR,
       };
     }
 
@@ -2206,6 +2435,8 @@
         state = {
           ...base,
           ...rawObj.state,
+          apt: { ...base.apt, ...(rawObj.state.apt || {}) },
+          wholeCam: { ...base.wholeCam, ...(rawObj.state.wholeCam || {}) },
           spaces: {
             sublet: { ...base.spaces.sublet, ...(rawObj.state.spaces.sublet || {}), room: { ...base.spaces.sublet.room, ...((rawObj.state.spaces.sublet || {}).room || {}) }, cam: { ...base.spaces.sublet.cam, ...((rawObj.state.spaces.sublet || {}).cam || {}) } },
             living: { ...base.spaces.living, ...(rawObj.state.spaces.living || {}), room: { ...base.spaces.living.room, ...((rawObj.state.spaces.living || {}).room || {}) }, cam: { ...base.spaces.living.cam, ...((rawObj.state.spaces.living || {}).cam || {}) } },
@@ -2318,6 +2549,171 @@
       syncSpaceUI(); render2D(); render3D(); renderApt();
       syncUndoBtn();
     }
+
+    // ============ UNIVERSAL DOUBLE-CLICK INLINE CM EDITOR ============
+    let activePopoverApply = null;
+    function closeCmPopover() {
+      const pop = document.getElementById('inline-cm-popover');
+      if (pop) pop.classList.add('hidden');
+      activePopoverApply = null;
+    }
+    function openCmPopover({ clientX, clientY, title, fields, onApply }) {
+      const pop = document.getElementById('inline-cm-popover');
+      const ttl = document.getElementById('icp-title');
+      const box = document.getElementById('icp-fields');
+      ttl.textContent = title || '調整尺寸 (cm)';
+      box.innerHTML = '';
+      box.style.gridTemplateColumns = fields.length >= 3 ? 'repeat(3, minmax(0, 1fr))' : fields.length === 2 ? 'repeat(2, minmax(0, 1fr))' : '1fr';
+      const inputs = [];
+      fields.forEach(f => {
+        const lbl = document.createElement('label');
+        lbl.className = 'block space-y-0.5';
+        const sp = document.createElement('span');
+        sp.className = 'text-[11px] font-sans text-[var(--muted-foreground)] block';
+        sp.textContent = f.label;
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.step = String(f.step ?? 1);
+        if (f.min !== undefined) inp.min = String(f.min);
+        if (f.max !== undefined) inp.max = String(f.max);
+        inp.value = String(Number(Number(f.value).toFixed(1)));
+        inp.dataset.key = f.key;
+        inp.className = 'w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs';
+        inp.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') { ev.preventDefault(); applyPopover(); }
+          if (ev.key === 'Escape') { ev.preventDefault(); closeCmPopover(); }
+        });
+        lbl.appendChild(sp); lbl.appendChild(inp); box.appendChild(lbl);
+        inputs.push({ f, inp });
+      });
+      activePopoverApply = () => {
+        const vals = {};
+        for (const { f, inp } of inputs) {
+          let num = parseFloat(inp.value);
+          if (isNaN(num)) continue;
+          if (f.min !== undefined) num = Math.max(f.min, num);
+          if (f.max !== undefined) num = Math.min(f.max, num);
+          vals[f.key] = num;
+        }
+        pushUndo();
+        onApply(vals);
+        closeCmPopover();
+        syncSpaceUI();
+        render2D(); render3D(); renderApt();
+      };
+      pop.classList.remove('hidden');
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const pw = Math.min(310, Math.max(195, fields.length * 90 + 24));
+      const left = Math.max(10, Math.min(vw - pw - 12, (clientX || vw / 2) - pw / 2));
+      const top = Math.max(10, Math.min(vh - 155, (clientY || vh / 2) + 12));
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+      setTimeout(() => { if (inputs[0]) { inputs[0].inp.focus(); inputs[0].inp.select(); } }, 20);
+    }
+    function applyPopover() { if (activePopoverApply) activePopoverApply(); }
+    document.getElementById('icp-apply').addEventListener('click', applyPopover);
+    document.getElementById('icp-cancel').addEventListener('click', closeCmPopover);
+    document.addEventListener('pointerdown', (e) => {
+      const pop = document.getElementById('inline-cm-popover');
+      if (pop && !pop.classList.contains('hidden') && !pop.contains(e.target)) closeCmPopover();
+    });
+
+    // Helper: clamp/anchor perimeter fixtures when room walls resize directly on canvas
+    function anchorFixturesOnResize(sp, oldW, oldD, newW, newD) {
+      for (const it of sp.items) {
+        if (it.type === 'door') {
+          const wall = it.wall || 'south';
+          if (wall === 'south') { it.y = newD - it.d / 2; it.x = Math.max(0, Math.min(newW - it.w, it.x)); }
+          else if (wall === 'north') { it.y = -it.d / 2; it.x = Math.max(0, Math.min(newW - it.w, it.x)); }
+          else if (wall === 'east') { it.x = newW - it.w / 2; it.y = Math.max(0, Math.min(newD - it.d, it.y)); }
+          else { it.x = -it.w / 2; it.y = Math.max(0, Math.min(newD - it.d, it.y)); }
+        } else if (it.type === 'slidingDoor') {
+          if (Math.abs((it.x + it.w) - oldW) < 8) it.x = newW - it.w;
+          if (Math.abs((it.y + it.d) - oldD) < 8) it.y = newD - it.d;
+          it.x = Math.max(0, Math.min(newW - it.w, it.x));
+          it.y = Math.max(0, Math.min(newD - it.d, it.y));
+        } else if (it.type === 'outlet' || it.type === 'switch') {
+          const ws = nearestWall(it, oldW, oldD);
+          if (ws === 'east') { it.x = newW - it.w; it.y = Math.max(0, Math.min(newD - it.d, it.y)); }
+          else if (ws === 'south') { it.y = newD - it.d; it.x = Math.max(0, Math.min(newW - it.w, it.x)); }
+          else if (ws === 'north') { it.y = 0; it.x = Math.max(0, Math.min(newW - it.w, it.x)); }
+          else { it.x = 0; it.y = Math.max(0, Math.min(newD - it.d, it.y)); }
+        } else if (it.type === 'ac') {
+          if (Math.abs((it.x + it.w) - oldW) < 10) it.x = newW - it.w;
+          if (Math.abs((it.y + it.d) - oldD) < 10) it.y = newD - it.d;
+        }
+      }
+    }
+
+    function openRoomDimsPopover(e, spaceKey = state.activeSpace) {
+      const sp = state.spaces[spaceKey];
+      const r = sp.room;
+      openCmPopover({
+        clientX: e.clientX, clientY: e.clientY,
+        title: `調整「${SPACE_META[spaceKey].name}」尺寸 (cm)`,
+        fields: [
+          { key: 'w', label: '寬 W (cm)', value: r.w, min: 150, max: 1200, step: 0.5 },
+          { key: 'd', label: '深 D (cm)', value: r.d, min: 150, max: 1200, step: 0.5 },
+          { key: 'h', label: '高 H (cm)', value: r.h, min: 180, max: 500, step: 0.5 },
+        ],
+        onApply: (v) => {
+          const oldW = r.w, oldD = r.d;
+          if (v.w !== undefined) r.w = v.w;
+          if (v.d !== undefined) r.d = v.d;
+          if (v.h !== undefined) r.h = v.h;
+          anchorFixturesOnResize(sp, oldW, oldD, r.w, r.d);
+        },
+      });
+    }
+
+    function openGridPopover(e) {
+      const r = cur().room;
+      openCmPopover({
+        clientX: e.clientX, clientY: e.clientY,
+        title: '調整輕鋼架模數與偏移 (cm)',
+        fields: [
+          { key: 'tileW', label: '格寬 W', value: r.tileW, min: 15, max: 250, step: 0.1 },
+          { key: 'tileD', label: '格深 D', value: r.tileD, min: 15, max: 250, step: 0.1 },
+          { key: 'tileOffX', label: '偏移 X', value: r.tileOffX, min: -200, max: 200, step: 0.5 },
+          { key: 'tileOffY', label: '偏移 Y', value: r.tileOffY, min: -200, max: 200, step: 0.5 },
+        ],
+        onApply: (v) => { Object.assign(r, v); },
+      });
+    }
+
+    function openItemPopover(e, it) {
+      if (!it) return;
+      if (it.type === 'door') {
+        const horiz = (it.wall || 'south') === 'north' || (it.wall || 'south') === 'south';
+        openCmPopover({
+          clientX: e.clientX, clientY: e.clientY,
+          title: `調整「${it.label}」尺寸 (cm)`,
+          fields: [
+            { key: 'len', label: '門洞寬', value: horiz ? it.w : it.d, min: 50, max: 180, step: 0.5 },
+            { key: 'h', label: '門高 H', value: it.h, min: 160, max: 260, step: 1 },
+          ],
+          onApply: (v) => {
+            if (v.len !== undefined) { if (horiz) it.w = v.len; else it.d = v.len; }
+            if (v.h !== undefined) it.h = v.h;
+          },
+        });
+        return;
+      }
+      openCmPopover({
+        clientX: e.clientX, clientY: e.clientY,
+        title: `調整「${it.label}」尺寸 (cm)`,
+        fields: [
+          { key: 'w', label: '寬 W', value: it.w, min: 1, max: 1200, step: 0.5 },
+          { key: 'd', label: '深 D', value: it.d, min: 1, max: 1200, step: 0.5 },
+          { key: 'h', label: '高 H', value: it.h, min: 0.5, max: 450, step: 0.5 },
+          { key: 'z', label: '離地 Z', value: it.z || 0, min: 0, max: 400, step: 0.5 },
+        ],
+        onApply: (v) => { Object.assign(it, v); },
+      });
+    }
+
+    // Wire double-click on header dims
+    document.getElementById('header-dims').addEventListener('dblclick', (e) => openRoomDimsPopover(e));
 
     // ============ GEOMETRY HELPERS ============
     function nearestWall(it, rw, rd) {
@@ -2788,22 +3184,92 @@
         svg.appendChild(el('line', { x1: rw, y1: -40, x2: rw, y2: -28, stroke: dc, 'stroke-width': 1 }));
         const layerTag = state.editLayer === 'ceiling' ? '天花反射圖 RCP' : state.editLayer === 'both' ? '平面+天花疊合' : '平面空間圖';
         const northTxt = isLiving
-          ? `北牆 ${rw} cm（櫃東淨長 442cm · ${layerTag}）`
+          ? `北牆 ${rw} cm（櫃東淨長 ${Math.max(0, Math.round(rw - (state.apt?.alcW ?? 56)))}cm · ${layerTag}）`
           : `${rw} cm · 北牆（${layerTag}）`;
-        svg.appendChild(el('text', { x: rw / 2, y: -43, 'text-anchor': 'middle', 'font-size': 12, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600' }, northTxt));
+        const nTx = el('text', { x: rw / 2, y: -43, 'text-anchor': 'middle', 'font-size': 12, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600', class: 'cm-editable' }, northTxt);
+        nTx.appendChild(el('title', {}, '點兩下直接調整房間寬度 W (cm)'));
+        nTx.addEventListener('dblclick', (e) => { e.stopPropagation(); openRoomDimsPopover(e); });
+        svg.appendChild(nTx);
 
         svg.appendChild(el('line', { x1: -38, y1: 0, x2: -38, y2: rd, stroke: dc, 'stroke-width': 1 }));
         svg.appendChild(el('line', { x1: -44, y1: 0, x2: -32, y2: 0, stroke: dc, 'stroke-width': 1 }));
         svg.appendChild(el('line', { x1: -44, y1: rd, x2: -32, y2: rd, stroke: dc, 'stroke-width': 1 }));
-        svg.appendChild(el('text', { x: -46, y: rd / 2, 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600', transform: `rotate(-90 -46 ${rd / 2})` }, `${rd} cm（西側）`));
-        svg.appendChild(el('text', { x: rw + 22, y: rd / 2, 'text-anchor': 'middle', 'font-size': 11, fill: dc, transform: `rotate(90 ${rw + 22} ${rd / 2})` }, isLiving ? `東牆（陽台落地窗 ${rd}cm）` : '東牆（冷氣牆・鄰室友）'));
-        svg.appendChild(el('text', { x: isLiving ? rw * 0.62 : rw * 0.36, y: rd + 48, 'text-anchor': 'middle', 'font-size': 11, fill: dc }, isLiving ? '南牆（玄關大門側 · 淨長 404cm）' : '南牆（走廊淨寬 85cm）'));
+        const wTx = el('text', { x: -46, y: rd / 2, 'text-anchor': 'middle', 'font-size': 11.5, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600', transform: `rotate(-90 -46 ${rd / 2})`, class: 'cm-editable' }, `${rd} cm（西側）`);
+        wTx.appendChild(el('title', {}, '點兩下直接調整房間深度 D (cm)'));
+        wTx.addEventListener('dblclick', (e) => { e.stopPropagation(); openRoomDimsPopover(e); });
+        svg.appendChild(wTx);
+
+        // Top-right clickable badges for Ceiling Height H and T-Bar Grid pitch/offset
+        const hBadge = el('g', { class: 'cm-editable', transform: `translate(${rw - 74}, -26)` });
+        hBadge.appendChild(el('rect', { x: 0, y: 0, width: 74, height: 17, rx: 8.5, fill: 'var(--secondary)', stroke: 'var(--border)', 'stroke-width': 1 }));
+        hBadge.appendChild(el('text', { x: 37, y: 8.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.2, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600' }, `層高 ${rh}cm`));
+        hBadge.appendChild(el('title', {}, '點兩下直接調整天花層高 H (cm)'));
+        hBadge.addEventListener('dblclick', (e) => { e.stopPropagation(); openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整天花層高 H (cm)', fields: [{ key: 'h', label: '層高 H', value: rh, min: 180, max: 500, step: 0.5 }], onApply: v => { if (v.h !== undefined) sp.room.h = v.h; } }); });
+        svg.appendChild(hBadge);
+
+        const gBadge = el('g', { class: 'cm-editable', transform: 'translate(0, -26)' });
+        gBadge.appendChild(el('rect', { x: 0, y: 0, width: 152, height: 17, rx: 8.5, fill: 'var(--secondary)', stroke: 'var(--border)', 'stroke-width': 1 }));
+        gBadge.appendChild(el('text', { x: 76, y: 8.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.2, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600' }, `輕鋼架 ${tileW}×${tileD} (${tileOffX},${tileOffY})`));
+        gBadge.appendChild(el('title', {}, '點兩下直接調整輕鋼架格寬／格深／偏移 (cm)'));
+        gBadge.addEventListener('dblclick', (e) => { e.stopPropagation(); openGridPopover(e); });
+        svg.appendChild(gBadge);
+
+        const eTx = el('text', { x: rw + 26, y: rd / 2, 'text-anchor': 'middle', 'font-size': 11, fill: dc, transform: `rotate(90 ${rw + 26} ${rd / 2})`, class: 'cm-editable' }, isLiving ? `東牆（陽台落地窗 ${rd}cm）` : `東牆 ${rd}cm（冷氣牆・鄰室友）`);
+        eTx.addEventListener('dblclick', (e) => { e.stopPropagation(); openRoomDimsPopover(e); });
+        svg.appendChild(eTx);
+
+        const sTx = el('text', { x: isLiving ? rw * 0.62 : rw * 0.36, y: rd + 48, 'text-anchor': 'middle', 'font-size': 11, fill: dc, class: 'cm-editable' }, isLiving ? `南牆（玄關大門側 · 淨長 ${state.apt?.livSouthW ?? 404}cm）` : `南牆（走廊淨寬 ${state.apt?.corrW ?? 85}cm）`);
+        sTx.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          const a = ensureApt();
+          openCmPopover({
+            clientX: e.clientX, clientY: e.clientY,
+            title: isLiving ? '調整南牆淨長 (cm)' : '調整走廊淨寬 (cm)',
+            fields: [isLiving ? { key: 'livSouthW', label: '南牆淨長', value: a.livSouthW, min: 150, max: rw, step: 1 } : { key: 'corrW', label: '走廊淨寬', value: a.corrW, min: 60, max: 200, step: 1 }],
+            onApply: (v) => Object.assign(a, v),
+          });
+        });
+        svg.appendChild(sTx);
+      }
+
+      // Direct On-Canvas Wall Resize Grips (East / South / SE Corner)
+      const makeGrip = (mode, gx, gy, cursor, glyph, w, h) => {
+        const gg = el('g', { class: 'wall-grip', 'data-wall-grip': mode, transform: `translate(${gx}, ${gy})`, style: `cursor:${cursor};` });
+        gg.appendChild(el('rect', { x: -w/2, y: -h/2, width: w, height: h, rx: 5, fill: 'var(--primary)', stroke: '#ffffff', 'stroke-width': 1.6 }));
+        gg.appendChild(el('text', { x: 0, y: 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 10, fill: '#ffffff', 'font-weight': '700', 'pointer-events': 'none' }, glyph));
+        gg.appendChild(el('title', {}, mode === 'east' ? '拖曳調整房間寬度 W' : mode === 'south' ? '拖曳調整房間深度 D' : '拖曳同時調整寬度 W 與深度 D'));
+        svg.appendChild(gg);
+      };
+      makeGrip('east', rw, rd / 2, 'ew-resize', '↔', 14, 24);
+      makeGrip('south', rw / 2, rd, 'ns-resize', '↕', 24, 14);
+      makeGrip('se', rw, rd, 'nwse-resize', '⤡', 16, 16);
+
+      // Direct On-Canvas Ceiling T-Bar Grid Handles (Origin Offset + Cell Pitch)
+      if (state.editGrid && state.showGrid && tileW >= 10 && tileD >= 10) {
+        const ox0 = ((tileOffX % tileW) + tileW) % tileW;
+        const oy0 = ((tileOffY % tileD) + tileD) % tileD;
+        const px1 = ox0 + tileW, py1 = oy0 + tileD;
+        // Highlight editable cell
+        svg.appendChild(el('rect', { x: ox0, y: oy0, width: tileW, height: tileD, fill: 'var(--primary)', 'fill-opacity': '0.10', stroke: 'var(--primary)', 'stroke-width': 1.4, 'stroke-dasharray': '4,3', 'pointer-events': 'none' }));
+        svg.appendChild(el('text', { x: ox0 + tileW / 2, y: oy0 + tileD / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.5, 'font-family': 'monospace', fill: 'var(--primary)', 'font-weight': '700', 'pointer-events': 'none', style: HALO }, `${tileW}×${tileD}`));
+        const gOrig = el('g', { 'data-grid-grip': 'origin', transform: `translate(${ox0}, ${oy0})`, style: 'cursor:move;' });
+        gOrig.appendChild(el('circle', { cx: 0, cy: 0, r: 8, fill: '#f59e0b', stroke: '#ffffff', 'stroke-width': 1.8 }));
+        gOrig.appendChild(el('text', { x: 0, y: 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 10, fill: '#ffffff', 'font-weight': '700', 'pointer-events': 'none' }, '⊕'));
+        gOrig.appendChild(el('title', {}, '拖曳調整輕鋼架起點偏移 (X, Y)'));
+        svg.appendChild(gOrig);
+
+        if (px1 <= rw + 12 && py1 <= rd + 12) {
+          const gPitch = el('g', { 'data-grid-grip': 'pitch', transform: `translate(${px1}, ${py1})`, style: 'cursor:nwse-resize;' });
+          gPitch.appendChild(el('rect', { x: -7.5, y: -7.5, width: 15, height: 15, rx: 3, transform: 'rotate(45)', fill: '#0284c7', stroke: '#ffffff', 'stroke-width': 1.6 }));
+          gPitch.appendChild(el('title', {}, '拖曳調整輕鋼架單格寬深 (tileW × tileD)'));
+          svg.appendChild(gPitch);
+        }
       }
 
       const hints = {
-        floor: '【平面空間模式】可拖曳/編輯家具、門窗、插座開關（天花物件已淡化鎖定）',
-        ceiling: '【天花板 (RCP) 模式】可拖曳/編輯嵌燈、吸頂燈、軌道燈、冷氣、樑柱、吊扇（家具已淡化鎖定）',
-        both: '【雙層疊合模式】平面與天花物件皆可選取與拖曳微調',
+        floor: '【平面空間模式】可拖曳家具與藍點牆邊 · 雙擊任意 cm 改值（天花物件已淡化鎖定）',
+        ceiling: '【天花板 (RCP) 模式】可拖曳燈具／冷氣與輕鋼架格線控點（家具已淡化鎖定）',
+        both: '【雙層疊合模式】平面、天花、牆尺寸與輕鋼架控點皆可直接操作',
       };
       document.getElementById('layer-hint').textContent = hints[state.editLayer];
       const m2 = (rw * rd) / 10000;
@@ -2841,8 +3307,10 @@
         const btn = document.createElement('button');
         const active = it.id === sp.selectedId;
         btn.className = `w-full px-2 py-1 rounded border text-left flex items-center justify-between gap-2 ${active ? 'border-[var(--primary)] bg-[var(--primary)]/15' : 'border-[var(--border)] bg-[var(--content)] hover:opacity-85'}`;
-        btn.innerHTML = `<span class="flex items-center gap-1.5 truncate"><span class="w-2.5 h-2.5 rounded-sm inline-block shrink-0 border border-black/20" style="background:${it.color}"></span><span class="truncate">${it.label}${it.locked ? ' 🔒' : ''}</span></span><span class="font-mono text-[var(--muted-foreground)] shrink-0">${Math.round(it.w)}×${Math.round(it.d)}</span>`;
+        btn.innerHTML = `<span class="flex items-center gap-1.5 truncate"><span class="w-2.5 h-2.5 rounded-sm inline-block shrink-0 border border-black/20" style="background:${it.color}"></span><span class="truncate">${it.label}${it.locked ? ' 🔒' : ''}</span></span><span class="cm-editable font-mono text-[var(--muted-foreground)] shrink-0" title="點兩下直接調整公分數">${Math.round(it.w)}×${Math.round(it.d)}</span>`;
         btn.addEventListener('click', () => selectItem(it.id));
+        const dimSpan = btn.querySelector('.cm-editable');
+        if (dimSpan) dimSpan.addEventListener('dblclick', (e) => { e.stopPropagation(); selectItem(it.id); openItemPopover(e, it); });
         box.appendChild(btn);
       }
     }
@@ -2888,6 +3356,71 @@
         });
         node.addEventListener('pointerup', () => { dragCtx = null; });
         node.addEventListener('pointercancel', () => { dragCtx = null; });
+        node.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          const id = node.getAttribute('data-id');
+          const it = cur().items.find(x => x.id === id);
+          if (it) { selectItem(id); openItemPopover(e, it); }
+        });
+      });
+
+      // Wall resize grips drag handlers
+      svg.querySelectorAll('[data-wall-grip]').forEach(grip => {
+        grip.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          const mode = grip.getAttribute('data-wall-grip');
+          pushUndo();
+          const startPt = getSvgPoint(svg, e.clientX, e.clientY);
+          const r = cur().room;
+          const startW = r.w, startD = r.d;
+          grip.setPointerCapture(e.pointerId);
+          const onMove = (ev) => {
+            const p = getSvgPoint(svg, ev.clientX, ev.clientY);
+            const step = state.snap > 0 ? state.snap : 1;
+            const oldW = r.w, oldD = r.d;
+            if (mode === 'east' || mode === 'se') {
+              r.w = Math.max(150, Math.min(1200, Math.round((startW + (p.x - startPt.x)) / step) * step));
+            }
+            if (mode === 'south' || mode === 'se') {
+              r.d = Math.max(150, Math.min(1200, Math.round((startD + (p.y - startPt.y)) / step) * step));
+            }
+            anchorFixturesOnResize(cur(), oldW, oldD, r.w, r.d);
+            syncRoomInputs(); syncSpaceBtns(); render2D(); render3D(); renderApt();
+          };
+          const onUp = () => { grip.removeEventListener('pointermove', onMove); grip.removeEventListener('pointerup', onUp); grip.removeEventListener('pointercancel', onUp); };
+          grip.addEventListener('pointermove', onMove);
+          grip.addEventListener('pointerup', onUp);
+          grip.addEventListener('pointercancel', onUp);
+        });
+      });
+
+      // Ceiling T-Bar Grid drag handlers
+      svg.querySelectorAll('[data-grid-grip]').forEach(grip => {
+        grip.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          const mode = grip.getAttribute('data-grid-grip');
+          pushUndo();
+          const r = cur().room;
+          const ox0 = ((r.tileOffX % r.tileW) + r.tileW) % r.tileW;
+          const oy0 = ((r.tileOffY % r.tileD) + r.tileD) % r.tileD;
+          grip.setPointerCapture(e.pointerId);
+          const onMove = (ev) => {
+            const p = getSvgPoint(svg, ev.clientX, ev.clientY);
+            const step = state.snap > 0 ? Math.min(state.snap, 1) : 0.5;
+            if (mode === 'origin') {
+              r.tileOffX = Number((Math.round(p.x / step) * step).toFixed(1));
+              r.tileOffY = Number((Math.round(p.y / step) * step).toFixed(1));
+            } else {
+              r.tileW = Math.max(15, Math.min(250, Number((Math.round((p.x - ox0) / 0.5) * 0.5).toFixed(1))));
+              r.tileD = Math.max(15, Math.min(250, Number((Math.round((p.y - oy0) / 0.5) * 0.5).toFixed(1))));
+            }
+            syncRoomInputs(); render2D(); render3D();
+          };
+          const onUp = () => { grip.removeEventListener('pointermove', onMove); grip.removeEventListener('pointerup', onUp); grip.removeEventListener('pointercancel', onUp); };
+          grip.addEventListener('pointermove', onMove);
+          grip.addEventListener('pointerup', onUp);
+          grip.addEventListener('pointercancel', onUp);
+        });
       });
     }
 
@@ -3072,8 +3605,12 @@
         const r = state.spaces[k].room;
         b.classList.toggle('active', k === state.activeSpace);
         b.textContent = `${SPACE_META[k].name} (${Math.round(r.w)}×${Math.round(r.d)})`;
+        b.title = '點一下切換空間；點兩下直接調整尺寸 (cm)';
       });
     }
+    document.querySelectorAll('[data-space]').forEach(b => {
+      b.addEventListener('dblclick', (e) => { e.stopPropagation(); openRoomDimsPopover(e, b.getAttribute('data-space')); });
+    });
 
     function syncSpaceUI() {
       syncSpaceBtns();
@@ -3169,36 +3706,114 @@
       const [r, g, b] = hexToRgb(hex);
       return `rgb(${Math.min(255, Math.max(0, Math.round(r * f)))},${Math.min(255, Math.max(0, Math.round(g * f)))},${Math.min(255, Math.max(0, Math.round(b * f)))})`;
     }
+    // ============ ARCHITECTURAL 3D ENGINE (BLUEPRINT + SAGEWIRE + WHOLE APARTMENT) ============
+    let last3dCalloutHits = [];
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      let h = 0, s = 0, l = (mx + mn) / 2;
+      if (mx !== mn) {
+        const d = mx - mn;
+        s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+        switch (mx) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return [h, s, l];
+    }
+    function hslToHex(h, s, l) {
+      const hue = (p, q, t) => {
+        if (t < 0) t += 1; if (t > 1) t -= 1;
+        if (t < 1/6) return p + (q - p) * 6 * t;
+        if (t < 1/2) return q;
+        if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+        return p;
+      };
+      let r, g, b;
+      if (s === 0) r = g = b = l;
+      else {
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue(p, q, h + 1/3); g = hue(p, q, h); b = hue(p, q, h - 1/3);
+      }
+      const hx = n => Math.round(Math.max(0, Math.min(255, n * 255))).toString(16).padStart(2, '0');
+      return '#' + hx(r) + hx(g) + hx(b);
+    }
+    // Soft desaturated architectural model palette retaining hue recognition
+    function archModelColor(hex) {
+      const [r, g, b] = hexToRgb(hex || '#cbd5e1');
+      const [h, s, l] = rgbToHsl(r, g, b);
+      const ns = Math.min(0.46, s * 0.62);
+      const nl = l < 0.25 ? l + 0.08 : l > 0.92 ? 0.91 : l * 0.88 + 0.10;
+      return hslToHex(h, ns, nl);
+    }
+
     function syncCamInputs() {
-      const c = cur().cam;
+      const c = getActiveCam();
       document.getElementById('cam-yaw').value = Math.round(c.yaw);
       document.getElementById('cam-pitch').value = Math.round(c.pitch);
       document.getElementById('chk-cutaway').checked = c.cutaway;
       document.getElementById('chk-3d-grid').checked = c.grid3d;
       document.getElementById('chk-3d-ceil').checked = c.showCeil;
       document.getElementById('chk-3d-floor').checked = c.showFloor;
+      document.getElementById('chk-3d-labels').checked = state.show3dLabels !== false;
+      document.querySelectorAll('[data-3d-scope]').forEach(b => b.classList.toggle('active', b.getAttribute('data-3d-scope') === state.view3dScope));
+      document.querySelectorAll('[data-3d-style]').forEach(b => b.classList.toggle('active', b.getAttribute('data-3d-style') === state.view3dStyle));
     }
 
     function render3D() {
       const canvas = document.getElementById('canvas3d');
       const ctx = canvas.getContext('2d');
-      const isLight = document.documentElement.classList.contains('light');
       const W = canvas.width, H = canvas.height;
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = isLight ? '#f1f5f9' : '#111827';
-      ctx.fillRect(0, 0, W, H);
+      const scope = state.view3dScope || 'sublet';
+      const isWhole = scope === 'whole';
+      const isSage = state.view3dStyle === 'sagewire';
+      const showLabels = state.show3dLabels !== false;
+      const cam = getActiveCam();
+      const SAGE_BG = '#839b7b';
+      const SAGE_LINE = '#eef3ec';
 
-      const sp = cur();
-      const cam = sp.cam;
-      const isLiving = state.activeSpace === 'living';
-      const { w: rw, d: rd, h: rh, tileW, tileD, tileOffX, tileOffY } = sp.room;
-      const cx0 = rw / 2, cy0 = rd / 2, cz0 = rh * 0.42;
+      ctx.clearRect(0, 0, W, H);
+      if (isSage) {
+        ctx.fillStyle = SAGE_BG;
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.35, 80, W * 0.5, H * 0.5, W * 0.72);
+        bgGrad.addColorStop(0, '#f9fafb');
+        bgGrad.addColorStop(1, '#eceff3');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Compute world bounds & camera center
+      let minX = 0, minY = 0, maxX = 422, maxY = 302, maxH = 250;
+      let aptL = null;
+      if (isWhole) {
+        aptL = computeAptLayout();
+        minX = -aptL.bathW; maxX = aptL.livEndX + aptL.balconyW;
+        minY = 0; maxY = aptL.corrBottomY;
+        maxH = Math.max(aptL.subRoom.h, aptL.livRoom.h);
+      } else {
+        const r = state.spaces[scope].room;
+        maxX = r.w; maxY = r.d; maxH = r.h;
+      }
+      const cx0 = (minX + maxX) / 2, cy0 = (minY + maxY) / 2, cz0 = maxH * (isWhole ? 0.32 : 0.42);
+      const span = Math.max(maxX - minX, maxY - minY);
       const yaw = (cam.yaw * Math.PI) / 180;
       const pitch = (cam.pitch * Math.PI) / 180;
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       const cp = Math.cos(pitch), spA = Math.sin(pitch);
-      const dist = Math.max(rw, rd) * 2.15 / cam.zoom;
-      const fov = 790;
+      const dist = (isWhole ? span * 1.48 : span * 2.15) / (cam.zoom || 1);
+      const fov = isWhole ? 940 : 840;
+
+      // Exact camera world position for true back-face culling
+      const camPosX = cx0 - sy * cp * dist;
+      const camPosY = cy0 + cy * cp * dist;
+      const camPosZ = cz0 + spA * dist;
 
       function proj(x, y, z) {
         const dx = x - cx0, dy = y - cy0, dz = z - cz0;
@@ -3207,261 +3822,522 @@
         const py = ry * cp - dz * spA;
         const pz = ry * spA + dz * cp;
         const depth = py + dist;
-        const s = fov / Math.max(80, depth);
+        const s = fov / Math.max(90, depth);
         return { x: W / 2 + rx * s, y: H / 2 - pz * s, depth };
       }
 
+      // Faint axonometric drafting reference grid (blueprint mode only)
+      if (!isSage) {
+        const gStep = isWhole ? 120 : 60;
+        const gPad = isWhole ? 360 : 240;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(100, 116, 139, 0.11)';
+        ctx.lineWidth = 0.8;
+        for (let gx = Math.floor((minX - gPad) / gStep) * gStep; gx <= maxX + gPad; gx += gStep) {
+          const p1 = proj(gx, minY - gPad, -14), p2 = proj(gx, maxY + gPad, -14);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        for (let gy = Math.floor((minY - gPad) / gStep) * gStep; gy <= maxY + gPad; gy += gStep) {
+          const p1 = proj(minX - gPad, gy, -14), p2 = proj(maxX + gPad, gy, -14);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       const faces = [];
-      function pushPoly(pts3, fill, stroke, alpha = 1, bias = 0) {
+      const draftStroke = isSage ? SAGE_LINE : 'rgba(51, 65, 85, 0.58)';
+      const draftLw = isSage ? 1.25 : 0.9;
+
+      function pushPoly(pts3, fill, stroke, alpha = 1, bias = 0, lw = draftLw, cullNormal = null) {
+        if (cullNormal) {
+          const cxp = pts3.reduce((a, p) => a + p[0], 0) / pts3.length;
+          const cyp = pts3.reduce((a, p) => a + p[1], 0) / pts3.length;
+          const czp = pts3.reduce((a, p) => a + p[2], 0) / pts3.length;
+          const dot = (camPosX - cxp) * cullNormal[0] + (camPosY - cyp) * cullNormal[1] + (camPosZ - czp) * cullNormal[2];
+          if (dot <= 0) return;
+        }
         const ps = pts3.map(p => proj(p[0], p[1], p[2]));
         const depth = ps.reduce((a, p) => a + p.depth, 0) / ps.length + bias;
-        faces.push({ ps, fill, stroke, alpha, depth });
+        faces.push({ ps, fill: isSage ? (alpha < 0.05 ? 'transparent' : SAGE_BG) : fill, stroke: isSage ? (stroke === 'transparent' ? 'transparent' : SAGE_LINE) : stroke, alpha: isSage ? 1 : alpha, depth, lw });
+      }
+      function pushLine(p1, p2, stroke, bias = 0, lw = draftLw, dash = null) {
+        const a = proj(...p1), b = proj(...p2);
+        faces.push({ line: [a, b], stroke: isSage ? SAGE_LINE : stroke, depth: (a.depth + b.depth) / 2 + bias, lw, dash });
       }
       function addBox(x, y, z, w, d, h, color, opts = {}) {
-        const s = opts.stroke || 'rgba(15,23,42,0.35)';
+        const baseCol = isSage ? SAGE_BG : archModelColor(color);
+        const s = opts.stroke || draftStroke;
         const a = opts.alpha ?? 1;
         const b = opts.bias || 0;
-        pushPoly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], shade(color, 1.08), s, a, b);
-        pushPoly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]], shade(color, 0.92), s, a, b);
-        pushPoly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]], shade(color, 0.80), s, a, b);
-        pushPoly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]], shade(color, 0.86), s, a, b);
-        pushPoly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], shade(color, 0.72), s, a, b);
+        const lw = opts.lw ?? draftLw;
+        // 6 faces with exact outward normals for clean culling
+        pushPoly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], shade(baseCol, 1.07), s, a, b, lw, [0,0,1]);
+        pushPoly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]], shade(baseCol, 0.72), s, a, b, lw, [0,0,-1]);
+        pushPoly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]], shade(baseCol, 0.94), s, a, b, lw, [0,-1,0]);
+        pushPoly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]], shade(baseCol, 0.84), s, a, b, lw, [0,1,0]);
+        pushPoly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]], shade(baseCol, 0.88), s, a, b, lw, [-1,0,0]);
+        pushPoly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], shade(baseCol, 0.78), s, a, b, lw, [1,0,0]);
+      }
+      function addShadow(x, y, w, d, alpha = 0.085) {
+        if (isSage) return;
+        pushPoly([[x+5,y+6,0.6],[x+w+8,y+6,0.6],[x+w+8,y+d+9,0.6],[x+5,y+d+9,0.6]], 'rgba(30,41,59,' + alpha + ')', 'transparent', 1, 520);
       }
 
-      addBox(0, 0, -10, rw, rd, 10, isLight ? '#d4b895' : '#9c8363', { stroke: '#64748b', bias: 1400 });
-      pushPoly([[0,0,0],[rw,0,0],[rw,rd,0],[0,rd,0]], isLight ? '#e8d5b7' : '#bfa582', '#64748b', 1, 1300);
-      for (let y = 30; y < rd; y += 30) {
-        faces.push({ line: [proj(0, y, 0.5), proj(rw, y, 0.5)], stroke: 'rgba(100,70,35,0.2)', depth: 1260 });
-      }
-      if (cam.grid3d && tileW >= 10 && tileD >= 10) {
-        for (let x = ((tileOffX % tileW) + tileW) % tileW; x < rw; x += tileW) {
-          if (x > 0.5) faces.push({ line: [proj(x, 0, 0.8), proj(x, rd, 0.8)], stroke: 'rgba(51,65,85,0.22)', depth: 1245 });
+      // Draw room-local items shifted by (ox, oy)
+      function drawSpaceItems(sp, ox, oy, wallFlags, allowGlow) {
+        const rw = sp.room.w, rd = sp.room.d, rh = sp.room.h;
+        for (const it of sp.items) {
+          const z0 = it.z || 0;
+          if (it.layer === 'ceiling' && !cam.showCeil) continue;
+          if (it.layer !== 'ceiling' && !cam.showFloor && it.type !== 'door' && it.type !== 'slidingDoor') continue;
+          const x = ox + it.x, y = oy + it.y;
+
+          if (it.type === 'door') {
+            const dg = getDoorGeom(it, sp.room);
+            const hx = ox + dg.hx, hy = oy + dg.hy, lx = ox + dg.leafX, ly = oy + dg.leafY;
+            const doorCol = isSage ? SAGE_BG : archModelColor(it.color);
+            const thickness = 4.2;
+            const dx = lx - hx, dy = ly - hy, len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len * thickness, ny = dx / len * thickness;
+            // Door frame outline
+            pushLine([hx, hy, 0], [hx, hy, it.h + 4], draftStroke, -4, isSage ? 1.3 : 1.5);
+            pushLine([hx, hy, it.h + 4], [ox + dg.cx, oy + dg.cy, it.h + 4], draftStroke, -4, isSage ? 1.3 : 1.5);
+            // Solid door leaf
+            pushPoly([[hx,hy,0],[lx,ly,0],[lx,ly,it.h],[hx,hy,it.h]], shade(doorCol, 1.06), draftStroke, 1, 0);
+            pushPoly([[hx+nx,hy+ny,0],[lx+nx,ly+ny,0],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], shade(doorCol, 0.90), draftStroke, 1, 0);
+            pushPoly([[hx,hy,it.h],[lx,ly,it.h],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], shade(doorCol, 1.12), draftStroke, 1, 0);
+            // L-lever handle
+            const handX = hx + dx * 0.84, handY = hy + dy * 0.84;
+            pushLine([handX, handY, 96], [handX + nx * 1.4, handY + ny * 1.4, 96], isSage ? SAGE_LINE : '#334155', -2, 1.4);
+            pushLine([handX + nx * 1.4, handY + ny * 1.4, 96], [handX + nx * 1.4 - dx * 0.14, handY + ny * 1.4 - dy * 0.14, 96], isSage ? SAGE_LINE : '#334155', -2, 1.4);
+            continue;
+          }
+          if (it.type === 'slidingDoor') {
+            const horiz = it.w >= it.d;
+            const hostVis = horiz ? (it.y < rd / 2 ? wallFlags.N : wallFlags.S) : (it.x > rw / 2 ? wallFlags.E : wallFlags.W);
+            if (!hostVis) {
+              addBox(x, y, 0, it.w, it.d, 4, '#64748b', { alpha: 0.7 });
+            } else if (!horiz) {
+              const gx = it.x > rw / 2 ? ox + rw - 2 : ox + 2;
+              pushPoly([[gx,y,0],[gx,y+it.d,0],[gx,y+it.d,it.h],[gx,y,it.h]], '#bfdbfe', isSage ? SAGE_LINE : '#475569', 0.34, 40);
+              pushLine([gx, y + it.d/2, 0], [gx, y + it.d/2, it.h], isSage ? SAGE_LINE : '#475569', 36, 1.2);
+              addBox(x - (it.x > rw/2 ? 5 : 0), Math.max(oy, y - 16), 0, 10, 18, Math.min(rh - 5, 226), '#d6cec5');
+              addBox(x - (it.x > rw/2 ? 5 : 0), Math.min(oy + rd - 18, y + it.d - 2), 0, 10, 18, Math.min(rh - 5, 226), '#d6cec5');
+            } else {
+              const gy = it.y < rd / 2 ? oy + 2 : oy + rd - 2;
+              pushPoly([[x,gy,0],[x+it.w,gy,0],[x+it.w,gy,it.h],[x,gy,it.h]], '#bfdbfe', isSage ? SAGE_LINE : '#475569', 0.34, 40);
+            }
+            continue;
+          }
+          if (it.type === 'outlet' || it.type === 'switch') {
+            const ws = nearestWall(it, rw, rd);
+            if ((ws === 'north' && !wallFlags.N) || (ws === 'south' && !wallFlags.S) || (ws === 'east' && !wallFlags.E) || (ws === 'west' && !wallFlags.W)) continue;
+            const oc = it.type === 'switch' ? '#d98a5f' : '#c96f6a';
+            if (ws === 'north') pushPoly([[x,oy+1.2,z0],[x+it.w,oy+1.2,z0],[x+it.w,oy+1.2,z0+it.h],[x,oy+1.2,z0+it.h]], oc, draftStroke, 1, 20);
+            else if (ws === 'south') pushPoly([[x,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0+it.h],[x,oy+rd-1.2,z0+it.h]], oc, draftStroke, 1, 20);
+            else if (ws === 'east') pushPoly([[ox+rw-1.2,y,z0],[ox+rw-1.2,y+it.d,z0],[ox+rw-1.2,y+it.d,z0+it.h],[ox+rw-1.2,y,z0+it.h]], oc, draftStroke, 1, 20);
+            else pushPoly([[ox+1.2,y,z0],[ox+1.2,y+it.d,z0],[ox+1.2,y+it.d,z0+it.h],[ox+1.2,y,z0+it.h]], oc, draftStroke, 1, 20);
+            continue;
+          }
+          if (it.type === 'rug') {
+            const rc = isSage ? SAGE_BG : archModelColor(it.color);
+            pushPoly([[x,y,z0+1.2],[x+it.w,y,z0+1.2],[x+it.w,y+it.d,z0+1.2],[x,y+it.d,z0+1.2]], rc, isSage ? SAGE_LINE : '#64748b', 0.85, 360);
+            continue;
+          }
+          if (it.type === 'downlight' || it.type === 'flush') {
+            if (!isSage && allowGlow) {
+              const gc = proj(x + it.w/2, y + it.d/2, z0);
+              const rg = ctx.createRadialGradient(gc.x, gc.y, 4, gc.x, gc.y, isWhole ? 28 : 54);
+              rg.addColorStop(0, 'rgba(253, 224, 150, 0.24)');
+              rg.addColorStop(1, 'rgba(253, 224, 150, 0)');
+              faces.push({ custom: () => { ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(gc.x, gc.y, isWhole ? 28 : 54, 0, Math.PI * 2); ctx.fill(); }, depth: gc.depth + 20 });
+            }
+            addBox(x, y, z0, it.w, it.d, Math.max(3, it.h), it.color, { stroke: isSage ? SAGE_LINE : '#b48a4e', alpha: 0.90, bias: -8 });
+            continue;
+          }
+          if (it.type === 'ac') {
+            addBox(x, y, z0, it.w, it.d, it.h, '#f1f5f9', { stroke: isSage ? SAGE_LINE : '#64748b', bias: -6 });
+            continue;
+          }
+          if (it.type === 'beam') {
+            addBox(x, y, z0, it.w, it.d, it.h, '#cbd5e1', { alpha: 0.72 });
+            continue;
+          }
+          if (it.type === 'fan') {
+            addBox(x + it.w/2 - 6, y + it.d/2 - 6, z0, 12, 12, it.h, '#7ca5bf');
+            addBox(x, y + it.d/2 - 5, z0 + 6, it.w, 10, 3, it.color);
+            addBox(x + it.w/2 - 5, y, z0 + 6, 10, it.d, 3, it.color);
+            continue;
+          }
+          if (it.type === 'floorLamp') {
+            addShadow(x, y, it.w, it.d, 0.06);
+            const lcx = x + it.w / 2, lcy = y + it.d / 2;
+            addBox(lcx - 11, lcy - 11, z0, 22, 22, 3, '#475569');
+            addBox(lcx - 2, lcy - 2, z0 + 3, 4, 4, Math.max(40, it.h - 21), '#64748b');
+            addBox(lcx - 12, lcy - 12, z0 + Math.max(43, it.h - 18), 24, 24, 18, '#f0d89e');
+            continue;
+          }
+          if (it.type === 'sofa') {
+            addShadow(x, y, it.w, it.d);
+            const sh = it.h * 0.46, ah = it.h * 0.68;
+            if (it.w >= it.d) {
+              const bk = Math.min(16, it.d * 0.25), arm = Math.min(14, it.w * 0.14);
+              addBox(x, y, z0, it.w, bk, it.h, it.color);
+              addBox(x, y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.94));
+              addBox(x + it.w - arm, y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.94));
+              addBox(x + arm, y + bk, z0, it.w - arm * 2, it.d - bk, sh, it.color);
+            } else {
+              const bk = Math.min(16, it.w * 0.25), arm = Math.min(14, it.d * 0.14);
+              addBox(x + it.w - bk, y, z0, bk, it.d, it.h, it.color);
+              addBox(x, y, z0, it.w - bk, arm, ah, shade(it.color, 0.94));
+              addBox(x, y + it.d - arm, z0, it.w - bk, arm, ah, shade(it.color, 0.94));
+              addBox(x, y + arm, z0, it.w - bk, it.d - arm * 2, sh, it.color);
+            }
+            continue;
+          }
+          if (it.type === 'tvStand') {
+            addShadow(x, y, it.w, it.d);
+            addBox(x, y, z0, it.w, it.d, it.h, it.color);
+            if (it.w >= it.d) {
+              const tw = Math.min(125, it.w * 0.72);
+              addBox(x + (it.w - tw)/2, y + it.d*0.58, z0 + it.h + 8, tw, 5, 58, '#2d3748');
+              addBox(x + (it.w - tw)/2 + tw*0.18, y + it.d/2 - 2, z0 + it.h, 6, 6, 8, '#475569');
+              addBox(x + (it.w - tw)/2 + tw*0.76, y + it.d/2 - 2, z0 + it.h, 6, 6, 8, '#475569');
+            } else {
+              const td = Math.min(125, it.d * 0.72);
+              addBox(x + it.w*0.58, y + (it.d - td)/2, z0 + it.h + 8, 5, td, 58, '#2d3748');
+            }
+            continue;
+          }
+          if (it.type === 'table') {
+            addShadow(x, y, it.w, it.d, 0.06);
+            const lh = Math.max(12, it.h - 5);
+            const lg = Math.min(5, Math.min(it.w, it.d) * 0.12);
+            addBox(x + 2, y + 2, z0, lg, lg, lh, '#525b66');
+            addBox(x + it.w - lg - 2, y + 2, z0, lg, lg, lh, '#525b66');
+            addBox(x + 2, y + it.d - lg - 2, z0, lg, lg, lh, '#525b66');
+            addBox(x + it.w - lg - 2, y + it.d - lg - 2, z0, lg, lg, lh, '#525b66');
+            addBox(x, y, z0 + lh, it.w, it.d, 5, it.color);
+            continue;
+          }
+          if (it.type === 'bed') {
+            addShadow(x, y, it.w, it.d, 0.09);
+            addBox(x, y, z0, it.w, it.d, it.h * 0.54, '#dce1e7');
+            addBox(x + 2, y + 2, z0 + it.h * 0.54, it.w - 4, it.d - 4, it.h * 0.46, it.color);
+            if (it.d >= it.w) {
+              addBox(x, y, z0, it.w, 8, Math.max(85, it.h + 40), '#cbd5e1');
+              addBox(x + 12, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc');
+              addBox(x + it.w/2 + 6, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc');
+              pushLine([x + 3, y + it.d * 0.46, z0 + it.h + 0.5], [x + it.w - 3, y + it.d * 0.46, z0 + it.h + 0.5], draftStroke, -2, 0.9);
+            } else {
+              addBox(x, y, z0, 8, it.d, Math.max(85, it.h + 40), '#cbd5e1');
+              addBox(x + 12, y + 12, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc');
+              addBox(x + 12, y + it.d/2 + 6, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc');
+              pushLine([x + it.w * 0.46, y + 3, z0 + it.h + 0.5], [x + it.w * 0.46, y + it.d - 3, z0 + it.h + 0.5], draftStroke, -2, 0.9);
+            }
+            continue;
+          }
+          if (it.type === 'desk') {
+            addShadow(x, y, it.w, it.d, 0.065);
+            const lh = Math.max(20, it.h - 5);
+            addBox(x + 2, y + 2, z0, 5.5, 5.5, lh, '#475569');
+            addBox(x + it.w - 7.5, y + 2, z0, 5.5, 5.5, lh, '#475569');
+            addBox(x + 2, y + it.d - 7.5, z0, 5.5, 5.5, lh, '#475569');
+            addBox(x + it.w - 7.5, y + it.d - 7.5, z0, 5.5, 5.5, lh, '#475569');
+            addBox(x, y, z0 + lh, it.w, it.d, 5, it.color);
+            if (it.w >= 90) {
+              addBox(x + it.w * 0.25, y + 10, z0 + it.h + 8, Math.min(72, it.w * 0.48), 4, 34, '#2d3748');
+              addBox(x + it.w * 0.47, y + 8, z0 + it.h, 12, 10, 8, '#475569');
+            }
+            continue;
+          }
+          if (it.type === 'rack') {
+            addShadow(x, y, it.w, it.d, 0.07);
+            [0, 50, 105, 165, it.h - 4].forEach(sz => { if (sz < it.h) addBox(x, y, z0 + sz, it.w, it.d, 4, it.color); });
+            addBox(x, y, z0, 3, 3, it.h, '#475569');
+            addBox(x + it.w - 3, y, z0, 3, 3, it.h, '#475569');
+            addBox(x, y + it.d - 3, z0, 3, 3, it.h, '#475569');
+            addBox(x + it.w - 3, y + it.d - 3, z0, 3, 3, it.h, '#475569');
+            continue;
+          }
+          if (it.type === 'chair') {
+            addShadow(x, y, it.w, it.d, 0.055);
+            addBox(x + 8, y + 8, z0, Math.max(8, it.w - 16), Math.max(8, it.d - 16), it.h * 0.42, '#475569');
+            addBox(x + 6, y + 6, z0 + it.h * 0.42, Math.max(8, it.w - 12), Math.max(8, it.d - 12), 8, it.color);
+            if (it.h >= 65) addBox(x + 8, y + it.d - 12, z0 + it.h * 0.5, Math.max(8, it.w - 16), 8, it.h * 0.48, it.color);
+            continue;
+          }
+          if (it.type === 'wardrobe') {
+            addShadow(x, y, it.w, it.d, 0.09);
+            addBox(x, y, z0, it.w, it.d, it.h, it.color);
+            // 3-door technical vertical dividers
+            if (it.w >= it.d) {
+              pushLine([x + it.w / 3, y + 0.5, z0 + 3], [x + it.w / 3, y + 0.5, z0 + it.h - 3], draftStroke, -2, 0.9);
+              pushLine([x + it.w * 2 / 3, y + 0.5, z0 + 3], [x + it.w * 2 / 3, y + 0.5, z0 + it.h - 3], draftStroke, -2, 0.9);
+              pushLine([x + it.w / 3, y + it.d - 0.5, z0 + 3], [x + it.w / 3, y + it.d - 0.5, z0 + it.h - 3], draftStroke, -2, 0.9);
+              pushLine([x + it.w * 2 / 3, y + it.d - 0.5, z0 + 3], [x + it.w * 2 / 3, y + it.d - 0.5, z0 + it.h - 3], draftStroke, -2, 0.9);
+            } else {
+              pushLine([x + it.w - 0.5, y + it.d / 3, z0 + 3], [x + it.w - 0.5, y + it.d / 3, z0 + it.h - 3], draftStroke, -2, 0.9);
+              pushLine([x + it.w - 0.5, y + it.d * 2 / 3, z0 + 3], [x + it.w - 0.5, y + it.d * 2 / 3, z0 + it.h - 3], draftStroke, -2, 0.9);
+            }
+            continue;
+          }
+          addShadow(x, y, it.w, it.d, 0.06);
+          addBox(x, y, z0, it.w, it.d, it.h, it.color);
         }
-        for (let y = ((tileOffY % tileD) + tileD) % tileD; y < rd; y += tileD) {
-          if (y > 0.5) faces.push({ line: [proj(0, y, 0.8), proj(rw, y, 0.8)], stroke: 'rgba(51,65,85,0.22)', depth: 1245 });
-        }
       }
 
-      const camX = -sy, camY = cy;
-      const showN = !cam.cutaway || camY >= -0.08;
-      const showS = !cam.cutaway || camY <= 0.08;
-      const showE = !cam.cutaway || camX <= 0.08;
-      const showW = !cam.cutaway || camX >= -0.08;
-      const ws = isLight ? '#475569' : '#64748b';
+      const wt = 12; // 12cm architectural wall thickness
+      const callouts = [];
 
-      if (showN) {
-        pushPoly([[0,0,0],[rw,0,0],[rw,0,rh],[0,0,rh]], isLight ? '#f4f1ee' : '#e2e8f0', ws, 0.96, 850);
-        if (!isLiving) {
-          for (let x = 25; x < rw - 15; x += 38) {
-            for (let z = 35; z < rh - 20; z += 48) {
-              pushPoly([[x,1,z+14],[x+8,1,z],[x,1,z-14],[x-8,1,z]], 'rgba(100,116,139,0.18)', 'transparent', 1, 840);
+      if (!isWhole) {
+        const sp = state.spaces[scope];
+        const isLiving = scope === 'living';
+        const { w: rw, d: rd, h: rh, tileW, tileD, tileOffX, tileOffY } = sp.room;
+        const showN = !cam.cutaway || camPosY >= cy0 - 20;
+        const showS = !cam.cutaway || camPosY <= cy0 + 20;
+        const showE = !cam.cutaway || camPosX <= cx0 + 20;
+        const showW = !cam.cutaway || camPosX >= cx0 - 20;
+
+        // Soft exterior ground cast shadow beneath slab (blueprint style)
+        if (!isSage) {
+          pushPoly([[-wt+24, -wt+26, -12], [rw+wt+34, -wt+26, -12], [rw+wt+34, rd+wt+34, -12], [-wt+24, rd+wt+34, -12]], 'rgba(71, 85, 105, 0.14)', 'transparent', 1, 1450);
+        }
+
+        // Architectural Floor Slab with thickness
+        addBox(-wt, -wt, -12, rw + wt * 2, rd + wt * 2, 12, isSage ? SAGE_BG : '#d6d2c9', { bias: 1350 });
+        pushPoly([[0,0,0.1],[rw,0,0.1],[rw,rd,0.1],[0,rd,0.1]], isSage ? SAGE_BG : (isLiving ? '#efe5d6' : '#f1e7d8'), draftStroke, 1, 1290, draftLw, [0,0,1]);
+
+        // Floor tile grid lines
+        if (cam.grid3d && tileW >= 10 && tileD >= 10) {
+          const gridStroke = isSage ? 'rgba(238,243,236,0.32)' : 'rgba(120,113,108,0.22)';
+          for (let x = ((tileOffX % tileW) + tileW) % tileW; x < rw; x += tileW) {
+            if (x > 0.5) pushLine([x, 0, 0.4], [x, rd, 0.4], gridStroke, 1220, 0.7);
+          }
+          for (let y = ((tileOffY % tileD) + tileD) % tileD; y < rd; y += tileD) {
+            if (y > 0.5) pushLine([0, y, 0.4], [rw, y, 0.4], gridStroke, 1220, 0.7);
+          }
+        }
+
+        // 12cm Thick Walls (full height when shown, low 12cm architectural plinth when cut away)
+        const wallCap = '#e4e8ee';
+        if (showN) {
+          addBox(-wt, -wt, 0, rw + wt * 2, wt, rh, wallCap, { bias: 700 });
+          if (!isLiving && !isSage) {
+            for (let x = 28; x < rw - 16; x += 42) {
+              for (let z = 36; z < rh - 22; z += 52) {
+                pushPoly([[x, 0.6, z + 15], [x + 9, 0.6, z], [x, 0.6, z - 15], [x - 9, 0.6, z]], 'rgba(120,130,145,0.16)', 'transparent', 1, 690);
+              }
             }
           }
-        }
-      }
-      if (showW) {
-        if (isLiving) {
-          pushPoly([[0,0,0],[0,Math.min(119,rd),0],[0,Math.min(119,rd),rh],[0,0,rh]], isLight ? '#ece8e2' : '#cbd5e1', ws, 0.95, 850);
         } else {
-          pushPoly([[0,0,0],[0,rd,0],[0,rd,rh],[0,0,rh]], isLight ? '#ece8e2' : '#cbd5e1', ws, 0.95, 850);
+          addBox(-wt, -wt, 0, rw + wt * 2, wt, 12, '#cfd5de', { bias: 700 });
         }
-      }
-      if (showE) pushPoly([[rw,0,0],[rw,rd,0],[rw,rd,rh],[rw,0,rh]], isLight ? '#e4dfd8' : '#b8c4d1', ws, 0.95, 850);
-      if (showS) pushPoly([[0,rd,0],[rw,rd,0],[rw,rd,rh],[0,rd,rh]], isLight ? '#ded9d2' : '#aab6c4', ws, 0.92, 850);
+        if (showS) addBox(-wt, rd, 0, rw + wt * 2, wt, rh, wallCap, { bias: 700 });
+        else addBox(-wt, rd, 0, rw + wt * 2, wt, 12, '#cfd5de', { bias: 700 });
 
-      for (const it of sp.items) {
-        const z0 = it.z || 0;
-        if (it.layer === 'ceiling' && !cam.showCeil) continue;
-        if (it.layer !== 'ceiling' && !cam.showFloor && it.type !== 'door' && it.type !== 'slidingDoor') continue;
+        if (showW) {
+          if (isLiving) addBox(-wt, 0, 0, wt, Math.min(119, rd), rh, wallCap, { bias: 700 });
+          else addBox(-wt, 0, 0, wt, rd, rh, wallCap, { bias: 700 });
+        } else {
+          addBox(-wt, 0, 0, wt, rd, 12, '#cfd5de', { bias: 700 });
+        }
+        if (showE) addBox(rw, 0, 0, wt, rd, rh, wallCap, { bias: 700 });
+        else addBox(rw, 0, 0, wt, rd, 12, '#cfd5de', { bias: 700 });
 
-        if (it.type === 'door') {
-          const dg = getDoorGeom(it, sp.room);
-          pushPoly([[dg.hx,dg.hy,0],[dg.leafX,dg.leafY,0],[dg.leafX,dg.leafY,it.h],[dg.hx,dg.hy,it.h]], shade(it.color, 1.15), '#334155', 0.94, 0);
-          continue;
+        drawSpaceItems(sp, 0, 0, { N: showN, S: showS, E: showE, W: showW }, true);
+
+        // Callout leader annotations (double-clickable!)
+        callouts.push({
+          anchor: [rw * 0.5, 0, showN ? rh * 0.72 : 12],
+          offset: [-80, -34],
+          text: isLiving ? `北牆 ${rw}cm（高白櫃 / 沙發）` : `北牆 ${rw}cm（菱格紋壁紙）`,
+          action: (ev) => openRoomDimsPopover(ev, scope),
+        });
+        callouts.push({
+          anchor: [rw * 0.5, rd, showS ? rh * 0.45 : 8],
+          offset: [86, 26],
+          text: isLiving ? `南牆（玄關大門側 · ${state.apt?.livSouthW ?? 404}cm）` : `南牆（走廊 ${state.apt?.corrW ?? 85}cm / 房門）`,
+          action: (ev) => openRoomDimsPopover(ev, scope),
+        });
+        callouts.push({
+          anchor: [0, rd * 0.5, showW ? rh * 0.52 : 10],
+          offset: [-92, 12],
+          text: `西牆深 ${rd}cm · 層高 ${rh}cm`,
+          action: (ev) => openRoomDimsPopover(ev, scope),
+        });
+      } else {
+        // ============ WHOLE APARTMENT 3D MODE ============
+        const L = aptL;
+        const rh = Math.max(L.subRoom.h, L.livRoom.h);
+        const lowH = cam.cutaway ? 105 : rh;
+        const wallCap = '#e4e8ee';
+        const tintFloor = (x, y, w, d, col, bias = 1280) => {
+          pushPoly([[x,y,0.1],[x+w,y,0.1],[x+w,y+d,0.1],[x,y+d,0.1]], isSage ? SAGE_BG : col, draftStroke, 1, bias, draftLw, [0,0,1]);
+        };
+
+        // Ground shadow under apartment perimeter
+        if (!isSage) {
+          pushPoly([[ -L.bathW + 30, 28, -14], [L.livEndX + L.balconyW + 38, 28, -14], [L.livEndX + L.balconyW + 38, L.corrBottomY + 42, -14], [-L.bathW + 30, L.corrBottomY + 42, -14]], 'rgba(71, 85, 105, 0.13)', 'transparent', 1, 1500);
         }
-        if (it.type === 'slidingDoor') {
-          const horiz = it.w >= it.d;
-          const hostVis = horiz ? (it.y < rd / 2 ? showN : showS) : (it.x > rw / 2 ? showE : showW);
-          if (!hostVis) {
-            addBox(it.x, it.y, 0, it.w, it.d, 3, '#0284c7', { stroke: '#0f172a', alpha: 0.7 });
-          } else if (!horiz) {
-            const gx = it.x > rw / 2 ? rw - 2 : 2;
-            pushPoly([[gx,it.y,0],[gx,it.y+it.d,0],[gx,it.y+it.d,it.h],[gx,it.y,it.h]], '#7dd3fc', '#0369a1', 0.36, 780);
-            faces.push({ line: [proj(gx, it.y + it.d/2, 0), proj(gx, it.y + it.d/2, it.h)], stroke: '#0369a1', depth: 770 });
-            // Flanking beige drapes
-            addBox(it.x - (it.x > rw/2 ? 4 : 0), Math.max(0, it.y - 16), 0, 10, 18, Math.min(rh - 5, 232), '#d6ccc2', { alpha: 0.92, bias: 740 });
-            addBox(it.x - (it.x > rw/2 ? 4 : 0), Math.min(rd - 18, it.y + it.d - 2), 0, 10, 18, Math.min(rh - 5, 232), '#d6ccc2', { alpha: 0.92, bias: 740 });
-          } else {
-            const gy = it.y < rd / 2 ? 2 : rd - 2;
-            pushPoly([[it.x,gy,0],[it.x+it.w,gy,0],[it.x+it.w,gy,it.h],[it.x,gy,it.h]], '#7dd3fc', '#0369a1', 0.36, 780);
-          }
-          continue;
+
+        // Base Floor Slabs
+        addBox(-L.bathW - wt, -wt, -12, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 12, '#d8d5ce', { bias: 1400 });
+        tintFloor(-L.bathW, 0, L.bathW, L.bathD, '#e3e8ec');                      // Bath
+        tintFloor(-L.bathW, L.bathD, L.bathW, L.corrBottomY - L.bathD, '#e7eee7'); // Kitchen
+        tintFloor(0, 0, L.subW, L.subD, '#f1e7d8');                               // Sublet
+        tintFloor(L.subW, 0, L.mateW, L.subD, '#f0e9df');                         // Roommate
+        tintFloor(0, L.subD, L.livX + L.alcW, L.corrW, '#ebe5dc');                // Corridor
+        tintFloor(L.livX, 0, L.livTotalW, L.livD, '#efe5d6');                     // Living
+        tintFloor(L.livEndX, 0, L.balconyW, L.livD, '#e2ebf0');                   // Balcony
+        tintFloor(L.livEndX, L.livD, L.balconyW, L.foyerH, '#e5e7eb');            // Storage shaft
+
+        // Floor tile grid across sublet & living
+        if (cam.grid3d) {
+          const gridStroke = isSage ? 'rgba(238,243,236,0.28)' : 'rgba(120,113,108,0.18)';
+          for (let gx = 60.3; gx < L.subW; gx += 60.3) pushLine([gx, 0, 0.4], [gx, L.subD, 0.4], gridStroke, 1220, 0.6);
+          for (let gy = 60.3; gy < L.subD; gy += 60.3) pushLine([0, gy, 0.4], [L.subW, gy, 0.4], gridStroke, 1220, 0.6);
+          for (let gx = L.livX + 60.3; gx < L.livEndX; gx += 60.3) pushLine([gx, 0, 0.4], [gx, L.livD, 0.4], gridStroke, 1220, 0.6);
+          for (let gy = 60.3; gy < L.livD; gy += 60.3) pushLine([L.livX, gy, 0.4], [L.livEndX, gy, 0.4], gridStroke, 1220, 0.6);
         }
-        if (it.type === 'outlet' || it.type === 'switch') {
-          const wside = nearestWall(it, rw, rd);
-          if ((wside === 'north' && !showN) || (wside === 'south' && !showS) || (wside === 'east' && !showE) || (wside === 'west' && !showW)) continue;
-          if (wside === 'north') pushPoly([[it.x,1.5,z0],[it.x+it.w,1.5,z0],[it.x+it.w,1.5,z0+it.h],[it.x,1.5,z0+it.h]], it.color, '#fff', 0.95, 790);
-          else if (wside === 'south') pushPoly([[it.x,rd-1.5,z0],[it.x+it.w,rd-1.5,z0],[it.x+it.w,rd-1.5,z0+it.h],[it.x,rd-1.5,z0+it.h]], it.color, '#fff', 0.95, 790);
-          else if (wside === 'east') pushPoly([[rw-1.5,it.y,z0],[rw-1.5,it.y+it.d,z0],[rw-1.5,it.y+it.d,z0+it.h],[rw-1.5,it.y,z0+it.h]], it.color, '#fff', 0.95, 790);
-          else pushPoly([[1.5,it.y,z0],[1.5,it.y+it.d,z0],[1.5,it.y+it.d,z0+it.h],[1.5,it.y,z0+it.h]], it.color, '#fff', 0.95, 790);
-          continue;
-        }
-        if (it.type === 'rug') {
-          pushPoly([[it.x,it.y,z0+1],[it.x+it.w,it.y,z0+1],[it.x+it.w,it.y+it.d,z0+1],[it.x,it.y+it.d,z0+1]], shade(it.color, 1.0), '#64748b', 0.72, 340);
-          continue;
-        }
-        if (it.type === 'downlight' || it.type === 'flush') {
-          addBox(it.x, it.y, z0, it.w, it.d, Math.max(2, it.h), it.color, { stroke: '#d97706', alpha: 0.78, bias: -8 });
-          continue;
-        }
-        if (it.type === 'ac') {
-          addBox(it.x, it.y, z0, it.w, it.d, it.h, it.color, { stroke: '#0284c7', bias: 10 });
-          continue;
-        }
-        if (it.type === 'beam') {
-          addBox(it.x, it.y, z0, it.w, it.d, it.h, it.color, { stroke: '#334155', alpha: 0.72 });
-          continue;
-        }
-        if (it.type === 'fan') {
-          addBox(it.x + it.w/2 - 6, it.y + it.d/2 - 6, z0, 12, 12, it.h, '#0284c7');
-          addBox(it.x, it.y + it.d/2 - 5, z0 + 6, it.w, 10, 3, it.color);
-          addBox(it.x + it.w/2 - 5, it.y, z0 + 6, 10, it.d, 3, it.color);
-          continue;
-        }
-        if (it.type === 'floorLamp') {
-          const cx = it.x + it.w / 2, cy = it.y + it.d / 2;
-          addBox(cx - 12, cy - 12, z0, 24, 24, 3, '#334155');
-          addBox(cx - 2, cy - 2, z0 + 3, 4, 4, Math.max(40, it.h - 21), '#475569');
-          addBox(cx - 12, cy - 12, z0 + Math.max(43, it.h - 18), 24, 24, 18, it.color, { stroke: '#d97706', alpha: 0.92 });
-          continue;
-        }
-        if (it.type === 'sofa') {
-          const sh = it.h * 0.46, ah = it.h * 0.68;
-          if (it.w >= it.d) {
-            const bk = Math.min(16, it.d * 0.25), arm = Math.min(14, it.w * 0.14);
-            addBox(it.x, it.y, z0, it.w, bk, it.h, it.color);
-            addBox(it.x, it.y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.92));
-            addBox(it.x + it.w - arm, it.y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.92));
-            addBox(it.x + arm, it.y + bk, z0, it.w - arm * 2, it.d - bk, sh, it.color);
-          } else {
-            const bk = Math.min(16, it.w * 0.25), arm = Math.min(14, it.d * 0.14);
-            addBox(it.x + it.w - bk, it.y, z0, bk, it.d, it.h, it.color);
-            addBox(it.x, it.y, z0, it.w - bk, arm, ah, shade(it.color, 0.92));
-            addBox(it.x, it.y + it.d - arm, z0, it.w - bk, arm, ah, shade(it.color, 0.92));
-            addBox(it.x, it.y + arm, z0, it.w - bk, it.d - arm * 2, sh, it.color);
-          }
-          continue;
-        }
-        if (it.type === 'tvStand') {
-          addBox(it.x, it.y, z0, it.w, it.d, it.h, it.color);
-          if (it.w >= it.d) {
-            const tw = Math.min(125, it.w * 0.72);
-            addBox(it.x + (it.w - tw)/2, it.y + it.d/2 - 3, z0 + it.h, tw * 0.18, 6, 8, '#334155');
-            addBox(it.x + (it.w - tw)/2 + tw*0.41, it.y + it.d/2 - 3, z0 + it.h, tw * 0.18, 6, 8, '#334155');
-            addBox(it.x + (it.w - tw)/2, it.y + it.d*0.58, z0 + it.h + 8, tw, 5, 58, '#0f172a', { stroke: '#475569' });
-          } else {
-            const td = Math.min(125, it.d * 0.72);
-            addBox(it.x + it.w*0.58, it.y + (it.d - td)/2, z0 + it.h + 8, 5, td, 58, '#0f172a', { stroke: '#475569' });
-          }
-          continue;
-        }
-        if (it.type === 'table') {
-          const lh = Math.max(12, it.h - 5);
-          const lg = Math.min(5, Math.min(it.w, it.d) * 0.12);
-          addBox(it.x + 2, it.y + 2, z0, lg, lg, lh, '#475569');
-          addBox(it.x + it.w - lg - 2, it.y + 2, z0, lg, lg, lh, '#475569');
-          addBox(it.x + 2, it.y + it.d - lg - 2, z0, lg, lg, lh, '#475569');
-          addBox(it.x + it.w - lg - 2, it.y + it.d - lg - 2, z0, lg, lg, lh, '#475569');
-          addBox(it.x, it.y, z0 + lh, it.w, it.d, 5, it.color);
-          continue;
-        }
-        if (it.type === 'bed') {
-          addBox(it.x, it.y, z0, it.w, it.d, it.h * 0.54, '#e2e8f0');
-          addBox(it.x + 2, it.y + 2, z0 + it.h * 0.54, it.w - 4, it.d - 4, it.h * 0.46, it.color);
-          if (it.d >= it.w) {
-            addBox(it.x, it.y, z0, it.w, 8, Math.max(85, it.h + 40), '#cbd5e1');
-            addBox(it.x + 12, it.y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc');
-            addBox(it.x + it.w/2 + 6, it.y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc');
-          } else {
-            addBox(it.x, it.y, z0, 8, it.d, Math.max(85, it.h + 40), '#cbd5e1');
-            addBox(it.x + 12, it.y + 12, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc');
-            addBox(it.x + 12, it.y + it.d/2 + 6, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc');
-          }
-          continue;
-        }
-        if (it.type === 'desk') {
-          const lh = Math.max(20, it.h - 5);
-          addBox(it.x + 2, it.y + 2, z0, 6, 6, lh, '#334155');
-          addBox(it.x + it.w - 8, it.y + 2, z0, 6, 6, lh, '#334155');
-          addBox(it.x + 2, it.y + it.d - 8, z0, 6, 6, lh, '#334155');
-          addBox(it.x + it.w - 8, it.y + it.d - 8, z0, 6, 6, lh, '#334155');
-          addBox(it.x, it.y, z0 + lh, it.w, it.d, 5, it.color);
-          if (it.w >= 90) {
-            addBox(it.x + it.w * 0.25, it.y + 10, z0 + it.h + 8, Math.min(72, it.w * 0.48), 4, 34, '#0f172a');
-            addBox(it.x + it.w * 0.48, it.y + 8, z0 + it.h, 12, 10, 8, '#334155');
-          }
-          continue;
-        }
-        if (it.type === 'rack') {
-          [0, 50, 105, 165, it.h - 4].forEach(sz => { if (sz < it.h) addBox(it.x, it.y, z0 + sz, it.w, it.d, 4, it.color); });
-          addBox(it.x, it.y, z0, 3, 3, it.h, '#475569');
-          addBox(it.x + it.w - 3, it.y, z0, 3, 3, it.h, '#475569');
-          addBox(it.x, it.y + it.d - 3, z0, 3, 3, it.h, '#475569');
-          addBox(it.x + it.w - 3, it.y + it.d - 3, z0, 3, 3, it.h, '#475569');
-          continue;
-        }
-        if (it.type === 'chair') {
-          addBox(it.x + 8, it.y + 8, z0, Math.max(8, it.w - 16), Math.max(8, it.d - 16), it.h * 0.42, '#334155');
-          addBox(it.x + 6, it.y + 6, z0 + it.h * 0.42, Math.max(8, it.w - 12), Math.max(8, it.d - 12), 8, it.color);
-          if (it.h >= 65) addBox(it.x + 8, it.y + it.d - 12, z0 + it.h * 0.5, Math.max(8, it.w - 16), 8, it.h * 0.48, it.color);
-          continue;
-        }
-        addBox(it.x, it.y, z0, it.w, it.d, it.h, it.color);
+
+        // Back / Exterior Full Walls (cutaway keeps front walls low for clear interior view!)
+        const backH = rh;
+        // Long North wall across full apartment
+        addBox(-L.bathW - wt, -wt, 0, L.totalSpanW + wt * 2, wt, backH, wallCap, { bias: 700 });
+        // West exterior wall (bath + kitchen)
+        addBox(-L.bathW - wt, 0, 0, wt, L.corrBottomY, backH, wallCap, { bias: 700 });
+        // East exterior wall (balcony outer wall kept low when cutaway)
+        addBox(L.livEndX + L.balconyW, 0, 0, wt, L.corrBottomY, lowH, wallCap, { bias: 700 });
+        // South exterior wall (low cutaway so corridor & foyer open cleanly)
+        addBox(-L.bathW - wt, L.corrBottomY, 0, L.bathW + L.entryEndX + wt, wt, cam.cutaway ? 18 : rh, '#cfd5de', { bias: 700 });
+        // Interior partition walls (clean cutaway height when enabled)
+        addBox(0, 0, 0, wt * 0.75, L.subD, lowH, wallCap, { bias: 680 });                   // Bath/Sublet wet wall
+        addBox(-L.bathW, L.bathD, 0, L.bathW, wt * 0.65, lowH, wallCap, { bias: 680 });     // Bath/Kitchen
+        addBox(L.subW, 0, 0, wt * 0.75, L.subD, lowH, wallCap, { bias: 680 });              // Sublet/Roommate
+        addBox(L.livX, 0, 0, wt * 0.75, L.alcD, lowH, wallCap, { bias: 680 });              // Roommate/Living alcove
+        addBox(0, L.subD, 0, L.subW + L.mateW, wt * 0.75, lowH, wallCap, { bias: 680 });    // Corridor North wall
+        addBox(L.entryEndX, L.livD, 0, L.livEndX - L.entryEndX, wt * 0.75, lowH, wallCap, { bias: 680 }); // Living South wall
+        addBox(L.livEndX, 0, 0, wt * 0.6, L.livD, cam.cutaway ? 24 : rh, '#cbd5e1', { bias: 680 }); // Living/Balcony track curb
+
+        // Bath & Kitchen simple architectural fixtures (matches Image 2 aesthetic!)
+        addBox(-L.bathW + 8, 12, 0, 58, 62, 85, '#e2e8f0');                  // Washer
+        addBox(-L.bathW + 82, 10, 0, 42, 60, 74, '#f1f5f9');                 // Toilet
+        addBox(-L.bathW + 10, L.bathD + 12, 0, 52, L.corrBottomY - L.bathD - 28, 78, '#d9e3d8'); // Kitchen counter
+        // Inset sink on counter
+        pushPoly([[-L.bathW+18, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+98, 78.6], [-L.bathW+18, L.bathD+98, 78.6]], '#f8fafc', draftStroke, 1, 200);
+        // Kitchen upper cabinet
+        addBox(-L.bathW + 8, L.bathD + 12, 145, 32, Math.min(130, L.corrBottomY - L.bathD - 36), 62, '#e2e8f0');
+
+        // Live Sublet Bedroom & Public Living Room items!
+        const wFlags = { N: true, S: !cam.cutaway, E: true, W: !cam.cutaway };
+        drawSpaceItems(state.spaces.sublet, 0, 0, wFlags, false);
+        drawSpaceItems(state.spaces.living, L.livX, 0, wFlags, false);
+
+        // Callouts for Whole Apartment 3D
+        callouts.push({ anchor: [L.subW * 0.5, L.subD * 0.45, 70], offset: [-45, -72], text: `分租 ${L.subW}×${L.subD}cm`, action: (ev) => openRoomDimsPopover(ev, 'sublet') });
+        callouts.push({ anchor: [L.subW + L.mateW * 0.5, L.subD * 0.5, 45], offset: [0, -78], text: `室友房 ${L.mateW}×${L.subD}cm`, action: (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整室友房寬度 (cm)', fields: [{ key: 'mateW', label: '室友房寬', value: L.a.mateW, min: 180, max: 700, step: 1 }], onApply: v => Object.assign(L.a, v) }) });
+        callouts.push({ anchor: [L.livX + L.livTotalW * 0.5, L.livD * 0.4, 70], offset: [45, -75], text: `公共客廳 ${L.livTotalW}×${L.livD}cm`, action: (ev) => openRoomDimsPopover(ev, 'living') });
+        callouts.push({ anchor: [L.subW * 0.8, L.subD + L.corrW * 0.5, 16], offset: [-10, 42], text: `走廊淨寬 ${L.corrW}cm`, action: (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整走廊淨寬 (cm)', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200, step: 1 }], onApply: v => Object.assign(L.a, v) }) });
       }
 
+      // Painter's sort back-to-front
       faces.sort((a, b) => b.depth - a.depth);
       for (const f of faces) {
+        if (f.custom) { f.custom(); continue; }
         if (f.line) {
+          ctx.save();
+          if (f.dash) ctx.setLineDash(f.dash);
           ctx.beginPath(); ctx.moveTo(f.line[0].x, f.line[0].y); ctx.lineTo(f.line[1].x, f.line[1].y);
-          ctx.strokeStyle = f.stroke; ctx.lineWidth = 1; ctx.stroke();
+          ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lw || 1; ctx.stroke();
+          ctx.restore();
         } else {
           ctx.save(); ctx.globalAlpha = f.alpha; ctx.beginPath();
           ctx.moveTo(f.ps[0].x, f.ps[0].y);
           for (let i = 1; i < f.ps.length; i++) ctx.lineTo(f.ps[i].x, f.ps[i].y);
-          ctx.closePath(); ctx.fillStyle = f.fill; ctx.fill();
-          if (f.stroke !== 'transparent') { ctx.strokeStyle = f.stroke; ctx.lineWidth = 1; ctx.stroke(); }
+          ctx.closePath();
+          if (f.fill !== 'transparent') { ctx.fillStyle = f.fill; ctx.fill(); }
+          if (f.stroke !== 'transparent') { ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lw || 1; ctx.lineJoin = 'round'; ctx.stroke(); }
           ctx.restore();
         }
       }
 
-      const pn = proj(rw / 2, -16, showN ? rh + 24 : 4);
-      const ps = proj(rw / 2, rd + 26, showS ? rh + 24 : 4);
-      ctx.font = 'bold 13px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.lineWidth = 4;
-      ctx.lineJoin = 'round';
-      ctx.strokeStyle = isLight ? 'rgba(255,255,255,0.88)' : 'rgba(15,23,42,0.88)';
-      ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
-      const ny = Math.max(20, pn.y), syLabel = Math.min(H - 34, ps.y);
-      const nLbl = isLiving ? '北牆（高白櫃 / 沙發區）' : '北牆（菱格紋壁紙）';
-      const sLbl = isLiving ? '南牆（玄關大門 / 電視區）' : '南牆（走廊 85cm / 房門）';
-      ctx.strokeText(nLbl, pn.x, ny); ctx.fillText(nLbl, pn.x, ny);
-      ctx.strokeText(sLbl, ps.x, syLabel); ctx.fillText(sLbl, ps.x, syLabel);
+      // Architectural Callout & Leader Annotation Layer
+      last3dCalloutHits = [];
+      if (showLabels) {
+        ctx.save();
+        ctx.font = '600 12px sans-serif';
+        callouts.forEach(c => {
+          const p = proj(...c.anchor);
+          const lx = Math.max(92, Math.min(W - 92, p.x + c.offset[0]));
+          const ly = Math.max(28, Math.min(H - 36, p.y + c.offset[1]));
+          const midX = lx + (p.x < lx ? -16 : 16);
+          // Dashed leader line
+          ctx.beginPath();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = isSage ? 'rgba(238,243,236,0.85)' : 'rgba(71,85,105,0.68)';
+          ctx.lineWidth = 1.1;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(midX, ly);
+          ctx.lineTo(lx, ly);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          // Anchor dot
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = isSage ? SAGE_LINE : '#334155'; ctx.fill();
+          // Stadium pill
+          const tw = ctx.measureText(c.text).width + 20;
+          const th = 24;
+          const rx = Math.max(8, Math.min(W - tw - 8, lx - tw / 2));
+          const ry = ly - th / 2;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, tw, th, 12);
+          ctx.fillStyle = isSage ? 'rgba(131,155,123,0.92)' : 'rgba(255,255,255,0.92)';
+          ctx.fill();
+          ctx.strokeStyle = isSage ? SAGE_LINE : 'rgba(100,116,139,0.55)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.fillStyle = isSage ? SAGE_LINE : '#1e293b';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.text, rx + tw / 2, ly + 0.5);
+          last3dCalloutHits.push({ x: rx, y: ry, w: tw, h: th, action: c.action });
+        });
+        ctx.restore();
+      }
     }
 
     const c3d = document.getElementById('canvas3d');
     let orbit = null;
-    c3d.addEventListener('pointerdown', e => { orbit = { x: e.clientX, y: e.clientY, yaw: cur().cam.yaw, pitch: cur().cam.pitch }; c3d.setPointerCapture(e.pointerId); });
+    c3d.addEventListener('pointerdown', e => {
+      const cam = getActiveCam();
+      orbit = { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch };
+      c3d.setPointerCapture(e.pointerId);
+    });
     c3d.addEventListener('pointermove', e => {
       if (!orbit) return;
-      cur().cam.yaw = (orbit.yaw - (e.clientX - orbit.x) * 0.45 + 360) % 360;
-      cur().cam.pitch = Math.max(10, Math.min(85, orbit.pitch + (e.clientY - orbit.y) * 0.35));
+      const cam = getActiveCam();
+      cam.yaw = (orbit.yaw - (e.clientX - orbit.x) * 0.45 + 360) % 360;
+      cam.pitch = Math.max(10, Math.min(85, orbit.pitch + (e.clientY - orbit.y) * 0.35));
       syncCamInputs();
       render3D();
       persistAll();
     });
     c3d.addEventListener('pointerup', () => orbit = null);
-    c3d.addEventListener('wheel', e => { e.preventDefault(); cur().cam.zoom = Math.max(0.55, Math.min(1.85, cur().cam.zoom - e.deltaY * 0.001)); render3D(); persistAll(); }, { passive: false });
+    c3d.addEventListener('wheel', e => {
+      e.preventDefault();
+      const cam = getActiveCam();
+      cam.zoom = Math.max(0.55, Math.min(2.1, (cam.zoom || 1) - e.deltaY * 0.001));
+      render3D();
+      persistAll();
+    }, { passive: false });
+    c3d.addEventListener('dblclick', e => {
+      const rect = c3d.getBoundingClientRect();
+      const sx = (e.clientX - rect.left) * (c3d.width / rect.width);
+      const sy = (e.clientY - rect.top) * (c3d.height / rect.height);
+      const hit = last3dCalloutHits.find(h => sx >= h.x && sx <= h.x + h.w && sy >= h.y && sy <= h.y + h.h);
+      if (hit && hit.action) hit.action(e);
+    });
 
     // ============ RENDER WHOLE APARTMENT (REAL CM SCALE + LIVE DUAL FURNITURE) ============
     const APT_INFO = {
@@ -3494,124 +4370,198 @@
       }
     }
 
+    function renderAptDimTable(L) {
+      const tbl = document.getElementById('apt-dim-table');
+      if (!tbl) return;
+      const rows = [
+        { k: '走廊淨寬', val: `${L.corrW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整走廊淨寬 (cm)', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '走廊南長牆', val: `${L.totalCorrLen} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房寬度（連動總長）', fields: [{ key: 'mateW', label: '室友房寬', value: L.a.mateW, min: 180, max: 700, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '廚房→分租門', val: `${L.doorX} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整分租門距西牆 (cm)', fields: [{ key: 'doorX', label: '門位置 X', value: L.doorX, min: 0, max: L.subW - L.doorW, step: 1 }], onApply: v => { const d = state.spaces.sublet.items.find(it => it.type === 'door'); if (d && v.doorX !== undefined) d.x = v.doorX; } }) },
+        { k: '分租門洞寬', val: `${L.doorW} cm`, fn: e => openItemPopover(e, state.spaces.sublet.items.find(it => it.type === 'door')) },
+        { k: '室友房寬', val: `${L.mateW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房寬與段長 (cm)', fields: [{ key: 'mateW', label: '總寬', value: L.a.mateW, min: 180, max: 700, step: 1 }, { key: 'mateSegA', label: '前段', value: L.a.mateSegA, min: 60, max: 600, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '客廳西北凹槽', val: `${L.alcW} × ${L.alcD} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整高白櫃凹槽 (cm)', fields: [{ key: 'alcW', label: '凹槽寬', value: L.a.alcW, min: 0, max: 200, step: 1 }, { key: 'alcD', label: '凹槽深', value: L.a.alcD, min: 0, max: L.livD - 60, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '客廳櫃東北牆', val: `${L.livMainW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整客廳櫃東淨長 (cm)', fields: [{ key: 'livMainW', label: '櫃東淨長', value: L.livMainW, min: 180, max: 900, step: 1 }], onApply: v => { if (v.livMainW !== undefined) state.spaces.living.room.w = v.livMainW + L.alcW; } }) },
+        { k: '客廳／陽台深', val: `${L.livD} cm`, fn: e => openRoomDimsPopover(e, 'living') },
+        { k: '客廳南牆淨長', val: `${L.livSouthW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整客廳南牆淨長 (cm)', fields: [{ key: 'livSouthW', label: '南牆淨長', value: L.a.livSouthW, min: 150, max: L.livTotalW, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '衛浴寬×深', val: `${L.bathW} × ${L.bathD} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整衛浴尺寸 (cm)', fields: [{ key: 'bathW', label: '衛浴寬', value: L.a.bathW, min: 120, max: 400, step: 1 }, { key: 'bathD', label: '衛浴深', value: L.a.bathD, min: 100, max: L.corrBottomY - 100, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '陽台深度', val: `${L.balconyW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整陽台深度 (cm)', fields: [{ key: 'balconyW', label: '陽台深', value: L.a.balconyW, min: 60, max: 300, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '全戶參考總長', val: `${L.totalSpanW} cm`, fn: e => openRoomDimsPopover(e, 'sublet') },
+      ];
+      tbl.innerHTML = '';
+      rows.forEach(r => {
+        const kSpan = document.createElement('span'); kSpan.textContent = r.k;
+        const vSpan = document.createElement('span');
+        vSpan.className = 'cm-editable text-right text-[var(--foreground)] font-semibold';
+        vSpan.textContent = r.val;
+        vSpan.title = '點兩下直接調整公分數';
+        vSpan.addEventListener('dblclick', (e) => { e.stopPropagation(); r.fn(e); });
+        tbl.appendChild(kSpan); tbl.appendChild(vSpan);
+      });
+    }
+
     function renderApt() {
+      const L = computeAptLayout();
       const svg = document.getElementById('apt-svg');
       const showScan = document.getElementById('apt-chk-scan').checked;
       const showDims = document.getElementById('apt-chk-dims').checked;
       const showFurn = document.getElementById('apt-chk-furn').checked;
+      svg.setAttribute('viewBox', `${-L.bathW - 48} -66 ${L.totalSpanW + 96} ${L.corrBottomY + 178}`);
       svg.innerHTML = '';
 
-      const rooms = [
-        { k: 'bath', x: -215, y: 0, w: 215, h: 170, fill: '#94a3b8', stroke: '#64748b', t: '衛 + 洗衣機', s: '洗衣機 / 淋浴濕區' },
-        { k: 'kitchen', x: -215, y: 170, w: 215, h: 232, fill: '#22c55e', stroke: '#16a34a', t: '廚 房', s: '系統廚具 / 水槽區' },
-        { k: 'sublet', x: 0, y: 0, w: 422, h: 302, fill: '#8b5cf6', stroke: '#7c3aed', t: '分租（點此編輯）', s: `${state.spaces.sublet.room.w}×${state.spaces.sublet.room.d}` },
-        { k: 'roommate', x: 422, y: 0, w: 401, h: 309, fill: '#f59e0b', stroke: '#d97706', t: '室友房', s: '約 401×309 (參考區)' },
-        { k: 'living', x: 879, y: 0, w: 442, h: 283, fill: '#3b82f6', stroke: '#2563eb', t: '公共客廳（點此編輯）', s: `${state.spaces.living.room.w}×${state.spaces.living.room.d} (含凹槽)` },
-        { k: 'balcony', x: 1321, y: 0, w: 120, h: 283, fill: '#0ea5e9', stroke: '#0284c7', t: '陽台', s: '曬衣區' },
-      ];
+      const titleHalo = 'paint-order:stroke;stroke:var(--canvas-surface);stroke-width:8px;stroke-linejoin:round;';
+      const livingPts = `${L.livX},0 ${L.livEndX},0 ${L.livEndX},${L.livD} ${L.livX},${L.livD} ${L.livX},0`;
 
-      rooms.forEach(r => {
-        const g = el('g', { class: 'cursor-pointer' });
-        g.appendChild(el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, fill: r.fill, 'fill-opacity': (r.k === 'sublet' || r.k === 'living') ? '0.20' : '0.14', stroke: r.stroke, 'stroke-width': (r.k === 'sublet' || r.k === 'living') ? 5 : 3 }));
-        g.addEventListener('click', () => showAptDetail(r.k));
-        svg.appendChild(g);
+      // Base room fills (100% flush alignment — ZERO gaps or slant!)
+      const addRoomRect = (k, x, y, w, h, fill, stroke, sw) => {
+        const r = el('rect', { x, y, width: w, height: h, fill, 'fill-opacity': (k === 'sublet' || k === 'living') ? '0.18' : '0.13', stroke, 'stroke-width': sw, class: 'cursor-pointer' });
+        r.addEventListener('click', () => showAptDetail(k));
+        svg.appendChild(r);
+      };
+      addRoomRect('bath', -L.bathW, 0, L.bathW, L.bathD, '#94a3b8', '#64748b', 3);
+      addRoomRect('kitchen', -L.bathW, L.bathD, L.bathW, L.corrBottomY - L.bathD, '#22c55e', '#16a34a', 3);
+      addRoomRect('sublet', 0, 0, L.subW, L.subD, '#8b5cf6', '#7c3aed', 4);
+      addRoomRect('roommate', L.subW, 0, L.mateW, L.subD, '#f59e0b', '#d97706', 3.5);
+      addRoomRect('balcony', L.livEndX, 0, L.balconyW, L.livD, '#0ea5e9', '#0284c7', 3);
+
+      // Corridor fill (flush between y=subD and y=corrBottomY, open passage right into living room!)
+      const corrBg = el('polygon', {
+        points: `0,${L.subD} ${L.livX},${L.subD} ${L.livX},${L.livD} ${L.entryEndX},${L.livD} ${L.entryEndX},${L.corrBottomY} 0,${L.corrBottomY}`,
+        fill: '#eab308', 'fill-opacity': '0.10', class: 'cursor-pointer',
       });
+      corrBg.addEventListener('click', () => showAptDetail('corridor'));
+      svg.appendChild(corrBg);
 
-      // NW cabinet alcove visual
-      svg.appendChild(el('rect', { x: 823, y: 0, width: 56, height: 119, fill: '#64748b', 'fill-opacity': '0.18', stroke: '#475569', 'stroke-dasharray': '8,6', 'stroke-width': 2.5 }));
+      // Living room unified L-block (includes NW alcove cleanly)
+      const livPoly = el('polygon', {
+        points: livingPts,
+        fill: '#3b82f6', 'fill-opacity': '0.17', stroke: '#2563eb', 'stroke-width': 3.5, class: 'cursor-pointer',
+      });
+      livPoly.addEventListener('click', () => showAptDetail('living'));
+      svg.appendChild(livPoly);
 
-      // Live dual-space mini furniture layer (clipped to apartment wall bounds)
+      // NW cabinet alcove dashed guide
+      if (L.alcW > 0 && L.alcD > 0) {
+        svg.appendChild(el('rect', { x: L.livX, y: 0, width: L.alcW, height: L.alcD, fill: '#64748b', 'fill-opacity': '0.18', stroke: '#475569', 'stroke-dasharray': '8,6', 'stroke-width': 2.2 }));
+      }
+
+      // Live dual-space mini furniture layer clipped accurately to room walls
       if (showFurn) {
         const defs = el('defs');
         const cs = el('clipPath', { id: 'clip-apt-sublet' });
-        cs.appendChild(el('rect', { x: 0, y: 0, width: 422, height: 302 }));
+        cs.appendChild(el('rect', { x: 0, y: 0, width: L.subW, height: L.subD }));
         const cl = el('clipPath', { id: 'clip-apt-living' });
-        cl.appendChild(el('rect', { x: 823, y: 0, width: 498, height: 283 }));
+        cl.appendChild(el('rect', { x: L.livX, y: 0, width: L.livTotalW, height: L.livD }));
         defs.appendChild(cs); defs.appendChild(cl);
         svg.appendChild(defs);
-
         const drawMini = (items, ox, oy, clipId) => {
-          const mg = el('g', { opacity: '0.58', 'pointer-events': 'none', 'clip-path': `url(#${clipId})` });
+          const mg = el('g', { opacity: '0.62', 'pointer-events': 'none', 'clip-path': `url(#${clipId})` });
           items.forEach(it => {
             if (it.layer === 'ceiling' || it.type === 'outlet' || it.type === 'switch' || it.type === 'door' || it.type === 'slidingDoor') return;
             mg.appendChild(el('rect', {
               x: ox + it.x, y: oy + it.y, width: it.w, height: it.d,
-              fill: it.color, 'fill-opacity': it.type === 'rug' ? '0.35' : '0.78',
-              stroke: '#1e293b', 'stroke-width': 1.8,
+              fill: it.color, 'fill-opacity': it.type === 'rug' ? '0.32' : '0.78',
+              stroke: '#334155', 'stroke-width': 1.8,
             }));
           });
           svg.appendChild(mg);
         };
         drawMini(state.spaces.sublet.items, 0, 0, 'clip-apt-sublet');
-        drawMini(state.spaces.living.items, 823, 0, 'clip-apt-living');
+        drawMini(state.spaces.living.items, L.livX, 0, 'clip-apt-living');
       }
 
-      // Foyer / utility X box markers
-      svg.appendChild(el('rect', { x: 1321, y: 283, width: 120, height: 119, fill: 'none', stroke: '#64748b', 'stroke-width': 3 }));
-      svg.appendChild(el('line', { x1: 1321, y1: 283, x2: 1441, y2: 402, stroke: '#64748b', 'stroke-width': 2 }));
-      svg.appendChild(el('line', { x1: 1441, y1: 283, x2: 1321, y2: 402, stroke: '#64748b', 'stroke-width': 2 }));
-      svg.appendChild(el('text', { x: 1381, y: 348, 'text-anchor': 'middle', 'font-size': 19, fill: 'currentColor', opacity: '0.9', style: 'paint-order:stroke;stroke:var(--content);stroke-width:6px;stroke-linejoin:round;' }, '管道/儲藏'));
-      svg.appendChild(el('text', { x: 1128, y: 348, 'text-anchor': 'middle', 'font-size': 20, fill: '#15803d', 'font-weight': '600' }, '玄關大門側'));
-      svg.appendChild(el('line', { x1: 930, y1: 283, x2: 1015, y2: 283, stroke: '#15803d', 'stroke-width': 10 }));
+      // Utility / Storage box (flush with balcony & corridor bottom)
+      svg.appendChild(el('rect', { x: L.livEndX, y: L.foyerY, width: L.balconyW, height: L.foyerH, fill: '#f1f5f9', 'fill-opacity': '0.5', stroke: '#64748b', 'stroke-width': 2.5 }));
+      svg.appendChild(el('line', { x1: L.livEndX, y1: L.foyerY, x2: L.livEndX + L.balconyW, y2: L.corrBottomY, stroke: '#94a3b8', 'stroke-width': 1.8 }));
+      svg.appendChild(el('line', { x1: L.livEndX + L.balconyW, y1: L.foyerY, x2: L.livEndX, y2: L.corrBottomY, stroke: '#94a3b8', 'stroke-width': 1.8 }));
+      svg.appendChild(el('text', { x: L.livEndX + L.balconyW / 2, y: L.foyerY + L.foyerH / 2 + 6, 'text-anchor': 'middle', 'font-size': 18, fill: 'var(--foreground)', style: titleHalo }, '管道/儲藏'));
 
-      // Wet wall & window marks
-      svg.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 170, stroke: '#ef4444', 'stroke-width': 10, 'stroke-dasharray': '18,10' }));
-      svg.appendChild(el('line', { x1: -215, y1: 30, x2: -215, y2: 115, stroke: '#0ea5e9', 'stroke-width': 10 }));
-      svg.appendChild(el('line', { x1: -215, y1: 215, x2: -215, y2: 330, stroke: '#0ea5e9', 'stroke-width': 10 }));
-      svg.appendChild(el('line', { x1: 1321, y1: 35, x2: 1321, y2: 255, stroke: '#0ea5e9', 'stroke-width': 10 }));
+      // Architectural continuous contour outline (ALIGNED — NO broken blue stub, open threshold at kitchen!)
+      if (showScan) {
+        svg.appendChild(el('polyline', {
+          points: `0,${L.subD} ${L.livX},${L.subD} ${L.livX},${L.alcD} ${L.livMainX},${L.alcD} ${L.livMainX},0 ${L.livEndX},0 ${L.livEndX},${L.livD} ${L.entryEndX},${L.livD} ${L.entryEndX},${L.corrBottomY} 0,${L.corrBottomY}`,
+          fill: 'none', stroke: 'var(--foreground)', 'stroke-width': 6.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round',
+        }));
+      }
+      // Kitchen / Corridor open threshold (dashed, NOT a blocking solid wall)
+      svg.appendChild(el('line', { x1: 0, y1: L.subD, x2: 0, y2: L.corrBottomY, stroke: '#16a34a', 'stroke-width': 4, 'stroke-dasharray': '10,8' }));
+      // Bedroom door flush directly on corridor north wall y = subD
+      svg.appendChild(el('line', { x1: L.doorX, y1: L.subD, x2: L.doorX + L.doorW, y2: L.subD, stroke: '#7c3aed', 'stroke-width': 12, 'stroke-linecap': 'butt' }));
+      // Main entry door flush on living south wall
+      svg.appendChild(el('line', { x1: L.entryEndX + 12, y1: L.livD, x2: L.entryEndX + 102, y2: L.livD, stroke: '#15803d', 'stroke-width': 11 }));
+      svg.appendChild(el('text', { x: L.entryEndX + L.livSouthW * 0.5, y: L.livD + 52, 'text-anchor': 'middle', 'font-size': 20, fill: '#15803d', 'font-weight': '600' }, '玄關大門側'));
 
-      // Corridor scan polygon
-      const cg = el('g', { class: 'cursor-pointer' });
-      cg.appendChild(el('polygon', {
-        points: '0,317 756,317 823,309 823,119 879,119 879,0 1321,0 1321,283 917,283 917,402 0,402',
-        fill: '#eab308', 'fill-opacity': showScan ? '0.09' : '0.02',
-        stroke: showScan ? 'var(--foreground)' : 'none', 'stroke-width': showScan ? 7 : 0, 'stroke-linejoin': 'round',
-      }));
-      cg.appendChild(el('text', { x: 430, y: 368, 'text-anchor': 'middle', 'font-size': 25, 'font-weight': '600', fill: 'currentColor' }, '走廊（淨寬 85cm · 長 918cm）'));
-      cg.appendChild(el('line', { x1: 337, y1: 317, x2: 423, y2: 317, stroke: '#7c3aed', 'stroke-width': 12 }));
-      cg.addEventListener('click', () => showAptDetail('corridor'));
-      svg.appendChild(cg);
+      // Wet wall & exterior windows
+      svg.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: L.bathD, stroke: '#ef4444', 'stroke-width': 9, 'stroke-dasharray': '18,10' }));
+      svg.appendChild(el('line', { x1: -L.bathW, y1: 28, x2: -L.bathW, y2: Math.min(115, L.bathD - 24), stroke: '#0ea5e9', 'stroke-width': 9 }));
+      svg.appendChild(el('line', { x1: -L.bathW, y1: L.bathD + 38, x2: -L.bathW, y2: L.corrBottomY - 40, stroke: '#0ea5e9', 'stroke-width': 9 }));
+      svg.appendChild(el('line', { x1: L.livEndX, y1: 32, x2: L.livEndX, y2: L.livD - 26, stroke: '#0ea5e9', 'stroke-width': 9 }));
 
-      // Room labels drawn above furniture with stroke halos
-      const titleHalo = 'paint-order:stroke;stroke:var(--content);stroke-width:8px;stroke-linejoin:round;';
-      rooms.forEach(r => {
+      // Room Titles & Double-Clickable W×D Subtitles
+      const labelDefs = [
+        { k: 'bath', cx: -L.bathW/2, cy: L.bathD/2, t: '衛 + 洗衣機', s: `${L.bathW}×${L.bathD}`, dbl: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整衛浴尺寸 (cm)', fields: [{ key: 'bathW', label: '寬', value: L.a.bathW, min: 120, max: 400 }, { key: 'bathD', label: '深', value: L.a.bathD, min: 100, max: L.corrBottomY - 100 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: 'kitchen', cx: -L.bathW/2, cy: L.bathD + (L.corrBottomY - L.bathD)/2, t: '廚 房', s: '系統廚具 / 水槽', dbl: null },
+        { k: 'sublet', cx: L.subW/2, cy: L.subD/2, t: '分租房間（點選編輯）', s: `${L.subW}×${L.subD}`, dbl: e => openRoomDimsPopover(e, 'sublet') },
+        { k: 'roommate', cx: L.subW + L.mateW/2, cy: L.subD/2, t: '室友房', s: `${L.mateW}×${L.subD}`, dbl: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房寬度 (cm)', fields: [{ key: 'mateW', label: '寬 W', value: L.a.mateW, min: 180, max: 700 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: 'living', cx: L.livMainX + L.livMainW/2, cy: L.livD/2, t: '公共客廳（點選編輯）', s: `${L.livTotalW}×${L.livD} (含凹槽)`, dbl: e => openRoomDimsPopover(e, 'living') },
+        { k: 'balcony', cx: L.livEndX + L.balconyW/2, cy: L.livD/2, t: '陽台', s: `深 ${L.balconyW}`, dbl: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整陽台深度 (cm)', fields: [{ key: 'balconyW', label: '深度', value: L.a.balconyW, min: 60, max: 300 }], onApply: v => Object.assign(L.a, v) }) },
+      ];
+      labelDefs.forEach(d => {
         const lg = el('g', { class: 'cursor-pointer' });
-        lg.appendChild(el('text', { x: r.x + r.w / 2, y: r.y + r.h / 2 - 12, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': '700', fill: 'currentColor', style: titleHalo }, r.t));
-        lg.appendChild(el('text', { x: r.x + r.w / 2, y: r.y + r.h / 2 + 24, 'text-anchor': 'middle', 'font-size': 21, fill: 'currentColor', opacity: '0.88', style: titleHalo }, r.s));
-        lg.addEventListener('click', () => showAptDetail(r.k));
+        lg.appendChild(el('text', { x: d.cx, y: d.cy - 12, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': '700', fill: 'var(--foreground)', style: titleHalo }, d.t));
+        const subTx = el('text', { x: d.cx, y: d.cy + 22, 'text-anchor': 'middle', 'font-size': 20, 'font-family': 'monospace', fill: 'var(--foreground)', opacity: '0.9', style: titleHalo, class: d.dbl ? 'cm-editable' : '' }, d.s);
+        if (d.dbl) {
+          subTx.appendChild(el('title', {}, '點兩下直接調整尺寸 (cm)'));
+          subTx.addEventListener('dblclick', (e) => { e.stopPropagation(); d.dbl(e); });
+        }
+        lg.appendChild(subTx);
+        lg.addEventListener('click', () => showAptDetail(d.k));
         svg.appendChild(lg);
       });
-      svg.appendChild(el('text', { x: 851, y: 65, 'text-anchor': 'middle', 'font-size': 16, fill: 'currentColor', transform: 'rotate(-90 851 65)', style: titleHalo }, '高白櫃/凹槽'));
+      if (L.alcW >= 32) {
+        svg.appendChild(el('text', { x: L.livX + L.alcW/2, y: L.alcD/2, 'text-anchor': 'middle', 'font-size': 15, fill: 'var(--foreground)', transform: `rotate(-90 ${L.livX + L.alcW/2} ${L.alcD/2})`, style: titleHalo }, '高白櫃/凹槽'));
+      }
+      const corrTx = el('text', { x: (L.entryEndX) / 2, y: L.subD + L.corrW / 2 + 8, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': '600', fill: 'var(--foreground)', class: 'cm-editable', style: titleHalo }, `走廊（淨寬 ${L.corrW}cm · 長 ${L.totalCorrLen}cm）`);
+      corrTx.appendChild(el('title', {}, '點兩下直接調整走廊淨寬 (cm)'));
+      corrTx.addEventListener('dblclick', (e) => { e.stopPropagation(); openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整走廊淨寬 (cm)', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200 }], onApply: v => Object.assign(L.a, v) }); });
+      svg.appendChild(corrTx);
 
+      // Clean, Non-Overlapping, Double-Clickable Dimension Labels
       if (showDims) {
         const dc = 'var(--foreground)';
-        const lbl = (x, y, t, col = dc, sz = 23, rot = 0) => {
-          const tx = el('text', { x, y, 'text-anchor': 'middle', 'font-size': sz, 'font-family': 'monospace', 'font-weight': '700', fill: col, style: 'paint-order:stroke;stroke:var(--content);stroke-width:7px;stroke-linejoin:round;' }, t);
+        const lbl = (x, y, t, col, sz, rot, onDbl) => {
+          const tx = el('text', { x, y, 'text-anchor': 'middle', 'font-size': sz, 'font-family': 'monospace', 'font-weight': '700', fill: col, class: onDbl ? 'cm-editable' : '', style: titleHalo }, t);
           if (rot) tx.setAttribute('transform', `rotate(${rot} ${x} ${y})`);
+          if (onDbl) {
+            tx.appendChild(el('title', {}, '點兩下直接調整公分數'));
+            tx.addEventListener('dblclick', (e) => { e.stopPropagation(); onDbl(e); });
+          }
           svg.appendChild(tx);
         };
-        lbl(168, 286, '337', '#7c3aed', 21);
-        lbl(378, 286, '門86', '#7c3aed', 21);
-        lbl(590, 290, '333', '#b45309', 21);
-        lbl(786, 286, '68', '#b45309', 19);
-        lbl(794, 210, '190', '#2563eb', 21, -90);
-        lbl(852, 148, '56', '#2563eb', 18);
-        lbl(906, 62, '119', '#2563eb', 19, -90);
-        lbl(1100, -18, '442 cm', '#2563eb', 24);
-        lbl(1290, 142, '283', '#2563eb', 23, 90);
-        lbl(1118, 265, '404 cm', '#2563eb', 22);
-        lbl(890, 348, '119', '#2563eb', 20, -90);
-        lbl(459, 434, '918 cm（走廊南側連續牆）', dc, 24);
-        lbl(-26, 360, '85', dc, 21, -90);
-        lbl(211, -18, '422 cm', '#7c3aed', 24);
+        lbl(L.subW / 2, -22, `${L.subW} cm`, '#7c3aed', 23, 0, e => openRoomDimsPopover(e, 'sublet'));
+        lbl(L.doorX / 2, L.subD - 18, `${L.doorX}`, '#7c3aed', 19, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整門距西牆 (cm)', fields: [{ key: 'doorX', label: '門位置 X', value: L.doorX, min: 0, max: L.subW - L.doorW }], onApply: v => { const d = state.spaces.sublet.items.find(it => it.type === 'door'); if (d && v.doorX !== undefined) d.x = v.doorX; } }));
+        lbl(L.doorX + L.doorW / 2, L.subD - 18, `門${L.doorW}`, '#7c3aed', 19, 0, e => openItemPopover(e, state.spaces.sublet.items.find(it => it.type === 'door')));
+        lbl(L.subW + L.mateSegA / 2, L.subD - 18, `${L.mateSegA}`, '#b45309', 19, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房前段', fields: [{ key: 'mateSegA', label: '前段長', value: L.a.mateSegA, min: 60, max: L.mateW - 10 }], onApply: v => Object.assign(L.a, v) }));
+        if (L.mateSegB >= 20) lbl(L.subW + L.mateSegA + L.mateSegB / 2, L.subD - 18, `${L.mateSegB}`, '#b45309', 18, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房寬度', fields: [{ key: 'mateW', label: '總寬', value: L.a.mateW, min: 180, max: 700 }], onApply: v => Object.assign(L.a, v) }));
+        if (L.alcW > 0) lbl(L.livX + L.alcW / 2, L.alcD + 22, `${L.alcW}`, '#2563eb', 18, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整凹槽寬度', fields: [{ key: 'alcW', label: '凹槽寬', value: L.a.alcW, min: 0, max: 200 }], onApply: v => Object.assign(L.a, v) }));
+        if (L.alcD > 0) lbl(L.livMainX + 20, L.alcD / 2, `${L.alcD}`, '#2563eb', 18, -90, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整凹槽深度', fields: [{ key: 'alcD', label: '凹槽深', value: L.a.alcD, min: 0, max: L.livD - 60 }], onApply: v => Object.assign(L.a, v) }));
+        lbl(L.livMainX + L.livMainW / 2, -22, `${L.livMainW} cm`, '#2563eb', 23, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整客廳櫃東淨長', fields: [{ key: 'livMainW', label: '櫃東淨長', value: L.livMainW, min: 180, max: 900 }], onApply: v => { if (v.livMainW !== undefined) state.spaces.living.room.w = v.livMainW + L.alcW; } }));
+        lbl(L.livEndX - 20, L.livD / 2, `${L.livD}`, '#2563eb', 21, 90, e => openRoomDimsPopover(e, 'living'));
+        // Place 404cm clearly OUTSIDE below the living south wall (never overlaps furniture!)
+        lbl(L.entryEndX + L.livSouthW / 2, L.livD + 26, `${L.livSouthW} cm`, '#2563eb', 20, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整客廳南牆淨長', fields: [{ key: 'livSouthW', label: '南牆淨長', value: L.a.livSouthW, min: 150, max: L.livTotalW }], onApply: v => Object.assign(L.a, v) }));
+        lbl(L.entryEndX / 2, L.corrBottomY + 32, `${L.totalCorrLen} cm（走廊南側連續牆）`, dc, 22, 0, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房寬度（連動總長）', fields: [{ key: 'mateW', label: '室友房寬', value: L.a.mateW, min: 180, max: 700 }], onApply: v => Object.assign(L.a, v) }));
+        lbl(-22, L.subD + L.corrW / 2, `${L.corrW}`, dc, 20, -90, e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整走廊淨寬', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200 }], onApply: v => Object.assign(L.a, v) }));
       }
 
-      svg.appendChild(el('line', { x1: -215, y1: 472, x2: -145, y2: 472, stroke: '#ef4444', 'stroke-width': 8, 'stroke-dasharray': '14,8' }));
-      svg.appendChild(el('text', { x: -130, y: 479, 'font-size': 22, fill: 'currentColor' }, '浴室濕牆（注意防潮）'));
-      svg.appendChild(el('line', { x1: 210, y1: 472, x2: 280, y2: 472, stroke: '#0ea5e9', 'stroke-width': 8 }));
-      svg.appendChild(el('text', { x: 295, y: 479, 'font-size': 22, fill: 'currentColor' }, '對外窗 / 陽台落地窗'));
-      svg.appendChild(el('line', { x1: 660, y1: 472, x2: 730, y2: 472, stroke: 'currentColor', 'stroke-width': 7 }));
-      svg.appendChild(el('text', { x: 745, y: 479, 'font-size': 22, fill: 'currentColor' }, '室內走廊與客廳連續牆面基準線'));
+      // Legend aligned below diagram
+      const ly = L.corrBottomY + 76;
+      svg.appendChild(el('line', { x1: -L.bathW, y1: ly, x2: -L.bathW + 70, y2: ly, stroke: '#ef4444', 'stroke-width': 8, 'stroke-dasharray': '14,8' }));
+      svg.appendChild(el('text', { x: -L.bathW + 84, y: ly + 7, 'font-size': 21, fill: 'var(--foreground)' }, '浴室濕牆（注意防潮）'));
+      svg.appendChild(el('line', { x1: 180, y1: ly, x2: 250, y2: ly, stroke: '#0ea5e9', 'stroke-width': 8 }));
+      svg.appendChild(el('text', { x: 264, y: ly + 7, 'font-size': 21, fill: 'var(--foreground)' }, '對外窗 / 陽台落地窗'));
+      svg.appendChild(el('line', { x1: 600, y1: ly, x2: 670, y2: ly, stroke: 'var(--foreground)', 'stroke-width': 7 }));
+      svg.appendChild(el('text', { x: 684, y: ly + 7, 'font-size': 21, fill: 'var(--foreground)' }, '連續牆面基準線（已精準對齊）'));
+
+      renderAptDimTable(L);
     }
 
     document.getElementById('apt-chk-furn').addEventListener('change', renderApt);
@@ -3625,9 +4575,20 @@
     document.querySelectorAll('[data-layer]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.editLayer = btn.getAttribute('data-layer');
+        if (state.editLayer === 'ceiling') { state.editGrid = true; document.getElementById('chk-edit-grid').checked = true; }
         syncLayerBtns();
         render2D();
       });
+    });
+    document.getElementById('chk-edit-grid').addEventListener('change', e => {
+      state.editGrid = e.target.checked;
+      render2D();
+    });
+    document.getElementById('btn-apt-open-3d').addEventListener('click', () => {
+      state.view3dScope = 'whole';
+      switchTab('view3d');
+      syncCamInputs();
+      render3D();
     });
 
     function switchTab(t) {
@@ -3674,16 +4635,40 @@
     document.getElementById('chk-ac-flow').addEventListener('change', e => { state.showAcFlow = e.target.checked; render2D(); });
     document.getElementById('sel-snap').addEventListener('change', e => { state.snap = +e.target.value; persistAll(); });
 
-    document.getElementById('chk-cutaway').addEventListener('change', e => { cur().cam.cutaway = e.target.checked; render3D(); persistAll(); });
-    document.getElementById('chk-3d-grid').addEventListener('change', e => { cur().cam.grid3d = e.target.checked; render3D(); persistAll(); });
-    document.getElementById('chk-3d-ceil').addEventListener('change', e => { cur().cam.showCeil = e.target.checked; render3D(); persistAll(); });
-    document.getElementById('chk-3d-floor').addEventListener('change', e => { cur().cam.showFloor = e.target.checked; render3D(); persistAll(); });
-    document.getElementById('cam-yaw').addEventListener('input', e => { cur().cam.yaw = +e.target.value; render3D(); persistAll(); });
-    document.getElementById('cam-pitch').addEventListener('input', e => { cur().cam.pitch = +e.target.value; render3D(); persistAll(); });
+    document.querySelectorAll('[data-3d-scope]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view3dScope = btn.getAttribute('data-3d-scope');
+        syncCamInputs(); render3D(); persistAll();
+      });
+    });
+    document.querySelectorAll('[data-3d-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view3dStyle = btn.getAttribute('data-3d-style');
+        syncCamInputs(); render3D(); persistAll();
+      });
+    });
+    document.getElementById('chk-3d-labels').addEventListener('change', e => {
+      state.show3dLabels = e.target.checked; render3D(); persistAll();
+    });
+    document.getElementById('btn-export-3d').addEventListener('click', () => {
+      const cv = document.getElementById('canvas3d');
+      cv.toBlob(b => {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b);
+        a.download = `dorm_3d_${state.view3dScope}_${state.view3dStyle}.png`; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }, 'image/png');
+    });
+    document.getElementById('chk-cutaway').addEventListener('change', e => { getActiveCam().cutaway = e.target.checked; render3D(); persistAll(); });
+    document.getElementById('chk-3d-grid').addEventListener('change', e => { getActiveCam().grid3d = e.target.checked; render3D(); persistAll(); });
+    document.getElementById('chk-3d-ceil').addEventListener('change', e => { getActiveCam().showCeil = e.target.checked; render3D(); persistAll(); });
+    document.getElementById('chk-3d-floor').addEventListener('change', e => { getActiveCam().showFloor = e.target.checked; render3D(); persistAll(); });
+    document.getElementById('cam-yaw').addEventListener('input', e => { getActiveCam().yaw = +e.target.value; render3D(); persistAll(); });
+    document.getElementById('cam-pitch').addEventListener('input', e => { getActiveCam().pitch = +e.target.value; render3D(); persistAll(); });
     document.querySelectorAll('[data-cam]').forEach(btn => {
       btn.addEventListener('click', () => {
         const map = { iso: [38, 34, 0.98], door: [338, 20, 1.05], nw: [152, 22, 1.02], top: [0, 84, 0.98] }[btn.getAttribute('data-cam')];
-        cur().cam.yaw = map[0]; cur().cam.pitch = map[1]; cur().cam.zoom = map[2];
+        const c = getActiveCam();
+        c.yaw = map[0]; c.pitch = map[1]; c.zoom = map[2];
         syncCamInputs(); render3D(); persistAll();
       });
     });
