@@ -49,13 +49,53 @@
       --header-panel: rgba(103, 126, 96, 0.60);
       --blueprint-tick: rgba(245, 249, 243, 0.85);
     }
-    body {
+    html, body {
       background-color: var(--background);
+      background-image: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
       transition: background-color 220ms ease;
     }
-    .iso-bg-art {
-      opacity: var(--iso-opacity);
-      transition: opacity 220ms ease;
+    #studio-main-col {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+      position: relative;
+      z-index: 10;
+    }
+    @media (min-width: 1100px) {
+      #studio-main-col {
+        width: min(1140px, 75vw);
+        padding: 16px 0 32px;
+      }
+    }
+    #side-orbit-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+    @media (max-width: 1099px) {
+      #side-orbit-stage { display: none; }
+    }
+    .side-orbit-obj {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: opacity 220ms ease, filter 160ms ease;
+    }
+    .side-orbit-obj:hover {
+      filter: drop-shadow(0 0 6px rgba(238, 243, 236, 0.35));
+    }
+    .side-orbit-obj:active {
+      cursor: grabbing;
     }
     /* Translucent sage blueprint sheets with crisp white hairline & subtle corner ticks */
     .frosted-header,
@@ -1318,262 +1358,13 @@
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5 relative min-h-screen">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 relative min-h-screen overflow-x-hidden">
 
-  <!-- Architectural Sage-Green Isometric Vector Backdrop (pointer-events-none, behind workspace) -->
-  <svg id="iso-vector-backdrop" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none select-none z-0">
-    <defs>
-      <pattern id="bp-hairline-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="var(--iso-stroke)" stroke-width="0.6" stroke-opacity="0.22" />
-        <path d="M 30 0 L 30 60 M 0 30 L 60 30" fill="none" stroke="var(--iso-stroke)" stroke-width="0.35" stroke-opacity="0.10" stroke-dasharray="2,4" />
-      </pattern>
-    </defs>
-    <rect width="1600" height="1000" fill="url(#bp-hairline-grid)" opacity="0.65" />
-    <g stroke="var(--iso-stroke)" stroke-opacity="0.45" fill="none" stroke-width="1">
-      <!-- Corner drafting crosshairs & frame ticks -->
-      <path d="M 28 18 L 28 38 M 18 28 L 38 28" />
-      <path d="M 1572 18 L 1572 38 M 1562 28 L 1582 28" />
-      <path d="M 28 962 L 28 982 M 18 972 L 38 972" />
-      <path d="M 1572 962 L 1572 982 M 1562 972 L 1582 972" />
-      <!-- Subtle outer blueprint registration line -->
-      <rect x="28" y="28" width="1544" height="944" stroke-opacity="0.18" stroke-dasharray="14,10,3,10" />
-      <!-- Compass rose / North arrow (bottom-left) -->
-      <g transform="translate(86, 916)" stroke-opacity="0.52">
-        <circle cx="0" cy="0" r="22" stroke-dasharray="3,3" />
-        <path d="M 0 18 L 0 -18 L -6 -6 M 0 -18 L 6 -6" stroke-width="1.4" />
-        <text x="0" y="-26" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--iso-stroke)" stroke="none">N</text>
-      </g>
-      <!-- Architectural scale bar (bottom-right) -->
-      <g transform="translate(1335, 932)" stroke-opacity="0.52">
-        <line x1="0" y1="0" x2="200" y2="0" stroke-width="1.5" />
-        <line x1="0" y1="-6" x2="0" y2="6" stroke-width="1.4" />
-        <line x1="100" y1="-5" x2="100" y2="5" stroke-width="1.2" />
-        <line x1="200" y1="-6" x2="200" y2="6" stroke-width="1.4" />
-        <rect x="0" y="-3" width="50" height="3" fill="var(--iso-stroke)" fill-opacity="0.45" stroke="none" />
-        <rect x="100" y="-3" width="50" height="3" fill="var(--iso-stroke)" fill-opacity="0.45" stroke="none" />
-        <text x="0" y="-10" font-size="10" font-family="monospace" fill="var(--iso-stroke)" stroke="none">0</text>
-        <text x="100" y="-10" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--iso-stroke)" stroke="none">100</text>
-        <text x="200" y="-10" text-anchor="end" font-size="10" font-family="monospace" fill="var(--iso-stroke)" stroke="none">200 cm</text>
-      </g>
-    </g>
-    <g class="iso-bg-art">
-      <polygon points="270.4,39 362,91.9 311.6,121 220,68.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="270.4,48.4 345,91.5 310.2,111.6 235.6,68.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="220,248.5 311.6,301.4 311.6,121 220,68.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="362,272.3 311.6,301.4 311.6,121 362,91.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="242.2,273.4 286.2,298.9 286.2,152.9 242.2,127.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="245.4,275.7 282.4,297 282.4,155.1 245.4,133.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="229.9,254.3 21.2,374.8 21.2,202.6 229.9,82.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="275.7" y1="222.9" x2="279.9" y2="225.4" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="220,76.3 229.9,82.1 21.2,202.6 11.2,196.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="220,248.5 542.4,434.7 333.6,555.2 11.2,369.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="322.4,319.8 366.4,345.2 366.4,199.2 322.4,173.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="220,260 532.5,440.4 532.5,268.2 220,87.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="325.7,322 362.6,343.3 362.6,201.5 325.7,180.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="220.3" y1="299.5" x2="220.3" y2="242.1" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="229.9,82.1 542.4,262.5 532.5,268.2 220,87.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="162.5" y1="236.6" x2="162.5" y2="222.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="355.9" y1="269.3" x2="360.2" y2="271.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="162.5" y1="222.7" x2="169.6" y2="226.8" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="178.8,227.5 201.5,240.6 168.9,259.5 146.1,246.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="178.1,231.1 195.1,240.9 169.6,255.7 152.5,245.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="214.3,199.3 251.2,220.6 95,310.8 58.1,289.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="204" y1="185.1" x2="204" y2="132.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="11.2,369.1 21.2,374.8 21.2,202.6 11.2,196.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="189" y1="317.6" x2="189" y2="260.2" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="251.2,284.6 95,374.8 95,310.8 251.2,220.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="214.3,97.6 237,110.8 103.5,187.8 80.8,174.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="237,168.2 103.5,245.2 103.5,187.8 237,110.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="170.6" y1="204.4" x2="170.6" y2="151.9" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="157.8" y1="335.6" x2="157.8" y2="278.2" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="133.4,255.4 153.2,266.9 123.4,284.1 103.5,272.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="11.2,378.9 333.6,565 333.6,555.2 11.2,369.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="58.1,353.5 95,374.8 95,310.8 58.1,289.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="137.2" y1="223.7" x2="137.2" y2="171.2" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="126.5" y1="353.6" x2="126.5" y2="296.2" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="80.8,232.1 103.5,245.2 103.5,187.8 80.8,174.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="542.4,444.5 333.6,565 333.6,555.2 542.4,434.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="542.4,434.7 532.5,440.4 532.5,268.2 542.4,262.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="377.7,351 339.3,373.2 339.3,319 377.7,296.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="373.4,294.4 377.7,296.9 339.3,319 335,316.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="221.4,353.5 225.7,355.9 225.7,303.5 221.4,301" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="229.9,353.5 225.7,355.9 225.7,303.5 229.9,301" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="252,318.6 276.1,332.6 276.1,303.1 252,289.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="225.7,298.5 229.9,301 225.7,303.5 221.4,301" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="255.5,287.1 279.7,301 276.1,303.1 252,289.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="255.5,316.6 279.7,330.5 256.9,343.6 232.8,329.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="335,370.7 339.3,373.2 339.3,319 335,316.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="279.7,330.5 276.1,332.6 276.1,303.1 279.7,301" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="232.8,360.9 256.9,374.8 256.9,343.6 232.8,329.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="279.7,361.7 256.9,374.8 256.9,343.6 279.7,330.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="373.4,290.3 445.8,332.2 407.5,354.3 335,312.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="265.4,378.9 269.7,381.4 269.7,328.9 265.4,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="274,378.9 269.7,381.4 269.7,328.9 274,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="177.4,378.9 181.7,381.4 181.7,328.9 177.4,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="185.9,378.9 181.7,381.4 181.7,328.9 185.9,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="269.7,324 274,326.4 269.7,328.9 265.4,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="181.7,324 185.9,326.4 181.7,328.9 177.4,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="373.4,187.8 445.8,229.7 423.1,242.8 350.7,201" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="335,316.6 407.5,358.4 407.5,354.3 335,312.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="350.7,250.2 423.1,292 423.1,242.8 350.7,201" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="225.7,292 278.2,322.3 225.7,352.7 173.1,322.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="386.6" y1="269.6" x2="386.6" y2="223.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="445.8,336.3 407.5,358.4 407.5,354.3 445.8,332.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="445.8,278.9 423.1,292 423.1,242.8 445.8,229.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="173.1,326.4 225.7,356.8 225.7,352.7 173.1,322.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="278.2,326.4 225.7,356.8 225.7,352.7 278.2,322.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="188.8,351.8 214.3,366.6 190.2,380.5 164.6,365.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="221.4,404.3 225.7,406.8 225.7,354.3 221.4,351.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="229.9,404.3 225.7,406.8 225.7,354.3 229.9,351.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="225.7,349.4 229.9,351.8 225.7,354.3 221.4,351.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="164.6,396.9 190.2,411.7 190.2,380.5 164.6,365.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="214.3,397.8 190.2,411.7 190.2,380.5 214.3,366.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <ellipse cx="279.7" cy="431.4" rx="47.6" ry="27.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.25"/>
-      <polygon points="164.6,365.8 190.2,380.5 190.2,351.8 164.6,337.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="168.2,335 193.7,349.8 190.2,351.8 164.6,337.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="193.7,378.5 190.2,380.5 190.2,351.8 193.7,349.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="429.9" y1="425.8" x2="429.9" y2="270" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="445.8,228 522.5,272.3 481.3,296.1 404.6,251.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="404.6,414.2 481.3,458.4 481.3,296.1 404.6,251.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="312.6" y1="433" x2="312.6" y2="396.9" stroke="var(--iso-stroke)" stroke-width="1.2"/>
-          <line x1="329.0" y1="433" x2="329.0" y2="396.9" stroke="var(--iso-stroke)" stroke-width="1.2"/>
-          <ellipse cx="320.8" cy="396.9" rx="13.1" ry="7.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3"/>
-      <polygon points="266.9,364.1 296.7,381.4 291,384.6 261.2,367.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="261.2,393.7 291,410.9 291,384.6 261.2,367.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="522.5,434.7 481.3,458.4 481.3,296.1 522.5,272.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="264,392 293.9,409.2 265.4,425.6 235.6,408.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="455.5" y1="440.6" x2="455.5" y2="284.8" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="296.7,407.6 291,410.9 291,384.6 296.7,381.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="235.6,434.7 265.4,451.9 265.4,425.6 235.6,408.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="293.9,435.5 265.4,451.9 265.4,425.6 293.9,409.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="335" y1="411.2" x2="245.6" y2="462.9" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="350.7" y1="420.2" x2="261.2" y2="471.9" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="333.6,409.2 424.5,461.7 332.2,515 241.3,462.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="21.2,320.7 343.6,506.8 333.6,512.6 11.2,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="11.2,369.1 333.6,555.2 333.6,512.6 11.2,326.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="391.9,446.1 410.3,456.8 377.7,475.7 359.2,465" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="410.3,463.4 377.7,482.2 377.7,475.7 410.3,456.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="359.2,471.6 377.7,482.2 377.7,475.7 359.2,465" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="424.5,489.6 332.2,542.9 332.2,515 424.5,461.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="241.3,490.4 332.2,542.9 332.2,515 241.3,462.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="542.4,434.7 343.6,549.5 343.6,477.3 542.4,362.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="532.5,356.8 542.4,362.5 343.6,477.3 333.6,471.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="350.7,469.9 369.1,480.6 336.5,499.4 318,488.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="369.1,487.1 336.5,506 336.5,499.4 369.1,480.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="318,495.3 336.5,506 336.5,499.4 318,488.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="333.6,543.7 343.6,549.5 343.6,477.3 333.6,471.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="343.6,549.5 333.6,555.2 333.6,512.6 343.6,506.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1384.1,-57.2 1482.4,-0.4 1428.3,30.8 1330,-25.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1384.1,-47 1464.1,-0.8 1426.8,20.7 1346.8,-25.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1330,167.7 1428.3,224.4 1428.3,30.8 1330,-25.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1482.4,193.2 1428.3,224.4 1428.3,30.8 1482.4,-0.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1353.8,194.4 1401,221.7 1401,65.1 1353.8,37.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1357.3,196.8 1396.9,219.7 1396.9,67.4 1357.3,44.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1340.7,173.8 1116.6,303.2 1116.6,118.4 1340.7,-11" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1389.7" y1="140.2" x2="1394.3" y2="142.9" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1330,-17.1 1340.7,-11 1116.6,118.4 1105.9,112.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1330,167.7 1676,367.4 1451.9,496.8 1105.9,297" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1439.9,244.2 1487.1,271.4 1487.1,114.8 1439.9,87.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1330,180 1665.3,373.6 1665.3,188.8 1330,-4.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1443.4,246.5 1483,269.4 1483,117.2 1443.4,94.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1330.3" y1="222.4" x2="1330.3" y2="160.8" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1340.7,-11 1676,182.6 1665.3,188.8 1330,-4.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1268.3" y1="154.9" x2="1268.3" y2="140" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="1475.9" y1="189.9" x2="1480.4" y2="192.6" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="1268.3" y1="140" x2="1275.9" y2="144.4" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1285.8,145.2 1310.2,159.2 1275.1,179.5 1250.7,165.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1285,148.9 1303.3,159.5 1275.9,175.3 1257.6,164.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1323.9,114.9 1363.5,137.8 1195.9,234.6 1156.2,211.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1312.8" y1="99.7" x2="1312.8" y2="43.3" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1105.9,297 1116.6,303.2 1116.6,118.4 1105.9,112.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1296.8" y1="241.8" x2="1296.8" y2="180.2" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1363.5,206.4 1195.9,303.2 1195.9,234.6 1363.5,137.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1323.9,5.8 1348.3,19.8 1205,102.6 1180.6,88.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1348.3,81.4 1205,164.2 1205,102.6 1348.3,19.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1277" y1="120.3" x2="1277" y2="64" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="1263.2" y1="261.1" x2="1263.2" y2="199.5" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1237,175.1 1258.4,187.4 1226.4,205.9 1205,193.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1105.9,307.6 1451.9,507.4 1451.9,496.8 1105.9,297" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1156.2,280.3 1195.9,303.2 1195.9,234.6 1156.2,211.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1241.1" y1="141" x2="1241.1" y2="84.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="1229.7" y1="280.5" x2="1229.7" y2="218.9" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1180.6,150.1 1205,164.2 1205,102.6 1180.6,88.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1676,378 1451.9,507.4 1451.9,496.8 1676,367.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1676,367.4 1665.3,373.6 1665.3,188.8 1676,182.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1499.2,277.7 1458,301.4 1458,243.4 1499.2,219.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1494.6,217 1499.2,219.6 1458,243.4 1453.5,240.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1331.5,280.3 1336.1,283 1336.1,226.6 1331.5,224" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1340.7,280.3 1336.1,283 1336.1,226.6 1340.7,224" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1364.3,242.9 1390.2,257.9 1390.2,226.2 1364.3,211.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1336.1,221.4 1340.7,224 1336.1,226.6 1331.5,224" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1368.1,209 1394,224 1390.2,226.2 1364.3,211.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1368.1,240.7 1394,255.7 1369.6,269.8 1343.7,254.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1453.5,298.8 1458,301.4 1458,243.4 1453.5,240.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1394,255.7 1390.2,257.9 1390.2,226.2 1394,224" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1343.7,288.2 1369.6,303.2 1369.6,269.8 1343.7,254.8" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1394,289.1 1369.6,303.2 1369.6,269.8 1394,255.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1494.6,212.6 1572.3,257.4 1531.2,281.2 1453.5,236.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1378.8,307.6 1383.3,310.2 1383.3,253.9 1378.8,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1387.9,307.6 1383.3,310.2 1383.3,253.9 1387.9,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1284.3,307.6 1288.8,310.2 1288.8,253.9 1284.3,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1293.4,307.6 1288.8,310.2 1288.8,253.9 1293.4,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1383.3,248.6 1387.9,251.3 1383.3,253.9 1378.8,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1288.8,248.6 1293.4,251.3 1288.8,253.9 1284.3,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1494.6,102.6 1572.3,147.4 1548,161.5 1470.2,116.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1453.5,240.7 1531.2,285.6 1531.2,281.2 1453.5,236.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1470.2,169.4 1548,214.3 1548,161.5 1470.2,116.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1336.1,214.3 1392.5,246.9 1336.1,279.4 1279.7,246.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1508.8" y1="190.3" x2="1508.8" y2="141" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1572.3,261.8 1531.2,285.6 1531.2,281.2 1572.3,257.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1572.3,200.2 1548,214.3 1548,161.5 1572.3,147.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1279.7,251.3 1336.1,283.8 1336.1,279.4 1279.7,246.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1392.5,251.3 1336.1,283.8 1336.1,279.4 1392.5,246.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1296.5,278.6 1323.9,294.4 1298,309.4 1270.6,293.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1331.5,334.9 1336.1,337.5 1336.1,281.2 1331.5,278.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1340.7,334.9 1336.1,337.5 1336.1,281.2 1340.7,278.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1336.1,275.9 1340.7,278.6 1336.1,281.2 1331.5,278.6" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1270.6,327 1298,342.8 1298,309.4 1270.6,293.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1323.9,327.8 1298,342.8 1298,309.4 1323.9,294.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <ellipse cx="1394" cy="363.9" rx="51.0" ry="29.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.25"/>
-      <polygon points="1270.6,293.5 1298,309.4 1298,278.6 1270.6,262.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1274.4,260.5 1301.8,276.4 1298,278.6 1270.6,262.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1301.8,307.2 1298,309.4 1298,278.6 1301.8,276.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1555.3" y1="357.9" x2="1555.3" y2="190.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1572.3,145.7 1654.7,193.2 1610.5,218.7 1528.1,171.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1528.1,345.4 1610.5,393 1610.5,218.7 1528.1,171.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1429.4" y1="365.7" x2="1429.4" y2="327" stroke="var(--iso-stroke)" stroke-width="1.2"/>
-          <line x1="1447.0" y1="365.7" x2="1447.0" y2="327" stroke="var(--iso-stroke)" stroke-width="1.2"/>
-          <ellipse cx="1438.2" cy="327" rx="14.1" ry="8.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3"/>
-      <polygon points="1380.3,291.8 1412.3,310.2 1406.2,313.8 1374.2,295.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1374.2,323.4 1406.2,341.9 1406.2,313.8 1374.2,295.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1654.7,367.4 1610.5,393 1610.5,218.7 1654.7,193.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1377.3,321.7 1409.3,340.2 1378.8,357.8 1346.8,339.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1582.7" y1="373.8" x2="1582.7" y2="206.6" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1412.3,338.4 1406.2,341.9 1406.2,313.8 1412.3,310.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1346.8,367.4 1378.8,385.9 1378.8,357.8 1346.8,339.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1409.3,368.3 1378.8,385.9 1378.8,357.8 1409.3,340.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <line x1="1453.5" y1="342.3" x2="1357.4" y2="397.7" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <line x1="1470.2" y1="352" x2="1374.2" y2="407.4" stroke="var(--iso-stroke)" stroke-width="1.2" stroke-linecap="round"/>
-      <polygon points="1451.9,340.2 1549.5,396.5 1450.4,453.7 1352.9,397.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1116.6,245.1 1462.6,444.9 1451.9,451 1105.9,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1105.9,297 1451.9,496.8 1451.9,451 1105.9,251.3" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1514.4,379.8 1534.2,391.2 1499.2,411.4 1479.4,400" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1534.2,398.2 1499.2,418.5 1499.2,411.4 1534.2,391.2" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1479.4,407 1499.2,418.5 1499.2,411.4 1479.4,400" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1549.5,426.4 1450.4,483.6 1450.4,453.7 1549.5,396.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1352.9,427.3 1450.4,483.6 1450.4,453.7 1352.9,397.4" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1676,367.4 1462.6,490.6 1462.6,413.2 1676,290" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1665.3,283.8 1676,290 1462.6,413.2 1451.9,407" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1470.2,405.3 1490,416.7 1455,437 1435.2,425.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1490,423.8 1455,444 1455,437 1490,416.7" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1435.2,432.6 1455,444 1455,437 1435.2,425.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1451.9,484.5 1462.6,490.6 1462.6,413.2 1451.9,407" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-      <polygon points="1462.6,490.6 1451.9,496.8 1451.9,451 1462.6,444.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
-    </g>
-  </svg>
-  <div class="max-w-[1440px] mx-auto space-y-3 relative z-10">
+  <!-- Side-Gutter 360° Floating Architectural White-Line Objects (zero art behind canvas) -->
+  <div id="side-orbit-stage" aria-hidden="true"></div>
+  <div id="studio-main-col" class="space-y-3 relative z-10">
 
-    <!-- Header (frosted card over sage-green isometric vector backdrop) -->
+    <!-- Header -->
     <header class="frosted-header rounded-xl border border-[var(--border)] px-3.5 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0">
         <h1 class="text-lg sm:text-xl font-semibold tracking-tight flex flex-wrap items-center gap-2.5">
@@ -1859,6 +1650,7 @@
                       <option value="desk">書桌 (含螢幕)</option>
                       <option value="rack">開放層架</option>
                       <option value="chair">座椅 / 圓凳</option>
+                      <option value="loungeChair">設計師單椅 (弧形縫線背靠)</option>
                       <option value="cabinet">櫃體 / 鞋櫃 / 家電</option>
                       <option value="floorLamp">落地立燈</option>
                       <option value="rug">地毯</option>
@@ -2031,6 +1823,11 @@
             <button type="button" data-cam="door" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">門口望入</button>
             <button type="button" data-cam="nw" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">對角望門</button>
             <button type="button" data-cam="top" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">正俯視</button>
+            <span id="sage-submode-group" class="hidden inline-flex flex-wrap items-center gap-1.5 pl-2 ml-1 border-l border-[var(--border)]">
+              <span class="text-[var(--muted-foreground)]">綠美圖畫法：</span>
+              <button type="button" data-sage-submode="sketch2d" class="pill-btn active px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">✏️ 2D 單白線稿</button>
+              <button type="button" data-sage-submode="shaded3d" class="pill-btn px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">🧊 3D 立體光影</button>
+            </span>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <label class="flex items-center gap-1 text-[var(--muted-foreground)]">水平 <input id="cam-yaw" type="range" min="0" max="360" value="38" class="accent-[var(--primary)] w-20" /></label>
@@ -2358,6 +2155,7 @@
       rack: { type: 'rack', layer: 'floor', label: '開放層架', w: 35, d: 64, h: 210, z: 0, color: '#f59e0b', solid: true, note: '64×35×H210cm' },
       desk: { type: 'desk', layer: 'floor', label: '書桌', w: 140, d: 70, h: 75, z: 0, color: '#94a3b8', solid: true, note: '標準電腦桌' },
       chair: { type: 'chair', layer: 'floor', label: '座椅', w: 58, d: 58, h: 95, z: 0, color: '#38bdf8', solid: true, note: '電腦椅 / 單椅' },
+      loungeChair: { type: 'loungeChair', layer: 'floor', label: '設計師單椅', w: 68, d: 66, h: 74, z: 0, color: '#cbd5e1', solid: true, note: '附圖弧形背靠縫線單椅（斜角四腳）' },
       nightstand: { type: 'cabinet', layer: 'floor', label: '床頭櫃/邊櫃', w: 40, d: 40, h: 55, z: 0, color: '#d6d3d1', solid: true, note: '收納邊桌' },
       wallShelf: { type: 'cabinet', layer: 'floor', label: '壁掛層板', w: 90, d: 22, h: 4, z: 135, color: '#d6b48a', solid: true, note: '離地 135cm 壁掛層板（不佔地面）' },
       outlet: { type: 'outlet', layer: 'floor', label: '新增插座', w: 14, d: 6, h: 8, z: 65, color: '#ef4444', solid: false, note: '可拖至四面牆邊並調 Z 高度' },
@@ -2388,8 +2186,8 @@
     };
 
     const FLOOR_LIB_KEYS = {
-      sublet: ['wardrobe', 'rack', 'desk', 'chair', 'nightstand', 'wallShelf', 'outlet', 'dehumidifier', 'mirror', 'rug'],
-      living: ['sofa3', 'sofa2', 'roundSofa', 'tvStand', 'standTv', 'coffeeTable', 'diningTable', 'chair', 'shoeCab', 'floorLamp', 'piano', 'rug', 'circleRug', 'outlet', 'rack'],
+      sublet: ['wardrobe', 'rack', 'desk', 'chair', 'loungeChair', 'nightstand', 'wallShelf', 'outlet', 'dehumidifier', 'mirror', 'rug'],
+      living: ['sofa3', 'sofa2', 'roundSofa', 'loungeChair', 'tvStand', 'standTv', 'coffeeTable', 'diningTable', 'chair', 'shoeCab', 'floorLamp', 'piano', 'rug', 'circleRug', 'outlet', 'rack'],
     };
     const CEIL_LIB_KEYS = ['downlight', 'flush', 'track', 'ac', 'beam', 'fan', 'curtainBox', 'projector'];
 
@@ -2448,6 +2246,7 @@
         snap: 5,
         view3dScope: 'sublet',
         view3dStyle: 'blueprint',
+        sageSubMode: 'sketch2d',
         show3dLabels: true,
         apt: defaultApt(),
         roommateItems: defaultRoommateItems(),
@@ -2583,6 +2382,7 @@
         state = {
           ...base,
           ...rawObj.state,
+          sageSubMode: rawObj.state.sageSubMode === 'shaded3d' ? 'shaded3d' : 'sketch2d',
           apt: { ...base.apt, ...(rawObj.state.apt || {}) },
           roommateItems: Array.isArray(rawObj.state.roommateItems) && rawObj.state.roommateItems.length ? rawObj.state.roommateItems : defaultRoommateItems(),
           wholeCam: { ...base.wholeCam, ...(rawObj.state.wholeCam || {}) },
@@ -3125,6 +2925,29 @@
         }));
         if (!ghost) {
           g.appendChild(el('text', { x: cx, y: it.y + it.d - 12, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9, 'font-weight': '600', fill: 'var(--foreground)', style: HALO }, `${it.label} Ø${Math.round(it.w)}`));
+        }
+        svg.appendChild(g);
+        return;
+      }
+      if (it.type === 'loungeChair') {
+        // Splayed corner leg ticks
+        g.appendChild(el('line', { x1: it.x + 8, y1: it.y + 8, x2: it.x + 2, y2: it.y + 2, stroke: '#475569', 'stroke-width': 2 }));
+        g.appendChild(el('line', { x1: it.x + it.w - 8, y1: it.y + 8, x2: it.x + it.w - 2, y2: it.y + 2, stroke: '#475569', 'stroke-width': 2 }));
+        g.appendChild(el('line', { x1: it.x + 8, y1: it.y + it.d - 8, x2: it.x + 2, y2: it.y + it.d - 2, stroke: '#475569', 'stroke-width': 2 }));
+        g.appendChild(el('line', { x1: it.x + it.w - 8, y1: it.y + it.d - 8, x2: it.x + it.w - 2, y2: it.y + it.d - 2, stroke: '#475569', 'stroke-width': 2 }));
+        // Rounded cushion seat
+        g.appendChild(el('rect', { x: it.x + 4, y: it.y + 8, width: Math.max(12, it.w - 8), height: Math.max(12, it.d - 12), rx: 12, fill: it.color, 'fill-opacity': '0.90', stroke: strokeCol, 'stroke-width': sw }));
+        // Curved backrest lip with 7 signature stitch dots
+        g.appendChild(el('path', {
+          d: `M ${it.x + 8},${it.y + it.d * 0.42} Q ${it.x + 6},${it.y + it.d - 4} ${cx},${it.y + it.d - 3} Q ${it.x + it.w - 6},${it.y + it.d - 4} ${it.x + it.w - 8},${it.y + it.d * 0.42}`,
+          fill: 'none', stroke: strokeCol, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-opacity': '0.45',
+        }));
+        for (let k = -3; k <= 3; k++) {
+          g.appendChild(el('circle', { cx: cx + k * Math.max(4, (it.w - 26) / 6), cy: it.y + it.d - 11, r: 1.4, fill: '#334155' }));
+        }
+        if (!ghost) {
+          g.appendChild(el('text', { x: cx, y: cy - 3, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8.8, 'font-weight': '600', fill: '#1e293b' }, it.label));
+          g.appendChild(el('text', { x: cx, y: cy + 7, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 7.8, 'font-family': 'monospace', fill: '#1e293b' }, `${Math.round(it.w)}×${Math.round(it.d)}`));
         }
         svg.appendChild(g);
         return;
@@ -4029,6 +3852,8 @@
 
     function syncCamInputs() {
       const c = getActiveCam();
+      const isSage = state.view3dStyle === 'sagewire';
+      const subMode = state.sageSubMode === 'shaded3d' ? 'shaded3d' : 'sketch2d';
       document.getElementById('cam-yaw').value = Math.round(c.yaw);
       document.getElementById('cam-pitch').value = Math.round(c.pitch);
       document.getElementById('chk-cutaway').checked = c.cutaway;
@@ -4038,13 +3863,20 @@
       document.getElementById('chk-3d-labels').checked = state.show3dLabels !== false;
       document.querySelectorAll('[data-3d-scope]').forEach(b => b.classList.toggle('active', b.getAttribute('data-3d-scope') === state.view3dScope));
       document.querySelectorAll('[data-3d-style]').forEach(b => b.classList.toggle('active', b.getAttribute('data-3d-style') === state.view3dStyle));
+      const subGroup = document.getElementById('sage-submode-group');
+      if (subGroup) subGroup.classList.toggle('hidden', !isSage);
+      document.querySelectorAll('[data-sage-submode]').forEach(b => b.classList.toggle('active', b.getAttribute('data-sage-submode') === subMode));
       const wrap = document.getElementById('canvas3d-wrap');
-      if (wrap) wrap.classList.toggle('sage-canvas-wrap', state.view3dStyle === 'sagewire');
+      if (wrap) wrap.classList.toggle('sage-canvas-wrap', isSage);
       const hint = document.getElementById('canvas3d-hint');
       if (hint) {
-        hint.innerHTML = state.view3dStyle === 'sagewire'
-          ? '綠美圖：）· 拖曳旋轉（光影與投影即時變化）· <strong>點兩下物件／地板／標註</strong>直接修改'
-          : '建築圖紙彩模 · 拖曳旋轉（光影與投影即時變化）· <strong>點兩下物件／地板／標註</strong>直接修改';
+        if (isSage && subMode === 'sketch2d') {
+          hint.innerHTML = '綠美圖：）· 2D 等角單白線稿（可於上方「快速視角」切換 3D 立體光影）· <strong>點兩下物件／標註</strong>改尺寸';
+        } else if (isSage) {
+          hint.innerHTML = '綠美圖：）· 3D 立體光影（拖曳旋轉即時更新陰影與暖光）· <strong>點兩下物件／標註</strong>改尺寸';
+        } else {
+          hint.innerHTML = '建築圖紙彩模 · 拖曳旋轉（光影、暖燈光暈與投影即時變化）· <strong>點兩下物件／標註</strong>改尺寸';
+        }
       }
     }
 
@@ -4055,6 +3887,8 @@
       const scope = state.view3dScope || 'sublet';
       const isWhole = scope === 'whole';
       const isSage = state.view3dStyle === 'sagewire';
+      const isSageSketch = isSage && (state.sageSubMode || 'sketch2d') !== 'shaded3d';
+      const isSageShaded = isSage && !isSageSketch;
       const showLabels = state.show3dLabels !== false;
       const cam = getActiveCam();
       const SAGE_BG = '#839b7b';
@@ -4105,7 +3939,7 @@
       const camPosY = cy0 + cy * cp * dist;
       const camPosZ = cz0 + spA * dist;
 
-      // View-coupled dynamic sun light vector (updates LIVE as user orbits/tilts!)
+      // View-coupled dynamic sun light vector
       const sunYaw = yaw + 0.72;
       const sunElev = Math.max(46, Math.min(64, cam.pitch + 16)) * (Math.PI / 180);
       const Lvec = [
@@ -4113,10 +3947,11 @@
         -Math.cos(sunElev) * Math.cos(sunYaw),
         Math.sin(sunElev),
       ];
-      // Shadow offset factor per cm of height
       const shDx = -Lvec[0] / Math.max(0.45, Lvec[2]);
       const shDy = -Lvec[1] / Math.max(0.45, Lvec[2]);
 
+      // Parallel isometric projection for 2D single-white-line sketch mode; perspective otherwise
+      const isoConstScale = (isWhole ? fov * 0.92 : fov * 0.96) / Math.max(120, dist);
       function proj(x, y, z) {
         const dx = x - cx0, dy = y - cy0, dz = z - cz0;
         const rx = dx * cy + dy * sy;
@@ -4124,28 +3959,30 @@
         const py = ry * cp - dz * spA;
         const pz = ry * spA + dz * cp;
         const depth = py + dist;
-        const s = fov / Math.max(90, depth);
+        const s = isSageSketch ? isoConstScale : (fov / Math.max(90, depth));
         return { x: W / 2 + rx * s, y: H / 2 - pz * s, depth };
       }
 
-      // Faint axonometric drafting reference grid
-      const gStep = isWhole ? 120 : 60;
-      const gPad = isWhole ? 360 : 240;
-      ctx.save();
-      ctx.strokeStyle = isSage ? 'rgba(238, 243, 236, 0.10)' : 'rgba(100, 116, 139, 0.11)';
-      ctx.lineWidth = isSage ? 0.65 : 0.8;
-      for (let gx = Math.floor((minX - gPad) / gStep) * gStep; gx <= maxX + gPad; gx += gStep) {
-        const p1 = proj(gx, minY - gPad, -16), p2 = proj(gx, maxY + gPad, -16);
-        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      // Faint axonometric drafting reference grid (OFF in clean 2D single-white-line sketch mode)
+      if (!isSageSketch) {
+        const gStep = isWhole ? 120 : 60;
+        const gPad = isWhole ? 360 : 240;
+        ctx.save();
+        ctx.strokeStyle = isSageShaded ? 'rgba(238, 243, 236, 0.10)' : 'rgba(100, 116, 139, 0.11)';
+        ctx.lineWidth = isSageShaded ? 0.65 : 0.8;
+        for (let gx = Math.floor((minX - gPad) / gStep) * gStep; gx <= maxX + gPad; gx += gStep) {
+          const p1 = proj(gx, minY - gPad, -16), p2 = proj(gx, maxY + gPad, -16);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        for (let gy = Math.floor((minY - gPad) / gStep) * gStep; gy <= maxY + gPad; gy += gStep) {
+          const p1 = proj(minX - gPad, gy, -16), p2 = proj(maxX + gPad, gy, -16);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        }
+        ctx.restore();
       }
-      for (let gy = Math.floor((minY - gPad) / gStep) * gStep; gy <= maxY + gPad; gy += gStep) {
-        const p1 = proj(minX - gPad, gy, -16), p2 = proj(maxX + gPad, gy, -16);
-        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-      }
-      ctx.restore();
 
-      // Subtle architectural 綠美圖：） hairline drafting ticks on canvas corners
-      if (isSage) {
+      // Subtle corner drafting ticks (shaded sage mode only)
+      if (isSageShaded) {
         ctx.save();
         ctx.strokeStyle = 'rgba(238,243,236,0.42)';
         ctx.lineWidth = 1;
@@ -4160,9 +3997,10 @@
 
       const faces = [];
       const draftStroke = isSage ? SAGE_LINE : 'rgba(42, 56, 70, 0.56)';
-      const draftLw = isSage ? 1.15 : 0.88;
+      const draftLw = isSageSketch ? 1.15 : isSageShaded ? 1.10 : 0.88;
 
       function sageTone(normal) {
+        if (isSageSketch) return SAGE_BG;
         if (!normal) return SAGE_MID;
         const ndl = normal[0] * Lvec[0] + normal[1] * Lvec[1] + normal[2] * Lvec[2];
         if (normal[2] > 0.6) return SAGE_HI;
@@ -4178,7 +4016,7 @@
         return shade(baseHex, factor);
       }
 
-      function pushPoly(pts3, fill, stroke, alpha = 1, bias = 0, lw = draftLw, cullNormal = null, hitAction = null) {
+      function pushPoly(pts3, fill, stroke, alpha = 1, bias = 0, lw = draftLw, cullNormal = null, hitAction = null, forceStroke = false) {
         if (cullNormal) {
           const cxp = pts3.reduce((a, p) => a + p[0], 0) / pts3.length;
           const cyp = pts3.reduce((a, p) => a + p[1], 0) / pts3.length;
@@ -4188,10 +4026,13 @@
         }
         const ps = pts3.map(p => proj(p[0], p[1], p[2]));
         const depth = ps.reduce((a, p) => a + p.depth, 0) / ps.length + bias;
+        const finalStroke = (isSage && !forceStroke)
+          ? (stroke === 'transparent' ? 'transparent' : stroke === fill ? fill : SAGE_LINE)
+          : stroke;
         faces.push({
           ps,
           fill,
-          stroke: isSage ? (stroke === 'transparent' ? 'transparent' : SAGE_LINE) : stroke,
+          stroke: finalStroke,
           alpha,
           depth,
           lw,
@@ -4202,7 +4043,7 @@
       function pushLine(p1, p2, stroke, bias = 0, lw = draftLw, dash = null, overshoot = 0) {
         const a = proj(...p1), b = proj(...p2);
         let pA = a, pB = b;
-        if (overshoot > 0) {
+        if (overshoot > 0 && !isSageSketch) {
           const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
           if (len > 8) {
             const ox = (dx / len) * overshoot, oy = (dy / len) * overshoot;
@@ -4210,12 +4051,67 @@
             pB = { x: b.x + ox, y: b.y + oy, depth: b.depth };
           }
         }
-        faces.push({ line: [pA, pB], stroke: isSage ? (stroke === 'transparent' ? 'transparent' : stroke) : stroke, depth: (a.depth + b.depth) / 2 + bias, lw, dash });
+        faces.push({ line: [pA, pB], stroke, depth: (a.depth + b.depth) / 2 + bias, lw, dash });
       }
 
-      // Dynamic ray-projected convex-hull shadow onto floorZ, clipped inside room rectangle
+      function pushDot(pt3, radius = 1.6, col = draftStroke, bias = -2) {
+        const p = proj(...pt3);
+        faces.push({
+          custom: () => {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = col;
+            ctx.fill();
+          },
+          depth: p.depth + bias,
+        });
+      }
+
+      // Warm luminaire halo + floor light pool (ON in blueprint & 綠美圖 3D 立體光影; OFF in 2D 單白線稿)
+      function addWarmLuminaireGlow(lx, ly, lz, floorZ = 0.6, bulbRadius = 40, poolRadius = 86, strength = 1.0) {
+        if (isSageSketch) return;
+        const gc = proj(lx, ly, lz);
+        const haloR = bulbRadius * (isWhole ? 0.85 : 1.15);
+        const bg = ctx.createRadialGradient(gc.x, gc.y, 2, gc.x, gc.y, haloR);
+        bg.addColorStop(0, `rgba(255, 228, 148, ${(0.38 * strength).toFixed(3)})`);
+        bg.addColorStop(0.45, `rgba(255, 215, 120, ${(0.14 * strength).toFixed(3)})`);
+        bg.addColorStop(1, 'rgba(255, 215, 120, 0)');
+        faces.push({
+          custom: () => {
+            ctx.save();
+            ctx.fillStyle = bg;
+            ctx.beginPath();
+            ctx.arc(gc.x, gc.y, haloR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          },
+          depth: gc.depth - 14,
+        });
+
+        const fp = proj(lx, ly, floorZ);
+        const pR = poolRadius * (isWhole ? 0.90 : 1.18);
+        const pg = ctx.createRadialGradient(fp.x, fp.y, 4, fp.x, fp.y, pR);
+        pg.addColorStop(0, `rgba(255, 236, 178, ${(0.26 * strength).toFixed(3)})`);
+        pg.addColorStop(0.55, `rgba(255, 225, 150, ${(0.08 * strength).toFixed(3)})`);
+        pg.addColorStop(1, 'rgba(255, 225, 150, 0)');
+        faces.push({
+          custom: () => {
+            ctx.save();
+            ctx.translate(fp.x, fp.y);
+            ctx.scale(1.18, 0.72);
+            ctx.fillStyle = pg;
+            ctx.beginPath();
+            ctx.arc(0, 0, pR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          },
+          depth: fp.depth + 1140,
+        });
+      }
+
+      // Dynamic ray-projected convex-hull shadow (OFF in 2D single-white-line sketch)
       function addProjectedShadow(x, y, z, w, d, h, floorZ = 0.28, clipRect = null, alphaOverride = null) {
-        if (h <= 0.5) return;
+        if (isSageSketch || h <= 0.5) return;
         const corners = [
           [x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z],
           [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h],
@@ -4229,22 +4125,21 @@
           hull = clipPolyToRect(hull, clipRect.minX, clipRect.minY, clipRect.maxX, clipRect.maxY);
         }
         if (hull.length < 3) return;
-        const alpha = alphaOverride ?? (isSage ? 0.20 : 0.13);
-        const col = isSage ? 'rgba(32, 48, 30, ' + alpha + ')' : 'rgba(30, 41, 59, ' + alpha + ')';
+        const alpha = alphaOverride ?? (isSageShaded ? 0.20 : 0.13);
+        const col = isSageShaded ? 'rgba(32, 48, 30, ' + alpha + ')' : 'rgba(30, 41, 59, ' + alpha + ')';
         const pts3 = hull.map(p => [p[0], p[1], floorZ]);
         pushPoly(pts3, col, 'transparent', 1, 1080, 0, [0, 0, 1]);
       }
 
       function addBox(x, y, z, w, d, h, color, opts = {}) {
         if (w <= 0.05 || d <= 0.05 || h <= 0.05) return;
-        const baseCol = isSage ? SAGE_MID : archModelColor(color);
+        const baseCol = isSageSketch ? SAGE_BG : isSageShaded ? SAGE_MID : archModelColor(color);
         const s = opts.stroke || draftStroke;
         const a = opts.alpha ?? 1;
         const b = opts.bias || 0;
         const lw = opts.lw ?? draftLw;
         const hit = opts.hitAction || null;
         const ao = opts.ao ?? (z < 5 ? 0.98 : 1.0);
-        // 6 faces with outward normals & live N·L Lambertian shading
         pushPoly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], opts.capColor || litColor(baseCol, [0,0,1], ao), s, a, b, lw, [0,0,1], hit);
         pushPoly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]], litColor(baseCol, [0,0,-1], 0.85), s, a, b, lw, [0,0,-1], hit);
         pushPoly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]], litColor(baseCol, [0,-1,0], ao), s, a, b, lw, [0,-1,0], hit);
@@ -4252,16 +4147,15 @@
         pushPoly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]], litColor(baseCol, [-1,0,0], ao), s, a, b, lw, [-1,0,0], hit);
         pushPoly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], litColor(baseCol, [1,0,0], ao), s, a, b, lw, [1,0,0], hit);
 
-        // Sketch overshoot corner ticks (出頭線) for authentic hand-drafted feel in 綠美圖：）
-        if (isSage && opts.sketchTicks && Math.max(w, d, h) >= 25) {
+        if (isSageShaded && opts.sketchTicks && Math.max(w, d, h) >= 25) {
           pushLine([x, y, z + h], [x + w, y, z + h], 'rgba(238,243,236,0.75)', b - 2, 0.9, null, 2.8);
           pushLine([x + w, y, z + h], [x + w, y + d, z + h], 'rgba(238,243,236,0.75)', b - 2, 0.9, null, 2.8);
         }
       }
 
-      // Cylindrical/polygon prism helper (used for 小圓型沙發 & 圓形小邊几)
+      // Cylindrical/polygon prism helper
       function addCylinder(cx, cy, z, r, h, segs, color, hitAction = null, startAng = 0, arcAng = Math.PI * 2) {
-        const baseCol = isSage ? SAGE_MID : archModelColor(color);
+        const baseCol = isSageSketch ? SAGE_BG : isSageShaded ? SAGE_MID : archModelColor(color);
         const isClosed = Math.abs(arcAng - Math.PI * 2) < 0.01;
         const topPts = [];
         for (let i = 0; i < segs; i++) {
@@ -4271,19 +4165,27 @@
           const x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
           const midA = (a0 + a1) / 2;
           const nrm = [Math.cos(midA), Math.sin(midA), 0];
-          pushPoly([[x0,y0,z],[x1,y1,z],[x1,y1,z+h],[x0,y0,z+h]], litColor(baseCol, nrm), draftStroke, 1, 0, draftLw * 0.85, nrm, hitAction);
+          const sideStroke = isSageSketch ? SAGE_BG : draftStroke;
+          pushPoly([[x0,y0,z],[x1,y1,z],[x1,y1,z+h],[x0,y0,z+h]], litColor(baseCol, nrm), sideStroke, 1, 0, isSageSketch ? 0.5 : draftLw * 0.85, nrm, hitAction);
           topPts.push([x0, y0, z + h]);
         }
         if (isClosed) {
           pushPoly(topPts, litColor(baseCol, [0, 0, 1]), draftStroke, 1, 0, draftLw, [0, 0, 1], hitAction);
+          if (isSageSketch) {
+            const botPts = topPts.map(p => [p[0], p[1], z]);
+            for (let i = 0; i < botPts.length; i++) {
+              const a = botPts[i], b = botPts[(i + 1) % botPts.length];
+              pushLine(a, b, SAGE_LINE, 1, 0.95);
+            }
+          }
         }
       }
 
-      // Glass panel with diagonal architectural hatch lines
+      // Glass panel with clean diagonal hatch
       function addGlassPane(pts3, hitAction = null) {
         const [p0, p1, p2, p3] = pts3;
-        pushPoly(pts3, isSage ? 'rgba(220,238,225,0.22)' : 'rgba(186,230,253,0.34)', isSage ? SAGE_LINE : '#475569', 1, 30, 1.0, null, hitAction);
-        // Subtle diagonal sketch hatch
+        const gFill = isSageSketch ? 'transparent' : isSageShaded ? 'rgba(220,238,225,0.22)' : 'rgba(186,230,253,0.34)';
+        pushPoly(pts3, gFill, isSage ? SAGE_LINE : '#475569', 1, 30, 1.0, null, hitAction);
         for (const t of [0.22, 0.36, 0.68, 0.80]) {
           const ax = p0[0] + (p1[0] - p0[0]) * t, ay = p0[1] + (p1[1] - p0[1]) * t;
           const az0 = p0[2] + (p3[2] - p0[2]) * 0.16, az1 = p0[2] + (p3[2] - p0[2]) * 0.56;
@@ -4292,20 +4194,29 @@
         }
       }
 
-      // Segmented architectural wall builder with openings, overhead lintels, sills, poche caps & skirting!
+      // MONOLITHIC SEAMLESS WALL BUILDER:
+      // Zero internal vertical block cuts or lintel seams! Sub-quads bleed same color;
+      // outer architectural edges & double-line poche are drawn continuously along the real wall run.
       function addSegmentedWall(x0, y0, x1, y1, thickness, z0, z1, openings = [], wallCol = '#e6e9ec', opts = {}) {
         const horiz = Math.abs(y1 - y0) < Math.abs(x1 - x0);
         const totalLen = horiz ? Math.abs(x1 - x0) : Math.abs(y1 - y0);
         const sCoord = horiz ? Math.min(x0, x1) : Math.min(y0, y1);
         const fixed = horiz ? y0 : x0;
-        const capCol = isSage ? '#9bb493' : '#f1f3f5';
+        const baseWallCol = isSageSketch ? SAGE_BG : isSageShaded ? SAGE_MID : archModelColor(wallCol);
+        const capCol = isSageSketch ? SAGE_BG : isSageShaded ? '#9bb493' : '#f1f3f5';
         const bias = opts.bias ?? 640;
         const hit = opts.hitAction || null;
         const clipRect = opts.shadowClip || null;
-        const drawWallSpan = (a, b, za, zb, isTopCap = true) => {
+        const edgeLw = isSage ? 1.15 : 0.92;
+        const hideStartEdge = !!opts.hideStartEdge;
+        const hideEndEdge = !!opts.hideEndEdge;
+
+        const ptOf = (s, t, z) => horiz ? [sCoord + s, fixed + t, z] : [fixed + t, sCoord + s, z];
+
+        // Fill-only subdivided box (same-color seam bleed prevents anti-alias hairlines with ZERO visible cuts)
+        const drawFillSpan = (a, b, za, zb, drawTopCap = true) => {
           if (b - a < 0.8 || zb - za < 0.8) return;
-          // Subdivide long spans into ~65cm segments for accurate painter's sorting!
-          const step = opts.subdivide || 68;
+          const step = opts.subdivide || 85;
           for (let curS = a; curS < b - 0.1; curS += step) {
             const nxt = Math.min(b, curS + step);
             const segLen = nxt - curS;
@@ -4313,43 +4224,25 @@
             const wy = horiz ? fixed : sCoord + curS;
             const ww = horiz ? segLen : thickness;
             const wd = horiz ? thickness : segLen;
-            addBox(wx, wy, za, ww, wd, zb - za, wallCol, {
-              bias,
-              capColor: isTopCap ? capCol : undefined,
-              lw: isSage ? 1.15 : 0.85,
-              hitAction: hit,
-              sketchTicks: opts.sketchTicks && curS === a,
-            });
-            // Double-line wall section poche cap in 綠美圖：）
-            if (isSage && isTopCap && thickness >= 6 && zb >= z1 - 2) {
-              const ins = 2.2;
-              if (horiz && segLen > 8) {
-                pushLine([wx, wy + ins, zb + 0.3], [wx + segLen, wy + ins, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
-                pushLine([wx, wy + thickness - ins, zb + 0.3], [wx + segLen, wy + thickness - ins, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
-              } else if (!horiz && segLen > 8) {
-                pushLine([wx + ins, wy, zb + 0.3], [wx + ins, wy + segLen, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
-                pushLine([wx + thickness - ins, wy, zb + 0.3], [wx + thickness - ins, wy + segLen, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
-              }
-            }
-            // Subtle 8cm interior skirting baseboard line
-            if (za < 1 && zb > 30) {
-              const baseCol = isSage ? 'rgba(238,243,236,0.45)' : 'rgba(100,116,139,0.38)';
-              if (horiz) {
-                pushLine([wx, wy + thickness + 0.2, 8], [wx + segLen, wy + thickness + 0.2, 8], baseCol, bias - 2, 0.7);
-                pushLine([wx, wy - 0.2, 8], [wx + segLen, wy - 0.2, 8], baseCol, bias - 2, 0.7);
-              } else {
-                pushLine([wx + thickness + 0.2, wy, 8], [wx + thickness + 0.2, wy + segLen, 8], baseCol, bias - 2, 0.7);
-                pushLine([wx - 0.2, wy, 8], [wx - 0.2, wy + segLen, 8], baseCol, bias - 2, 0.7);
-              }
-            }
+            const topC = drawTopCap ? capCol : litColor(baseWallCol, [0, 0, 1], 1.0);
+            const cBot = litColor(baseWallCol, [0, 0, -1], 0.85);
+            const cN = litColor(baseWallCol, [0, -1, 0], 1.0);
+            const cS = litColor(baseWallCol, [0, 1, 0], 1.0);
+            const cW = litColor(baseWallCol, [-1, 0, 0], 1.0);
+            const cE = litColor(baseWallCol, [1, 0, 0], 1.0);
+            pushPoly([[wx,wy,zb],[wx+ww,wy,zb],[wx+ww,wy+wd,zb],[wx,wy+wd,zb]], topC, topC, 1, bias, 0.55, [0,0,1], hit);
+            pushPoly([[wx,wy,za],[wx+ww,wy,za],[wx+ww,wy+wd,za],[wx,wy+wd,za]], cBot, cBot, 1, bias, 0.55, [0,0,-1], hit);
+            pushPoly([[wx,wy,za],[wx+ww,wy,za],[wx+ww,wy,zb],[wx,wy,zb]], cN, cN, 1, bias, 0.55, [0,-1,0], hit);
+            pushPoly([[wx,wy+wd,za],[wx+ww,wy+wd,za],[wx+ww,wy+wd,zb],[wx,wy+wd,zb]], cS, cS, 1, bias, 0.55, [0,1,0], hit);
+            pushPoly([[wx,wy,za],[wx,wy+wd,za],[wx,wy+wd,zb],[wx,wy,zb]], cW, cW, 1, bias, 0.55, [-1,0,0], hit);
+            pushPoly([[wx+ww,wy,za],[wx+ww,wy+wd,za],[wx+ww,wy+wd,zb],[wx+ww,wy,zb]], cE, cE, 1, bias, 0.55, [1,0,0], hit);
           }
-          // Cast wall shadow onto interior floor when tall
           if (opts.castShadow && zb - za > 40) {
             const wx = horiz ? sCoord + a : fixed;
             const wy = horiz ? fixed : sCoord + a;
             const ww = horiz ? (b - a) : thickness;
             const wd = horiz ? thickness : (b - a);
-            addProjectedShadow(wx, wy, za, ww, wd, zb - za, 0.26, clipRect, isSage ? 0.14 : 0.085);
+            addProjectedShadow(wx, wy, za, ww, wd, zb - za, 0.26, clipRect, isSageShaded ? 0.14 : 0.085);
           }
         };
 
@@ -4360,27 +4253,95 @@
 
         let cursor = 0;
         for (const o of sorted) {
-          if (o.start > cursor) drawWallSpan(cursor, o.start, z0, z1, true);
-          // Sill below window
-          if (o.zBottom > z0 + 1) drawWallSpan(o.start, o.end, z0, o.zBottom, true);
-          // Overhead lintel above door/window/archway
-          if (o.zTop < z1 - 1) drawWallSpan(o.start, o.end, o.zTop, z1, true);
-          // Window glass & mullions
+          if (o.start > cursor) drawFillSpan(cursor, o.start, z0, z1, true);
+          if (o.zBottom > z0 + 1) drawFillSpan(o.start, o.end, z0, o.zBottom, false);
+          if (o.zTop < z1 - 1) drawFillSpan(o.start, o.end, o.zTop, z1, true);
           if (o.kind === 'window' || o.kind === 'sliding') {
             const midT = thickness / 2;
-            if (horiz) {
-              const gx = sCoord + o.start, gx2 = sCoord + o.end, gy = fixed + midT;
-              addGlassPane([[gx, gy, o.zBottom], [gx2, gy, o.zBottom], [gx2, gy, o.zTop], [gx, gy, o.zTop]], hit);
-              pushLine([gx + (gx2 - gx) / 2, gy, o.zBottom], [gx + (gx2 - gx) / 2, gy, o.zTop], draftStroke, 20, 1.15);
-            } else {
-              const gy = sCoord + o.start, gy2 = sCoord + o.end, gx = fixed + midT;
-              addGlassPane([[gx, gy, o.zBottom], [gx, gy2, o.zBottom], [gx, gy2, o.zTop], [gx, gy, o.zTop]], hit);
-              pushLine([gx, gy + (gy2 - gy) / 2, o.zBottom], [gx, gy + (gy2 - gy) / 2, o.zTop], draftStroke, 20, 1.15);
-            }
+            const pA = ptOf(o.start, midT, o.zBottom);
+            const pB = ptOf(o.end, midT, o.zBottom);
+            const pC = ptOf(o.end, midT, o.zTop);
+            const pD = ptOf(o.start, midT, o.zTop);
+            addGlassPane([pA, pB, pC, pD], hit);
+            pushLine(ptOf((o.start + o.end) / 2, midT, o.zBottom), ptOf((o.start + o.end) / 2, midT, o.zTop), draftStroke, bias - 6, 1.1);
+          }
+          // Opening jamb / header / sill clean architectural outline
+          const eb = bias - 5;
+          [0, thickness].forEach(t => {
+            if (o.zTop < z1 - 1) pushLine(ptOf(o.start, t, o.zTop), ptOf(o.end, t, o.zTop), draftStroke, eb, edgeLw);
+            if (o.zBottom > z0 + 1) pushLine(ptOf(o.start, t, o.zBottom), ptOf(o.end, t, o.zBottom), draftStroke, eb, edgeLw);
+            pushLine(ptOf(o.start, t, o.zBottom), ptOf(o.start, t, o.zTop), draftStroke, eb, edgeLw);
+            pushLine(ptOf(o.end, t, o.zBottom), ptOf(o.end, t, o.zTop), draftStroke, eb, edgeLw);
+          });
+          pushLine(ptOf(o.start, 0, o.zTop), ptOf(o.start, thickness, o.zTop), draftStroke, eb, edgeLw * 0.9);
+          pushLine(ptOf(o.end, 0, o.zTop), ptOf(o.end, thickness, o.zTop), draftStroke, eb, edgeLw * 0.9);
+          if (o.zBottom > z0 + 1) {
+            pushLine(ptOf(o.start, 0, o.zBottom), ptOf(o.start, thickness, o.zBottom), draftStroke, eb, edgeLw * 0.9);
+            pushLine(ptOf(o.end, 0, o.zBottom), ptOf(o.end, thickness, o.zBottom), draftStroke, eb, edgeLw * 0.9);
           }
           cursor = Math.max(cursor, o.end);
         }
-        if (cursor < totalLen) drawWallSpan(cursor, totalLen, z0, z1, true);
+        if (cursor < totalLen) drawFillSpan(cursor, totalLen, z0, z1, true);
+
+        // Continuous outer architectural perimeter strokes (ZERO vertical cuts inside wall!)
+        const eb = bias - 4;
+        // Top cap continuous outer rails
+        pushLine(ptOf(0, 0, z1), ptOf(totalLen, 0, z1), draftStroke, eb, edgeLw);
+        pushLine(ptOf(0, thickness, z1), ptOf(totalLen, thickness, z1), draftStroke, eb, edgeLw);
+        if (!hideStartEdge) {
+          pushLine(ptOf(0, 0, z1), ptOf(0, thickness, z1), draftStroke, eb, edgeLw);
+          pushLine(ptOf(0, 0, z0), ptOf(0, 0, z1), draftStroke, eb, edgeLw);
+          pushLine(ptOf(0, thickness, z0), ptOf(0, thickness, z1), draftStroke, eb, edgeLw);
+        }
+        if (!hideEndEdge) {
+          pushLine(ptOf(totalLen, 0, z1), ptOf(totalLen, thickness, z1), draftStroke, eb, edgeLw);
+          pushLine(ptOf(totalLen, 0, z0), ptOf(totalLen, 0, z1), draftStroke, eb, edgeLw);
+          pushLine(ptOf(totalLen, thickness, z0), ptOf(totalLen, thickness, z1), draftStroke, eb, edgeLw);
+        }
+        // Subtle inner double-line top poche (continuous, zero transverse lines)
+        if (isSage && thickness >= 6) {
+          const ins = 2.2;
+          pushLine(ptOf(0, ins, z1 + 0.25), ptOf(totalLen, ins, z1 + 0.25), 'rgba(238,243,236,0.52)', eb - 1, 0.65);
+          pushLine(ptOf(0, thickness - ins, z1 + 0.25), ptOf(totalLen, thickness - ins, z1 + 0.25), 'rgba(238,243,236,0.52)', eb - 1, 0.65);
+        }
+        // Continuous bottom floor line & 8cm skirting baseboard (broken only across floor-level openings)
+        let fCur = 0;
+        const baseCol = isSage ? 'rgba(238,243,236,0.38)' : 'rgba(100,116,139,0.36)';
+        const floorOpenings = sorted.filter(o => o.zBottom <= z0 + 1);
+        for (const o of floorOpenings) {
+          if (o.start > fCur + 0.5) {
+            [0, thickness].forEach(t => {
+              pushLine(ptOf(fCur, t, 0.2), ptOf(o.start, t, 0.2), draftStroke, eb, edgeLw * 0.88);
+              if (z1 > 34) pushLine(ptOf(fCur, t, 8), ptOf(o.start, t, 8), baseCol, eb, 0.65);
+            });
+          }
+          fCur = Math.max(fCur, o.end);
+        }
+        if (fCur < totalLen - 0.5) {
+          [0, thickness].forEach(t => {
+            pushLine(ptOf(fCur, t, 0.2), ptOf(totalLen, t, 0.2), draftStroke, eb, edgeLw * 0.88);
+            if (z1 > 34) pushLine(ptOf(fCur, t, 8), ptOf(totalLen, t, 8), baseCol, eb, 0.65);
+          });
+        }
+      }
+
+      // Restore iconic diamond wallpaper on Sublet Room North Wall (in BOTH single-room & whole-apt 3D!)
+      function drawSubletDiamondWall(ox, oy, rw, rh, wallBias = 680) {
+        if (camPosY <= oy + 2) return;
+        const dBias = wallBias - 28; // strictly in front of North wall, strictly behind furniture!
+        const dFill = isSageSketch ? 'transparent' : isSageShaded ? 'rgba(106, 130, 98, 0.38)' : 'rgba(118, 130, 148, 0.19)';
+        const dStroke = isSage ? 'rgba(238, 243, 236, 0.44)' : 'rgba(100, 116, 139, 0.30)';
+        let row = 0;
+        for (let z = 38; z < rh - 26; z += 48) {
+          const shift = (row % 2) * 19;
+          for (let x = ox + 26 + shift; x < ox + rw - 22; x += 38) {
+            pushPoly(
+              [[x, oy + 1.5, z + 14.5], [x + 8.5, oy + 1.5, z], [x, oy + 1.5, z - 14.5], [x - 8.5, oy + 1.5, z]],
+              dFill, dStroke, 1, dBias, isSage ? 0.78 : 0.65, null, null, true
+            );
+          }
+          row++;
+        }
       }
 
       // Draw room-local items shifted by (ox, oy)
@@ -4396,7 +4357,7 @@
           if (it.type === 'door') {
             const dg = getDoorGeom(it, sp.room);
             const hx = ox + dg.hx, hy = oy + dg.hy, lx = ox + dg.leafX, ly = oy + dg.leafY;
-            const doorCol = isSage ? '#8ba583' : archModelColor(it.color);
+            const doorCol = isSageSketch ? SAGE_BG : isSageShaded ? '#8ba583' : archModelColor(it.color);
             const thickness = 4.2;
             const dx = lx - hx, dy = ly - hy, len = Math.hypot(dx, dy) || 1;
             const nx = -dy / len * thickness, ny = dx / len * thickness;
@@ -4406,6 +4367,11 @@
             pushPoly([[hx,hy,0],[lx,ly,0],[lx,ly,it.h],[hx,hy,it.h]], litColor(doorCol, dNrm), draftStroke, 1, 0, draftLw, null, hitFn);
             pushPoly([[hx+nx,hy+ny,0],[lx+nx,ly+ny,0],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], litColor(doorCol, [-dNrm[0],-dNrm[1],0]), draftStroke, 1, 0, draftLw, null, hitFn);
             pushPoly([[hx,hy,it.h],[lx,ly,it.h],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], litColor(doorCol, [0,0,1]), draftStroke, 1, 0, draftLw, null, hitFn);
+            // Door panel trim line in sketch mode
+            if (isSageSketch) {
+              pushLine([hx + dx * 0.1, hy + dy * 0.1, 10], [lx - dx * 0.1, ly - dy * 0.1, 10], 'rgba(238,243,236,0.5)', -2, 0.75);
+              pushLine([hx + dx * 0.1, hy + dy * 0.1, it.h - 10], [lx - dx * 0.1, ly - dy * 0.1, it.h - 10], 'rgba(238,243,236,0.5)', -2, 0.75);
+            }
             const handX = hx + dx * 0.84, handY = hy + dy * 0.84;
             pushLine([handX, handY, 96], [handX + nx * 1.4, handY + ny * 1.4, 96], isSage ? SAGE_LINE : '#334155', -2, 1.4);
             pushLine([handX + nx * 1.4, handY + ny * 1.4, 96], [handX + nx * 1.4 - dx * 0.14, handY + ny * 1.4 - dy * 0.14, 96], isSage ? SAGE_LINE : '#334155', -2, 1.4);
@@ -4429,7 +4395,7 @@
           if (it.type === 'outlet' || it.type === 'switch') {
             const ws = nearestWall(it, rw, rd);
             if ((ws === 'north' && !wallFlags.N) || (ws === 'south' && !wallFlags.S) || (ws === 'east' && !wallFlags.E) || (ws === 'west' && !wallFlags.W)) continue;
-            const oc = isSage ? '#a8be9f' : (it.type === 'switch' ? '#d98a5f' : '#c96f6a');
+            const oc = isSageSketch ? SAGE_BG : isSageShaded ? '#a8be9f' : (it.type === 'switch' ? '#d98a5f' : '#c96f6a');
             if (ws === 'north') pushPoly([[x,oy+1.2,z0],[x+it.w,oy+1.2,z0],[x+it.w,oy+1.2,z0+it.h],[x,oy+1.2,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
             else if (ws === 'south') pushPoly([[x,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0+it.h],[x,oy+rd-1.2,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
             else if (ws === 'east') pushPoly([[ox+rw-1.2,y,z0],[ox+rw-1.2,y+it.d,z0],[ox+rw-1.2,y+it.d,z0+it.h],[ox+rw-1.2,y,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
@@ -4437,33 +4403,67 @@
             continue;
           }
           if (it.type === 'rug') {
-            const rc = isSage ? '#7c9474' : archModelColor(it.color);
-            pushPoly([[x,y,z0+1.1],[x+it.w,y,z0+1.1],[x+it.w,y+it.d,z0+1.1],[x,y+it.d,z0+1.1]], rc, isSage ? SAGE_LINE : '#64748b', isSage ? 0.95 : 0.85, 920, draftLw * 0.85, [0,0,1], hitFn);
+            const rc = isSageSketch ? SAGE_BG : isSageShaded ? '#7c9474' : archModelColor(it.color);
+            pushPoly([[x,y,z0+1.1],[x+it.w,y,z0+1.1],[x+it.w,y+it.d,z0+1.1],[x,y+it.d,z0+1.1]], rc, isSage ? SAGE_LINE : '#64748b', isSage ? 1 : 0.85, 920, draftLw * 0.9, [0,0,1], hitFn);
             continue;
           }
           if (it.type === 'circleRug') {
             const rcx = x + it.w / 2, rcy = y + it.d / 2, rr = Math.min(it.w, it.d) / 2;
             const pts = [];
-            for (let i = 0; i < 16; i++) {
-              const a = (Math.PI * 2 * i) / 16;
+            for (let i = 0; i < 20; i++) {
+              const a = (Math.PI * 2 * i) / 20;
               pts.push([rcx + Math.cos(a) * rr, rcy + Math.sin(a) * rr, z0 + 1.1]);
             }
-            pushPoly(pts, isSage ? '#7c9474' : archModelColor(it.color), isSage ? SAGE_LINE : '#64748b', isSage ? 0.95 : 0.86, 920, draftLw * 0.85, [0,0,1], hitFn);
+            pushPoly(pts, isSageSketch ? SAGE_BG : isSageShaded ? '#7c9474' : archModelColor(it.color), isSage ? SAGE_LINE : '#64748b', isSage ? 1 : 0.86, 920, draftLw * 0.9, [0,0,1], hitFn);
             continue;
           }
           if (it.type === 'circle') {
             addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
             const rcx = x + it.w / 2, rcy = y + it.d / 2, rr = Math.min(it.w, it.d) / 2;
-            addCylinder(rcx, rcy, z0, Math.max(4, rr * 0.14), Math.max(10, it.h - 4), 8, '#525b66', hitFn);
-            addCylinder(rcx, rcy, z0 + Math.max(10, it.h - 4), rr, 4, 14, it.color, hitFn);
+            if (isSageSketch) {
+              // X-base crossed legs matching Image 1's side table!
+              pushLine([rcx - rr * 0.72, rcy - rr * 0.45, z0], [rcx + rr * 0.72, rcy + rr * 0.45, z0 + it.h - 4], SAGE_LINE, -1, 1.1);
+              pushLine([rcx + rr * 0.72, rcy - rr * 0.45, z0], [rcx - rr * 0.72, rcy + rr * 0.45, z0 + it.h - 4], SAGE_LINE, -1, 1.1);
+              pushLine([rcx - rr * 0.72, rcy + rr * 0.45, z0], [rcx + rr * 0.72, rcy - rr * 0.45, z0], SAGE_LINE, -1, 0.9);
+              addCylinder(rcx, rcy, z0 + Math.max(10, it.h - 4), rr, 4, 14, it.color, hitFn);
+            } else {
+              addCylinder(rcx, rcy, z0, Math.max(4, rr * 0.14), Math.max(10, it.h - 4), 8, '#525b66', hitFn);
+              addCylinder(rcx, rcy, z0 + Math.max(10, it.h - 4), rr, 4, 14, it.color, hitFn);
+            }
+            continue;
+          }
+          if (it.type === 'loungeChair') {
+            // Iconic armchair from Image 1: 4 splayed tapered legs, rounded cushioned seat,
+            // wrap-around curved low backrest & 7 signature backrest stitch dots!
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSageShaded ? 0.16 : 0.10);
+            const lc = x + it.w / 2, lcy = y + it.d / 2;
+            const seatZ = z0 + it.h * 0.44;
+            const legCol = isSage ? SAGE_LINE : '#5a4e42';
+            // 4 splayed legs
+            pushLine([x + 12, y + 12, seatZ], [x + 3, y + 3, z0], legCol, -1, 1.85);
+            pushLine([x + it.w - 12, y + 12, seatZ], [x + it.w - 3, y + 3, z0], legCol, -1, 1.85);
+            pushLine([x + 12, y + it.d - 12, seatZ], [x + 3, y + it.d - 3, z0], legCol, -1, 1.85);
+            pushLine([x + it.w - 12, y + it.d - 12, seatZ], [x + it.w - 3, y + it.d - 3, z0], legCol, -1, 1.85);
+            // Under-seat rail frame
+            addBox(x + 9, y + 9, seatZ - 4, Math.max(10, it.w - 18), Math.max(10, it.d - 18), 4, '#64748b', { hitAction: hitFn });
+            // Plush cushioned seat slab
+            addBox(x + 6, y + 7, seatZ, Math.max(12, it.w - 12), Math.max(12, it.d - 16), 9, it.color, { hitAction: hitFn });
+            // Low wrap-around backrest & side wings
+            const bkH = Math.max(18, it.h * 0.56);
+            addBox(x + 6, y + it.d - 15, seatZ + 6, Math.max(12, it.w - 12), 10, bkH, shade(it.color, 0.92), { hitAction: hitFn });
+            addBox(x + 5, y + 16, seatZ + 6, 7, Math.max(12, it.d - 28), bkH * 0.62, shade(it.color, 0.90), { hitAction: hitFn });
+            addBox(x + it.w - 12, y + 16, seatZ + 6, 7, Math.max(12, it.d - 28), bkH * 0.62, shade(it.color, 0.90), { hitAction: hitFn });
+            // Signature row of 7 backrest stitched tuft dots
+            for (let k = -3; k <= 3; k++) {
+              const dx = lc + k * Math.max(4, (it.w - 28) / 6);
+              pushDot([dx, y + it.d - 15.6, seatZ + 6 + bkH * 0.64], isSage ? 1.5 : 1.7, isSage ? SAGE_LINE : '#334155', -3);
+            }
             continue;
           }
           if (it.type === 'roundSofa') {
             addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
             const rcx = x + it.w / 2, rcy = y + it.d / 2, rr = Math.min(it.w, it.d) / 2;
-            // Base seat drum
             addCylinder(rcx, rcy, z0, rr * 0.92, it.h * 0.50, 12, it.color, hitFn);
-            // 210° curved backrest ring (wraps south/backside facing north TV)
             for (let i = 0; i < 8; i++) {
               const ang = (-0.10 + (1.20 * i) / 8) * Math.PI;
               const bx = rcx + Math.cos(ang) * rr * 0.72;
@@ -4476,23 +4476,28 @@
             addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
             const tcx = x + it.w / 2, tcy = y + it.d / 2;
             const scrW = Math.min(96, it.w), scrH = Math.min(58, it.h * 0.48), scrZ = z0 + Math.max(42, it.h - scrH);
-            // Tripod easel legs
-            pushLine([tcx, tcy, scrZ + 12], [x + 12, y + 4, z0], draftStroke, -2, 2.1);
-            pushLine([tcx, tcy, scrZ + 12], [x + it.w - 12, y + 4, z0], draftStroke, -2, 2.1);
-            pushLine([tcx, tcy, scrZ + 12], [tcx, y + it.d - 2, z0], draftStroke, -2, 2.1);
-            // Slim 42" screen body
+            pushLine([tcx, tcy, scrZ + 12], [x + 12, y + 4, z0], draftStroke, -2, 2.0);
+            pushLine([tcx, tcy, scrZ + 12], [x + it.w - 12, y + 4, z0], draftStroke, -2, 2.0);
+            pushLine([tcx, tcy, scrZ + 12], [tcx, y + it.d - 2, z0], draftStroke, -2, 2.0);
             addBox(tcx - scrW / 2, tcy - 3, scrZ, scrW, 6, scrH, '#252f3d', { hitAction: hitFn, sketchTicks: true });
             continue;
           }
           if (it.type === 'downlight' || it.type === 'flush') {
-            if (!isSage && allowGlow) {
-              const gc = proj(x + it.w/2, y + it.d/2, z0);
-              const rg = ctx.createRadialGradient(gc.x, gc.y, 4, gc.x, gc.y, isWhole ? 28 : 54);
-              rg.addColorStop(0, 'rgba(253, 224, 150, 0.24)');
-              rg.addColorStop(1, 'rgba(253, 224, 150, 0)');
-              faces.push({ custom: () => { ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(gc.x, gc.y, isWhole ? 28 : 54, 0, Math.PI * 2); ctx.fill(); }, depth: gc.depth + 20 });
+            if (allowGlow) {
+              addWarmLuminaireGlow(x + it.w / 2, y + it.d / 2, z0, 0.6, it.type === 'flush' ? 54 : 38, it.type === 'flush' ? 115 : 88, it.type === 'flush' ? 1.15 : 0.92);
             }
-            addBox(x, y, z0, it.w, it.d, Math.max(3, it.h), it.color, { stroke: isSage ? SAGE_LINE : '#b48a4e', alpha: 0.90, bias: -8, hitAction: hitFn });
+            addBox(x, y, z0, it.w, it.d, Math.max(3, it.h), it.color, { stroke: isSage ? SAGE_LINE : '#b48a4e', alpha: isSageSketch ? 1 : 0.92, bias: -8, hitAction: hitFn });
+            continue;
+          }
+          if (it.type === 'track') {
+            addBox(x, y, z0, it.w, it.d, it.h, it.color, { hitAction: hitFn });
+            if (allowGlow) {
+              for (const k of [0.22, 0.50, 0.78]) {
+                const lx = it.w >= it.d ? x + it.w * k : x + it.w / 2;
+                const ly = it.w >= it.d ? y + it.d / 2 : y + it.d * k;
+                addWarmLuminaireGlow(lx, ly, z0, 0.6, 28, 66, 0.72);
+              }
+            }
             continue;
           }
           if (it.type === 'ac') {
@@ -4500,7 +4505,7 @@
             continue;
           }
           if (it.type === 'beam') {
-            addBox(x, y, z0, it.w, it.d, it.h, '#cbd5e1', { alpha: 0.72, hitAction: hitFn });
+            addBox(x, y, z0, it.w, it.d, it.h, '#cbd5e1', { alpha: isSageSketch ? 1 : 0.72, hitAction: hitFn });
             continue;
           }
           if (it.type === 'fan') {
@@ -4510,11 +4515,13 @@
             continue;
           }
           if (it.type === 'floorLamp') {
-            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.12 : 0.08);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSageShaded ? 0.12 : 0.08);
             const lcx = x + it.w / 2, lcy = y + it.d / 2;
+            const shadeZ = z0 + Math.max(43, it.h - 18);
+            if (allowGlow) addWarmLuminaireGlow(lcx, lcy, shadeZ + 8, 0.6, 48, 92, 1.05);
             addCylinder(lcx, lcy, z0, 11, 3, 10, '#475569', hitFn);
             addBox(lcx - 2, lcy - 2, z0 + 3, 4, 4, Math.max(40, it.h - 21), '#64748b', { hitAction: hitFn });
-            addCylinder(lcx, lcy, z0 + Math.max(43, it.h - 18), 12, 18, 10, '#f0d89e', hitFn);
+            addCylinder(lcx, lcy, shadeZ, 12, 18, 10, '#f0d89e', hitFn);
             continue;
           }
           if (it.type === 'sofa') {
@@ -4550,7 +4557,7 @@
             continue;
           }
           if (it.type === 'table') {
-            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.14 : 0.09);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSageShaded ? 0.14 : 0.09);
             const lh = Math.max(12, it.h - 5);
             const lg = Math.min(5, Math.min(it.w, it.d) * 0.12);
             addBox(x + 2, y + 2, z0, lg, lg, lh, '#525b66', { hitAction: hitFn });
@@ -4569,6 +4576,10 @@
               if (it.w > 115) {
                 addBox(x + 12, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc', { hitAction: hitFn });
                 addBox(x + it.w/2 + 6, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc', { hitAction: hitFn });
+                if (isSageSketch) {
+                  pushLine([x + 14, y + 26, z0 + it.h + 12.2], [x + it.w/2 - 8, y + 26, z0 + it.h + 12.2], 'rgba(238,243,236,0.55)', -2, 0.75);
+                  pushLine([x + it.w/2 + 8, y + 26, z0 + it.h + 12.2], [x + it.w - 14, y + 26, z0 + it.h + 12.2], 'rgba(238,243,236,0.55)', -2, 0.75);
+                }
               } else {
                 addBox(x + 16, y + 12, z0 + it.h, Math.max(12, it.w - 32), 28, 12, '#f8fafc', { hitAction: hitFn });
               }
@@ -4577,12 +4588,16 @@
               addBox(x, y, z0, 8, it.d, Math.max(76, it.h + 36), '#cbd5e1', { hitAction: hitFn });
               addBox(x + 12, y + 12, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc', { hitAction: hitFn });
               addBox(x + 12, y + it.d/2 + 6, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc', { hitAction: hitFn });
+              if (isSageSketch) {
+                pushLine([x + 26, y + 14, z0 + it.h + 12.2], [x + 26, y + it.d/2 - 8, z0 + it.h + 12.2], 'rgba(238,243,236,0.55)', -2, 0.75);
+                pushLine([x + 26, y + it.d/2 + 8, z0 + it.h + 12.2], [x + 26, y + it.d - 14, z0 + it.h + 12.2], 'rgba(238,243,236,0.55)', -2, 0.75);
+              }
               pushLine([x + it.w * 0.46, y + 3, z0 + it.h + 0.5], [x + it.w * 0.46, y + it.d - 3, z0 + it.h + 0.5], draftStroke, -2, 0.9);
             }
             continue;
           }
           if (it.type === 'desk') {
-            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.14 : 0.09);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSageShaded ? 0.14 : 0.09);
             const lh = Math.max(20, it.h - 5);
             addBox(x + 2, y + 2, z0, 5.5, 5.5, lh, '#475569', { hitAction: hitFn });
             addBox(x + it.w - 7.5, y + 2, z0, 5.5, 5.5, lh, '#475569', { hitAction: hitFn });
@@ -4596,7 +4611,7 @@
             continue;
           }
           if (it.type === 'rack') {
-            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.13 : 0.09);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSageShaded ? 0.13 : 0.09);
             [0, 50, 105, Math.min(165, it.h - 8), it.h - 4].forEach(sz => { if (sz >= 0 && sz < it.h) addBox(x, y, z0 + sz, it.w, it.d, 4, it.color, { hitAction: hitFn }); });
             addBox(x, y, z0, 3, 3, it.h, '#475569', { hitAction: hitFn });
             addBox(x + it.w - 3, y, z0, 3, 3, it.h, '#475569', { hitAction: hitFn });
@@ -4605,10 +4620,16 @@
             continue;
           }
           if (it.type === 'chair') {
-            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.12 : 0.08);
-            addBox(x + 8, y + 8, z0, Math.max(8, it.w - 16), Math.max(8, it.d - 16), it.h * 0.42, '#475569', { hitAction: hitFn });
-            addBox(x + 6, y + 6, z0 + it.h * 0.42, Math.max(8, it.w - 12), Math.max(8, it.d - 12), 8, it.color, { hitAction: hitFn });
-            if (it.h >= 65) addBox(x + 8, y + it.d - 12, z0 + it.h * 0.5, Math.max(8, it.w - 16), 8, it.h * 0.48, it.color, { hitAction: hitFn });
+            // Refined 4-leg dining/desk chair with curved backrest (lighter & cleaner than pedestal block)
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSageShaded ? 0.12 : 0.08);
+            const seatZ = z0 + it.h * 0.46;
+            const lc = isSage ? SAGE_LINE : '#475569';
+            pushLine([x + 10, y + 10, seatZ], [x + 6, y + 6, z0], lc, -1, 1.7);
+            pushLine([x + it.w - 10, y + 10, seatZ], [x + it.w - 6, y + 6, z0], lc, -1, 1.7);
+            pushLine([x + 10, y + it.d - 10, seatZ], [x + 6, y + it.d - 6, z0], lc, -1, 1.7);
+            pushLine([x + it.w - 10, y + it.d - 10, seatZ], [x + it.w - 6, y + it.d - 6, z0], lc, -1, 1.7);
+            addBox(x + 7, y + 7, seatZ, Math.max(10, it.w - 14), Math.max(10, it.d - 14), 6, it.color, { hitAction: hitFn });
+            if (it.h >= 65) addBox(x + 8, y + it.d - 12, seatZ + 6, Math.max(10, it.w - 16), 5, Math.max(20, it.h * 0.48), it.color, { hitAction: hitFn });
             continue;
           }
           if (it.type === 'wardrobe') {
@@ -4644,17 +4665,16 @@
         const roomClip = { minX: 0, minY: 0, maxX: rw, maxY: rd };
         const roomHit = (ev) => openRoomDimsPopover(ev, scope);
 
-        // Live exterior ground cast shadow beneath two-layer 16cm structural slab!
-        addProjectedShadow(-wt, -wt, -16, rw + wt * 2, rd + wt * 2, rh * 0.48 + 16, -16.2, null, isSage ? 0.16 : 0.14);
+        addProjectedShadow(-wt, -wt, -16, rw + wt * 2, rd + wt * 2, rh * 0.48 + 16, -16.2, null, isSageShaded ? 0.16 : 0.14);
 
-        // Two-layer architectural structural slab (sub-base + concrete/wood rim)
-        addBox(-wt, -wt, -16, rw + wt * 2, rd + wt * 2, 10, isSage ? '#6a8262' : '#c7c3b8', { bias: 1390, hitAction: roomHit });
-        addBox(-wt, -wt, -6, rw + wt * 2, rd + wt * 2, 6, isSage ? '#7d9575' : '#dcd7ce', { bias: 1340, hitAction: roomHit });
+        // Two-layer architectural structural slab
+        addBox(-wt, -wt, -16, rw + wt * 2, rd + wt * 2, 10, isSageShaded ? '#6a8262' : '#c7c3b8', { bias: 1390, hitAction: roomHit });
+        addBox(-wt, -wt, -6, rw + wt * 2, rd + wt * 2, 6, isSageShaded ? '#7d9575' : '#dcd7ce', { bias: 1340, hitAction: roomHit });
         pushPoly([[0,0,0.1],[rw,0,0.1],[rw,rd,0.1],[0,rd,0.1]], isSage ? SAGE_BG : (isLiving ? '#efe5d6' : '#f1e7d8'), draftStroke, 1, 1290, draftLw, [0,0,1], roomHit);
 
         // Floor tile grid lines
         if (cam.grid3d && tileW >= 10 && tileD >= 10) {
-          const gridStroke = isSage ? 'rgba(238,243,236,0.32)' : 'rgba(120,113,108,0.22)';
+          const gridStroke = isSage ? 'rgba(238,243,236,0.28)' : 'rgba(120,113,108,0.22)';
           for (let x = ((tileOffX % tileW) + tileW) % tileW; x < rw; x += tileW) {
             if (x > 0.5) pushLine([x, 0, 0.4], [x, rd, 0.4], gridStroke, 1220, 0.7);
           }
@@ -4663,19 +4683,14 @@
           }
         }
 
-        // Walls (segmented with baseboard, poche top cap & dynamic cast shadows)
         const wallCap = '#e4e8ec';
-        addSegmentedWall(-wt, -wt, rw + wt, -wt, wt, 0, showN ? rh : 26, [], wallCap, { bias: 700, castShadow: showN, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
-        if (showN && !isLiving && !isSage) {
-          for (let x = 28; x < rw - 16; x += 42) {
-            for (let z = 36; z < rh - 22; z += 52) {
-              pushPoly([[x, 0.6, z + 15], [x + 9, 0.6, z], [x, 0.6, z - 15], [x - 9, 0.6, z]], 'rgba(120,130,145,0.14)', 'transparent', 1, 690);
-            }
-          }
+        addSegmentedWall(-wt, -wt, rw + wt, -wt, wt, 0, showN ? rh : 26, [], wallCap, { bias: 700, castShadow: showN, shadowClip: roomClip, hitAction: roomHit });
+        if (showN && !isLiving) {
+          drawSubletDiamondWall(0, 0, rw, rh, 700);
         }
-        addSegmentedWall(-wt, rd, rw + wt, rd, wt, 0, showS ? rh : 26, [], wallCap, { bias: 700, castShadow: showS, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
-        addSegmentedWall(-wt, 0, -wt, rd, wt, 0, showW ? rh : 26, [], wallCap, { bias: 700, castShadow: showW, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
-        addSegmentedWall(rw, 0, rw, rd, wt, 0, showE ? rh : 26, [], wallCap, { bias: 700, castShadow: showE, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
+        addSegmentedWall(-wt, rd, rw + wt, rd, wt, 0, showS ? rh : 26, [], wallCap, { bias: 700, castShadow: showS, shadowClip: roomClip, hitAction: roomHit });
+        addSegmentedWall(-wt, 0, -wt, rd, wt, 0, showW ? rh : 26, [], wallCap, { bias: 700, castShadow: showW, shadowClip: roomClip, hitAction: roomHit });
+        addSegmentedWall(rw, 0, rw, rd, wt, 0, showE ? rh : 26, [], wallCap, { bias: 700, castShadow: showE, shadowClip: roomClip, hitAction: roomHit });
 
         drawSpaceItems(sp, 0, 0, { N: showN, S: showS, E: showE, W: showW }, true, '', roomClip);
 
@@ -4698,7 +4713,7 @@
           action: roomHit,
         });
       } else {
-        // ============ WHOLE APARTMENT 3D MODE (COMPLETE WALLS & UNIFIED H) ============
+        // ============ WHOLE APARTMENT 3D MODE (MONOLITHIC WALLS + DIAMONDS + WARM LIGHTING!) ============
         const L = aptL;
         const rh = Math.max(180, Number(L.a.wallH) || Number(L.subRoom.h) || 250);
         const lowPlinth = 30;
@@ -4716,12 +4731,11 @@
         const bathHit = (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整衛浴寬深 (cm)', fields: [{ key: 'bathW', label: '衛浴寬', value: L.a.bathW, min: 120, max: 400, step: 1 }, { key: 'bathD', label: '衛浴深', value: L.a.bathD, min: 100, max: L.corrBottomY - 100, step: 1 }], onApply: v => Object.assign(L.a, v) });
         const balcHit = (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整陽台深度 (cm)', fields: [{ key: 'balconyW', label: '陽台深', value: L.a.balconyW, min: 60, max: 300, step: 1 }], onApply: v => Object.assign(L.a, v) });
 
-        // Live ground cast shadow under entire apartment 16cm structural slab
-        addProjectedShadow(-L.bathW - wt, -wt, -16, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, rh * 0.42 + 16, -16.2, null, isSage ? 0.16 : 0.14);
+        addProjectedShadow(-L.bathW - wt, -wt, -16, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, rh * 0.42 + 16, -16.2, null, isSageShaded ? 0.16 : 0.14);
 
         // Two-layer structural slab
-        addBox(-L.bathW - wt, -wt, -16, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 10, isSage ? '#6a8262' : '#c7c3b8', { bias: 1410 });
-        addBox(-L.bathW - wt, -wt, -6, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 6, isSage ? '#7d9575' : '#dcd7ce', { bias: 1360 });
+        addBox(-L.bathW - wt, -wt, -16, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 10, isSageShaded ? '#6a8262' : '#c7c3b8', { bias: 1410 });
+        addBox(-L.bathW - wt, -wt, -6, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 6, isSageShaded ? '#7d9575' : '#dcd7ce', { bias: 1360 });
 
         const tintFloor = (x, y, w, d, col, hitFn = null, bias = 1280) => {
           pushPoly([[x,y,0.1],[x+w,y,0.1],[x+w,y+d,0.1],[x,y+d,0.1]], isSage ? SAGE_BG : col, draftStroke, 1, bias, draftLw, [0,0,1], hitFn);
@@ -4735,63 +4749,68 @@
         tintFloor(L.livEndX, 0, L.balconyW, L.livD, '#e2ebf0', balcHit);
         tintFloor(L.livEndX, L.livD, L.balconyW, L.foyerH, '#e5e7eb', balcHit);
 
-        // Floor tile grid lines
         if (cam.grid3d) {
-          const gridStroke = isSage ? 'rgba(238,243,236,0.26)' : 'rgba(120,113,108,0.18)';
+          const gridStroke = isSage ? 'rgba(238,243,236,0.24)' : 'rgba(120,113,108,0.18)';
           for (let gx = 60.3; gx < L.subW; gx += 60.3) pushLine([gx, 0, 0.4], [gx, L.subD, 0.4], gridStroke, 1220, 0.6);
           for (let gy = 60.3; gy < L.subD; gy += 60.3) pushLine([0, gy, 0.4], [L.subW, gy, 0.4], gridStroke, 1220, 0.6);
           for (let gx = L.livX + 60.3; gx < L.livEndX; gx += 60.3) pushLine([gx, 0, 0.4], [gx, L.livD, 0.4], gridStroke, 1220, 0.6);
           for (let gy = 60.3; gy < L.livD; gy += 60.3) pushLine([L.livX, gy, 0.4], [L.livEndX, gy, 0.4], gridStroke, 1220, 0.6);
         }
 
-        // ---- COMPLETE EXTERIOR & INTERIOR WALLS (ALL AT UNIFIED wallH!) ----
-        // 1. North Exterior Wall (continuous full span)
-        addSegmentedWall(-L.bathW - wt, -wt, L.livEndX + L.balconyW + wt, -wt, wt, 0, showN ? rh : lowPlinth, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, sketchTicks: true });
+        // ---- COMPLETE MONOLITHIC EXTERIOR & INTERIOR WALLS (ZERO VERTICAL BLOCK CUTS!) ----
+        const northH = showN ? rh : lowPlinth;
+        addSegmentedWall(-L.bathW - wt, -wt, 0, -wt, wt, 0, northH, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, hideEndEdge: true });
+        addSegmentedWall(0, -wt, L.subW, -wt, wt, 0, northH, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, hideStartEdge: true, hideEndEdge: true });
+        addSegmentedWall(L.subW, -wt, L.livX, -wt, wt, 0, northH, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, hideStartEdge: true, hideEndEdge: true });
+        addSegmentedWall(L.livX, -wt, L.livEndX, -wt, wt, 0, northH, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, hideStartEdge: true, hideEndEdge: true });
+        addSegmentedWall(L.livEndX, -wt, L.livEndX + L.balconyW + wt, -wt, wt, 0, northH, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, hideStartEdge: true });
 
-        // 2. West Exterior Wall with Bathroom & Kitchen Windows + Sills + Lintels
+        // Restore Diamond Wallpaper on Sublet Bedroom North Wall inside Whole-Apartment 3D!
+        if (showN) {
+          drawSubletDiamondWall(0, 0, L.subW, rh, 680);
+        }
+
+        // 2. West Exterior Wall with Bathroom & Kitchen Windows
         const westOpenings = showW ? [
           { start: 34, end: Math.min(L.bathD - 28, 122), zBottom: 118, zTop: Math.min(rh - 32, 198), kind: 'window' },
           { start: L.bathD + 44, end: Math.min(L.corrBottomY - 34, L.bathD + 148), zBottom: 105, zTop: Math.min(rh - 30, 198), kind: 'window' },
         ] : [];
-        addSegmentedWall(-L.bathW - wt, 0, -L.bathW - wt, L.corrBottomY, wt, 0, showW ? rh : lowPlinth, westOpenings, wallCap, { bias: 680, castShadow: showW, shadowClip: aptClip, hitAction: bathHit, sketchTicks: true });
+        addSegmentedWall(-L.bathW - wt, 0, -L.bathW - wt, L.corrBottomY, wt, 0, showW ? rh : lowPlinth, westOpenings, wallCap, { bias: 680, castShadow: showW, shadowClip: aptClip, hitAction: bathHit });
 
-        // 3. East Exterior Wall (Balcony 105cm parapet + coping rail, storage shaft full wallH)
+        // 3. East Exterior Wall (Balcony parapet + coping + drying rack; Storage shaft full wallH)
         const parapetH = cam.cutaway && !showE ? lowPlinth : Math.min(rh, 105);
         addSegmentedWall(L.livEndX + L.balconyW, 0, L.livEndX + L.balconyW, L.livD, wt, 0, parapetH, [], wallCap, { bias: 680, hitAction: balcHit });
-        // Balcony top coping rail
         if (parapetH >= 90) {
           addBox(L.livEndX + L.balconyW - 1, 0, parapetH, wt + 2, L.livD, 5, '#d5dade', { bias: 660, hitAction: balcHit });
-          // Drying rack bars overhead inside balcony
           pushLine([L.livEndX + L.balconyW * 0.38, 22, rh - 18], [L.livEndX + L.balconyW * 0.38, L.livD - 22, rh - 18], draftStroke, 10, 1.3);
           pushLine([L.livEndX + L.balconyW * 0.68, 22, rh - 18], [L.livEndX + L.balconyW * 0.68, L.livD - 22, rh - 18], draftStroke, 10, 1.3);
         }
-        // Storage shaft East & South outer walls (full height when not cutaway-facing)
         addSegmentedWall(L.livEndX + L.balconyW, L.livD, L.livEndX + L.balconyW, L.corrBottomY, wt, 0, showE ? rh : lowPlinth, [], wallCap, { bias: 680, hitAction: balcHit });
         addSegmentedWall(L.livEndX, L.corrBottomY, L.livEndX + L.balconyW + wt, L.corrBottomY, wt, 0, showS ? rh : lowPlinth, [], wallCap, { bias: 680, hitAction: balcHit });
 
-        // 4. South Exterior Wall (corridor & kitchen bottom)
+        // 4. South Exterior Wall
         addSegmentedWall(-L.bathW - wt, L.corrBottomY, L.entryEndX, L.corrBottomY, wt, 0, showS ? rh : lowPlinth, [], wallCap, { bias: 680, castShadow: showS, shadowClip: aptClip });
 
-        // 5. Foyer Step Wall (west side of living foyer, x = entryEndX)
+        // 5. Foyer Step Wall
         addSegmentedWall(L.entryEndX, L.livD, L.entryEndX, L.corrBottomY, 10, 0, showS ? rh : Math.min(rh, 120), [], wallCap, { bias: 660 });
 
-        // 6. Bath / Sublet Wet Partition Wall (full unified wallH!)
-        addSegmentedWall(-5, 0, -5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, sketchTicks: true });
+        // 6. Bath / Sublet Wet Partition Wall
+        addSegmentedWall(-5, 0, -5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip });
 
         // 7. Bath / Kitchen Partition Wall with Bathroom Doorway + Lintel
         addSegmentedWall(-L.bathW, L.bathD - 5, 0, L.bathD - 5, 10, 0, rh, [
           { start: L.bathW - 92, end: L.bathW - 14, zBottom: 0, zTop: Math.min(rh - 24, 202), kind: 'door' },
         ], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, hitAction: bathHit });
 
-        // 8. Kitchen / Corridor Archway Lintel (overhead header spanning open 85cm passage)
+        // 8. Kitchen / Corridor Archway Lintel
         addSegmentedWall(-5, L.subD, -5, L.corrBottomY, 10, 0, rh, [
           { start: 0, end: L.corrW, zBottom: 0, zTop: Math.min(rh - 26, 206), kind: 'arch' },
         ], wallCap, { bias: 640 });
 
-        // 9. Sublet / Roommate Partition Wall (full unified wallH!)
-        addSegmentedWall(L.subW - 5, 0, L.subW - 5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, sketchTicks: true });
+        // 9. Sublet / Roommate Partition Wall
+        addSegmentedWall(L.subW - 5, 0, L.subW - 5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip });
 
-        // 10. Corridor North Wall with Sublet Doorway + Lintel AND Roommate Doorway + Lintel!
+        // 10. Corridor North Wall with Sublet & Roommate Doorways + Lintels
         const rmDoor = ensureRoommateItems().find(it => it.type === 'door');
         const rmDoorStart = rmDoor ? (L.subW + Math.max(0, Math.min(L.mateW - rmDoor.w, rmDoor.x))) : (L.subW + L.mateW - 102);
         const rmDoorEnd = rmDoorStart + (rmDoor ? rmDoor.w : 84);
@@ -4801,40 +4820,69 @@
           { start: rmDoorStart, end: rmDoorEnd, zBottom: 0, zTop: Math.min(corrWallH - 6, 202), kind: 'door' },
         ], wallCap, { bias: 635, castShadow: true, shadowClip: aptClip });
 
-        // 11. Roommate East Wall (full unified wallH!) + NW high-white-cabinet alcove return wall
-        addSegmentedWall(L.livX - 5, 0, L.livX - 5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, sketchTicks: true });
+        // 11. Roommate East Wall + NW high-white-cabinet alcove
+        addSegmentedWall(L.livX - 5, 0, L.livX - 5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip });
         if (L.alcW > 0 && L.alcD > 0) {
           addSegmentedWall(L.livX + L.alcW - 4, 0, L.livX + L.alcW - 4, L.alcD, 8, 0, rh, [], wallCap, { bias: 635 });
-          addBox(L.livX + 5, 2, 0, Math.max(10, L.alcW - 10), Math.max(10, L.alcD - 4), Math.min(rh, 215), '#f1f5f9', { bias: 580, hitAction: livHit, sketchTicks: true });
+          addBox(L.livX + 5, 2, 0, Math.max(10, L.alcW - 10), Math.max(10, L.alcD - 4), Math.min(rh, 215), '#f1f5f9', { bias: 580, hitAction: livHit });
         }
 
-        // 12. Living / Balcony Wall with wide Sliding Glass Door Opening + Overhead Lintel
+        // 12. Living / Balcony Sliding Glass Door Wall
         addSegmentedWall(L.livEndX - 5, 0, L.livEndX - 5, L.livD, 10, 0, showE ? rh : Math.min(rh, 128), [
           { start: 26, end: Math.max(60, L.livD - 26), zBottom: 0, zTop: Math.min(rh - 22, 214), kind: 'sliding' },
         ], wallCap, { bias: 630, hitAction: balcHit });
 
-        // 13. Living South Wall with Main Entry Door Opening + Lintel
+        // 13. Living South Wall with Main Entry Door Opening
         const livSouthH = showS ? rh : Math.min(rh, 118);
         addSegmentedWall(L.entryEndX, L.livD - 5, L.livEndX, L.livD - 5, 10, 0, livSouthH, [
           { start: 14, end: 102, zBottom: 0, zTop: Math.min(livSouthH - 6, 204), kind: 'door' },
         ], wallCap, { bias: 630, castShadow: true, shadowClip: aptClip });
 
-        // 14. Storage Shaft West Wall (separating living/foyer from shaft)
+        // 14. Storage Shaft West Wall
         addSegmentedWall(L.livEndX - 5, L.livD, L.livEndX - 5, L.corrBottomY, 10, 0, showE ? rh : Math.min(rh, 128), [], wallCap, { bias: 635, hitAction: balcHit });
 
-        // Bath & Kitchen fixtures (with cast shadows!)
+        // Bath & Kitchen fixtures (with Image 1 single-white-line sink/faucet/cooktop sketch details!)
         addProjectedShadow(-L.bathW + 8, 12, 0, 58, 62, 85, 0.28, aptClip);
-        addBox(-L.bathW + 8, 12, 0, 58, 62, 85, '#e2e8f0', { hitAction: bathHit, sketchTicks: true });
+        addBox(-L.bathW + 8, 12, 0, 58, 62, 85, '#e2e8f0', { hitAction: bathHit });
         addBox(-L.bathW + 82, 10, 0, 42, 60, 74, '#f1f5f9', { hitAction: bathHit });
-        addBox(-L.bathW + 10, L.bathD + 12, 0, 52, Math.max(40, L.corrBottomY - L.bathD - 28), 78, '#d9e3d8', { hitAction: bathHit, sketchTicks: true });
-        pushPoly([[-L.bathW+18, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+98, 78.6], [-L.bathW+18, L.bathD+98, 78.6]], isSage ? SAGE_HI : '#f8fafc', draftStroke, 1, 200);
-        addBox(-L.bathW + 8, L.bathD + 12, 145, 32, Math.min(130, Math.max(40, L.corrBottomY - L.bathD - 36)), 62, '#e2e8f0', { hitAction: bathHit });
+        const kLen = Math.max(40, L.corrBottomY - L.bathD - 28);
+        addBox(-L.bathW + 10, L.bathD + 12, 0, 52, kLen, 78, '#d9e3d8', { hitAction: bathHit });
+        // Inset sink basin, inner rim, drain & faucet + cooktop zone
+        pushPoly([[-L.bathW+18, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+98, 78.6], [-L.bathW+18, L.bathD+98, 78.6]], isSage ? SAGE_BG : '#f8fafc', draftStroke, 1, 200);
+        pushDot([-L.bathW + 35, L.bathD + 73, 78.9], 2.2, draftStroke, 195);
+        pushLine([-L.bathW + 18, L.bathD + 73, 78.6], [-L.bathW + 18, L.bathD + 73, 98], draftStroke, 192, 1.3);
+        pushLine([-L.bathW + 18, L.bathD + 73, 98], [-L.bathW + 32, L.bathD + 73, 98], draftStroke, 192, 1.3);
+        if (kLen > 120) {
+          pushPoly([[-L.bathW+20, L.bathD+112, 78.6], [-L.bathW+50, L.bathD+112, 78.6], [-L.bathW+50, L.bathD+148, 78.6], [-L.bathW+20, L.bathD+148, 78.6]], isSage ? SAGE_BG : '#cbd5e1', draftStroke, 1, 200);
+        }
+        // Kitchen upper cabinet with door divider
+        const kuLen = Math.min(130, Math.max(40, L.corrBottomY - L.bathD - 36));
+        addBox(-L.bathW + 8, L.bathD + 12, 145, 32, kuLen, 62, '#e2e8f0', { hitAction: bathHit });
+        if (kuLen > 60) {
+          pushLine([-L.bathW + 40.2, L.bathD + 12 + kuLen / 2, 148], [-L.bathW + 40.2, L.bathD + 12 + kuLen / 2, 204], draftStroke, -2, 0.9);
+        }
 
-        // Live Sublet, Roommate & Public Living Room items!
+        // Architectural warm ceiling downlights for Roommate, Corridor, Bath & Kitchen!
+        if (cam.showCeil) {
+          const archLights = [
+            { x: L.subW + L.mateW * 0.34, y: L.subD * 0.36, b: 36, p: 96, s: 0.92 },
+            { x: L.subW + L.mateW * 0.72, y: L.subD * 0.44, b: 36, p: 96, s: 0.88 },
+            { x: L.subW * 0.55, y: L.subD + L.corrW * 0.5, b: 30, p: 76, s: 0.82 },
+            { x: L.subW + L.mateW * 0.55, y: L.subD + L.corrW * 0.5, b: 30, p: 76, s: 0.82 },
+            { x: -L.bathW * 0.48, y: L.bathD * 0.5, b: 30, p: 74, s: 0.72 },
+            { x: -L.bathW * 0.42, y: L.bathD + (L.corrBottomY - L.bathD) * 0.48, b: 34, p: 82, s: 0.85 },
+          ];
+          archLights.forEach(lt => {
+            addBox(lt.x - 7, lt.y - 7, rh - 4, 14, 14, 3, '#fde68a', { stroke: isSage ? SAGE_LINE : '#b48a4e', alpha: isSageSketch ? 1 : 0.9, bias: -8 });
+            addWarmLuminaireGlow(lt.x, lt.y, rh - 4, 0.6, lt.b, lt.p, lt.s);
+          });
+        }
+
+        // Live Sublet, Roommate & Public Living Room items — ALL WITH allowGlow = true!
         const wFlags = { N: showN, S: showS, E: showE, W: showW };
-        drawSpaceItems(state.spaces.sublet, 0, 0, wFlags, false, '分租', { minX: 0, minY: 0, maxX: L.subW, maxY: L.subD });
-        drawSpaceItems({ room: { w: L.mateW, d: L.subD, h: rh }, items: ensureRoommateItems() }, L.subW, 0, wFlags, false, '室友房', { minX: L.subW, minY: 0, maxX: L.subW + L.mateW, maxY: L.subD });
-        drawSpaceItems(state.spaces.living, L.livX, 0, wFlags, false, '客廳', { minX: L.livX, minY: 0, maxX: L.livEndX, maxY: L.livD });
+        drawSpaceItems(state.spaces.sublet, 0, 0, wFlags, true, '分租', { minX: 0, minY: 0, maxX: L.subW, maxY: L.subD });
+        drawSpaceItems({ room: { w: L.mateW, d: L.subD, h: rh }, items: ensureRoommateItems() }, L.subW, 0, wFlags, true, '室友房', { minX: L.subW, minY: 0, maxX: L.subW + L.mateW, maxY: L.subD });
+        drawSpaceItems(state.spaces.living, L.livX, 0, wFlags, true, '客廳', { minX: L.livX, minY: 0, maxX: L.livEndX, maxY: L.livD });
 
         // Callouts for Whole Apartment 3D (double-clickable!)
         callouts.push({ anchor: [L.subW * 0.5, L.subD * 0.45, 70], offset: [-50, -76], text: `分租 ${L.subW}×${L.subD} · H${rh}`, action: subHit });
@@ -5251,6 +5299,7 @@
       ['cad', 'view3d', 'apt', 'audit'].forEach(k => document.getElementById(`tab-${k}`).classList.toggle('hidden', k !== t));
       if (t === 'view3d') render3D();
       if (t === 'apt') renderApt();
+      setTimeout(layoutSideOrbitObjects, 40);
     }
     document.querySelectorAll('[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
@@ -5299,6 +5348,12 @@
     document.querySelectorAll('[data-3d-style]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.view3dStyle = btn.getAttribute('data-3d-style');
+        syncCamInputs(); render3D(); persistAll();
+      });
+    });
+    document.querySelectorAll('[data-sage-submode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sageSubMode = btn.getAttribute('data-sage-submode') === 'shaded3d' ? 'shaded3d' : 'sketch2d';
         syncCamInputs(); render3D(); persistAll();
       });
     });
@@ -5738,7 +5793,372 @@
       standaloneBtn.href = window.location.href;
     }
 
-    window.addEventListener('themechange', () => render3D());
+    // ============ SIDE-GUTTER 360° FLOATING WHITE-LINE ARCHITECTURAL OBJECTS ============
+    function makeSideMeshBox(faces, x, y, z, w, d, h) {
+      const x1 = x + w, y1 = y + d, z1 = z + h;
+      faces.push([[x,y,z1],[x1,y,z1],[x1,y1,z1],[x,y1,z1]]);
+      faces.push([[x,y,z],[x,y1,z],[x1,y1,z],[x1,y,z]]);
+      faces.push([[x,y,z],[x1,y,z],[x1,y,z1],[x,y,z1]]);
+      faces.push([[x,y1,z],[x,y1,z1],[x1,y1,z1],[x1,y1,z]]);
+      faces.push([[x,y,z],[x,y,z1],[x,y1,z1],[x,y1,z]]);
+      faces.push([[x1,y,z],[x1,y1,z],[x1,y1,z1],[x1,y,z1]]);
+    }
+    function makeSideCyl(faces, lines, cx, cy, z, r, h, segs = 12) {
+      const top = [], bot = [];
+      for (let i = 0; i < segs; i++) {
+        const a0 = (Math.PI * 2 * i) / segs;
+        const a1 = (Math.PI * 2 * (i + 1)) / segs;
+        const p0 = [cx + Math.cos(a0) * r, cy + Math.sin(a0) * r];
+        const p1 = [cx + Math.cos(a1) * r, cy + Math.sin(a1) * r];
+        faces.push([[p0[0],p0[1],z],[p1[0],p1[1],z],[p1[0],p1[1],z+h],[p0[0],p0[1],z+h]]);
+        top.push([p0[0], p0[1], z + h]);
+        bot.push([p0[0], p0[1], z]);
+      }
+      faces.push(top);
+      faces.push(bot);
+      for (let i = 0; i < segs; i++) {
+        lines.push([top[i], top[(i + 1) % segs]]);
+        lines.push([bot[i], bot[(i + 1) % segs]]);
+      }
+    }
+    function normalizeSideMesh(mesh) {
+      let mnx = 1e9, mxx = -1e9, mny = 1e9, mxy = -1e9, mnz = 1e9, mxz = -1e9;
+      const scan = (p) => {
+        if (p[0] < mnx) mnx = p[0]; if (p[0] > mxx) mxx = p[0];
+        if (p[1] < mny) mny = p[1]; if (p[1] > mxy) mxy = p[1];
+        if (p[2] < mnz) mnz = p[2]; if (p[2] > mxz) mxz = p[2];
+      };
+      mesh.faces.forEach(f => f.forEach(scan));
+      mesh.lines.forEach(l => { scan(l[0]); scan(l[1]); });
+      mesh.dots.forEach(scan);
+      const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, cz = (mnz + mxz) / 2;
+      const rad = Math.max(1e-3, Math.hypot(mxx - mnx, mxy - mny, mxz - mnz) / 2);
+      const tx = p => [(p[0] - cx) / rad, (p[1] - cy) / rad, (p[2] - cz) / rad];
+      return {
+        label: mesh.label,
+        faces: mesh.faces.map(f => f.map(tx)),
+        lines: mesh.lines.map(l => [tx(l[0]), tx(l[1])]),
+        dots: mesh.dots.map(tx),
+      };
+    }
+
+    const SIDE_MESH_BUILDERS = {
+      loungeChair: () => {
+        const faces = [], lines = [], dots = [];
+        // Image 1 beloved armchair: splayed legs, curved low backrest, 7 tuft stitch dots!
+        lines.push([[-24,-22,30],[-32,-30,0]], [[24,-22,30],[32,-30,0]], [[-24,22,30],[-32,30,0]], [[24,22,30],[32,30,0]]);
+        makeSideMeshBox(faces, -26, -24, 26, 52, 48, 5);   // Under-frame
+        makeSideMeshBox(faces, -30, -26, 31, 60, 52, 9);   // Plush seat cushion
+        makeSideMeshBox(faces, -30, 18, 38, 60, 11, 34);   // Curved backrest block
+        makeSideMeshBox(faces, -32, -16, 38, 8, 38, 22);   // Left wing
+        makeSideMeshBox(faces, 24, -16, 38, 8, 38, 22);    // Right wing
+        for (let k = -3; k <= 3; k++) dots.push([k * 7.2, 17.2, 58]);
+        return normalizeSideMesh({ label: '設計師單椅', faces, lines, dots });
+      },
+      bed: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideMeshBox(faces, -76, -94, 0, 152, 188, 26);  // Platform frame
+        makeSideMeshBox(faces, -73, -91, 26, 146, 182, 22); // Mattress
+        makeSideMeshBox(faces, -76, -98, 0, 152, 10, 88);   // Headboard
+        makeSideMeshBox(faces, -60, -80, 48, 52, 30, 11);   // Left pillow
+        makeSideMeshBox(faces, 8, -80, 48, 52, 30, 11);     // Right pillow
+        lines.push([[-56,-65,59.5],[-12,-65,59.5]], [[12,-65,59.5],[56,-65,59.5]]);
+        lines.push([[-73,-8,48.5],[73,-8,48.5]], [[-73,-2,48.5],[73,-2,48.5]]);
+        return normalizeSideMesh({ label: '雙人床鋪', faces, lines, dots });
+      },
+      xSideTable: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideCyl(faces, lines, 0, 0, 48, 24, 4, 14);
+        lines.push([[-18,-12,0],[18,12,48]], [[18,-12,0],[-18,12,48]], [[-18,12,0],[18,-12,0]], [[-18,-12,0],[18,-12,0]]);
+        return normalizeSideMesh({ label: '圓形交叉腳邊几', faces, lines, dots });
+      },
+      diningChair: () => {
+        const faces = [], lines = [], dots = [];
+        lines.push([[-18,-18,44],[-21,-21,0]], [[18,-18,44],[21,-21,0]], [[-18,18,44],[-21,21,0]], [[18,18,44],[21,21,0]]);
+        makeSideMeshBox(faces, -20, -20, 44, 40, 40, 5);
+        makeSideMeshBox(faces, -19, 16, 49, 38, 5, 38);
+        return normalizeSideMesh({ label: '簡約餐椅', faces, lines, dots });
+      },
+      diningTable: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideMeshBox(faces, -56, -42, 70, 112, 84, 5);
+        makeSideMeshBox(faces, -50, -36, 0, 6, 6, 70);
+        makeSideMeshBox(faces, 44, -36, 0, 6, 6, 70);
+        makeSideMeshBox(faces, -50, 30, 0, 6, 6, 70);
+        makeSideMeshBox(faces, 44, 30, 0, 6, 6, 70);
+        return normalizeSideMesh({ label: '方型餐桌', faces, lines, dots });
+      },
+      wardrobe3: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideMeshBox(faces, -58, -28, 0, 116, 56, 176);
+        lines.push([[-19,-28.5,6],[-19,-28.5,170]], [[19,-28.5,6],[19,-28.5,170]]);
+        lines.push([[-19,28.5,6],[-19,28.5,170]], [[19,28.5,6],[19,28.5,170]]);
+        return normalizeSideMesh({ label: '三門衣櫃', faces, lines, dots });
+      },
+      sinkCounter: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideMeshBox(faces, -78, -28, 0, 156, 56, 82);
+        lines.push([[-26,-28.5,4],[-26,-28.5,78]], [[26,-28.5,4],[26,-28.5,78]]);
+        lines.push([[-60,-14,82.5],[-12,-14,82.5]], [[-12,-14,82.5],[-12,18,82.5]], [[-12,18,82.5],[-60,18,82.5]], [[-60,18,82.5],[-60,-14,82.5]]);
+        lines.push([[-36,18,82.5],[-36,18,104]], [[-36,18,104],[-36,2,104]]);
+        dots.push([-36, 2, 83]);
+        lines.push([[18,-14,82.5],[60,-14,82.5]], [[60,-14,82.5],[60,18,82.5]], [[60,18,82.5],[18,18,82.5]], [[18,18,82.5],[18,-14,82.5]]);
+        return normalizeSideMesh({ label: '廚具水槽櫃', faces, lines, dots });
+      },
+      deskMonitor: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideMeshBox(faces, -68, -32, 70, 136, 64, 5);
+        makeSideMeshBox(faces, -64, -28, 0, 5, 5, 70);
+        makeSideMeshBox(faces, 59, -28, 0, 5, 5, 70);
+        makeSideMeshBox(faces, -64, 23, 0, 5, 5, 70);
+        makeSideMeshBox(faces, 59, 23, 0, 5, 5, 70);
+        makeSideMeshBox(faces, -8, 12, 75, 16, 10, 9);
+        makeSideMeshBox(faces, -32, 16, 84, 64, 4, 38);
+        return normalizeSideMesh({ label: '書桌與螢幕', faces, lines, dots });
+      },
+      roundSofa: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideCyl(faces, lines, 0, 0, 0, 48, 36, 12);
+        for (let i = 0; i < 6; i++) {
+          const a = (-0.05 + (1.10 * i) / 5) * Math.PI;
+          makeSideMeshBox(faces, Math.cos(a) * 34 - 11, Math.sin(a) * 34 - 11, 32, 22, 22, 36);
+        }
+        return normalizeSideMesh({ label: '小圓型沙發', faces, lines, dots });
+      },
+      standTv: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideMeshBox(faces, -48, -3, 66, 96, 6, 56);
+        lines.push([[0,0,76],[-38,-22,0]], [[0,0,76],[38,-22,0]], [[0,0,76],[0,28,0]]);
+        return normalizeSideMesh({ label: '立式42吋電視', faces, lines, dots });
+      },
+      openRack: () => {
+        const faces = [], lines = [], dots = [];
+        [0, 48, 96, 144, 188].forEach(z => makeSideMeshBox(faces, -28, -18, z, 56, 36, 4));
+        lines.push([[-28,-18,0],[-28,-18,192]], [[28,-18,0],[28,-18,192]], [[-28,18,0],[-28,18,192]], [[28,18,0],[28,18,192]]);
+        return normalizeSideMesh({ label: '開放層架', faces, lines, dots });
+      },
+      floorLamp: () => {
+        const faces = [], lines = [], dots = [];
+        makeSideCyl(faces, lines, 0, 0, 0, 14, 4, 10);
+        lines.push([[0,0,4],[0,0,136]]);
+        makeSideCyl(faces, lines, 0, 0, 134, 16, 22, 12);
+        return normalizeSideMesh({ label: '氛圍落地燈', faces, lines, dots });
+      },
+    };
+
+    const SIDE_OPTIONAL_KEYS = ['xSideTable', 'diningChair', 'diningTable', 'wardrobe3', 'sinkCounter', 'deskMonitor', 'roundSofa', 'standTv', 'openRack', 'floorLamp'];
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const sideStage = document.getElementById('side-orbit-stage');
+    const sideSlots = [];
+
+    function initSideOrbitObjects() {
+      if (!sideStage) return;
+      sideStage.innerHTML = '';
+      sideSlots.length = 0;
+      const picked4 = shuffleArr(SIDE_OPTIONAL_KEYS).slice(0, 4);
+      const selected6 = shuffleArr(['loungeChair', 'bed', ...picked4]);
+      const layoutDefs = [
+        { side: 'L', yFrac: 0.17 }, { side: 'L', yFrac: 0.49 }, { side: 'L', yFrac: 0.81 },
+        { side: 'R', yFrac: 0.19 }, { side: 'R', yFrac: 0.51 }, { side: 'R', yFrac: 0.83 },
+      ];
+      selected6.forEach((key, idx) => {
+        const def = layoutDefs[idx];
+        const cv = document.createElement('canvas');
+        cv.className = 'side-orbit-obj';
+        cv.title = `${SIDE_MESH_BUILDERS[key]().label}（拖曳任意 360° 旋轉 · 點兩下換物件）`;
+        sideStage.appendChild(cv);
+        const slot = {
+          key,
+          mesh: SIDE_MESH_BUILDERS[key](),
+          side: def.side,
+          yFrac: def.yFrac,
+          ratioW: (1 / 15) + Math.random() * ((1 / 12) - (1 / 15)),
+          ratioH: (1 / 15) + Math.random() * ((1 / 12) - (1 / 15)),
+          yaw: Math.random() * Math.PI * 2,
+          pitch: Math.random() * Math.PI * 2,
+          roll: Math.random() * Math.PI * 2,
+          vy: (Math.random() < 0.5 ? 1 : -1) * (0.16 + Math.random() * 0.11),
+          vp: (Math.random() < 0.5 ? 1 : -1) * (0.09 + Math.random() * 0.08),
+          vr: (Math.random() < 0.5 ? 1 : -1) * (0.06 + Math.random() * 0.05),
+          drag: null,
+          canvas: cv,
+          ctx: cv.getContext('2d'),
+          w: 96,
+          h: 96,
+        };
+        cv.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          slot.drag = { x: e.clientX, y: e.clientY, yaw: slot.yaw, pitch: slot.pitch };
+          cv.setPointerCapture(e.pointerId);
+        });
+        cv.addEventListener('pointermove', (e) => {
+          if (!slot.drag) return;
+          slot.yaw = slot.drag.yaw + (e.clientX - slot.drag.x) * 0.018;
+          slot.pitch = slot.drag.pitch + (e.clientY - slot.drag.y) * 0.018;
+        });
+        cv.addEventListener('pointerup', () => { slot.drag = null; });
+        cv.addEventListener('pointercancel', () => { slot.drag = null; });
+        cv.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          const pool = ['loungeChair', 'bed', ...SIDE_OPTIONAL_KEYS].filter(k => k !== slot.key);
+          slot.key = pool[Math.floor(Math.random() * pool.length)];
+          slot.mesh = SIDE_MESH_BUILDERS[slot.key]();
+          slot.yaw += 0.8;
+          cv.title = `${slot.mesh.label}（拖曳任意 360° 旋轉 · 點兩下換物件）`;
+        });
+        sideSlots.push(slot);
+      });
+      layoutSideOrbitObjects();
+    }
+
+    function layoutSideOrbitObjects() {
+      if (!sideStage || !sideSlots.length) return;
+      const col = document.getElementById('studio-main-col');
+      if (!col) return;
+      const pageW = document.documentElement.clientWidth || window.innerWidth;
+      const pageH = Math.max(window.innerHeight, document.documentElement.scrollHeight);
+      sideStage.style.height = pageH + 'px';
+      const colRect = col.getBoundingClientRect();
+      const leftGutter = Math.max(0, colRect.left);
+      const rightGutter = Math.max(0, pageW - colRect.right);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+
+      sideSlots.forEach(slot => {
+        const bw = Math.round(pageW * slot.ratioW);
+        const bh = Math.round(pageH * slot.ratioH);
+        const gutter = slot.side === 'L' ? leftGutter : rightGutter;
+        if (gutter < bw + 12) {
+          slot.canvas.style.opacity = '0';
+          slot.canvas.style.pointerEvents = 'none';
+          return;
+        }
+        slot.w = bw;
+        slot.h = bh;
+        slot.canvas.style.opacity = '0.92';
+        slot.canvas.style.pointerEvents = 'auto';
+        slot.canvas.style.width = bw + 'px';
+        slot.canvas.style.height = bh + 'px';
+        if (slot.canvas.width !== Math.round(bw * dpr) || slot.canvas.height !== Math.round(bh * dpr)) {
+          slot.canvas.width = Math.round(bw * dpr);
+          slot.canvas.height = Math.round(bh * dpr);
+        }
+        const leftPos = slot.side === 'L'
+          ? Math.max(6, Math.round((leftGutter - bw) / 2))
+          : Math.min(pageW - bw - 6, Math.round(colRect.right + (rightGutter - bw) / 2));
+        const topPos = Math.max(18, Math.min(pageH - bh - 18, Math.round(pageH * slot.yFrac - bh / 2)));
+        slot.canvas.style.left = leftPos + 'px';
+        slot.canvas.style.top = topPos + 'px';
+      });
+    }
+
+    function rot3DPoint(p, yaw, pitch, roll) {
+      let [x, y, z] = p;
+      // Rotate Y (yaw)
+      let c = Math.cos(yaw), s = Math.sin(yaw);
+      let x1 = x * c + z * s, z1 = -x * s + z * c;
+      // Rotate X (pitch)
+      c = Math.cos(pitch); s = Math.sin(pitch);
+      let y2 = y * c - z1 * s, z2 = y * s + z1 * c;
+      // Rotate Z (roll)
+      c = Math.cos(roll); s = Math.sin(roll);
+      return [x1 * c - y2 * s, x1 * s + y2 * c, z2];
+    }
+
+    function drawSideOrbitFrame(slot) {
+      const ctx = slot.ctx;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const W = slot.w, H = slot.h;
+      if (W < 24 || H < 24 || slot.canvas.style.opacity === '0') return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const isLight = document.documentElement.classList.contains('light');
+      const fillBg = isLight ? '#839b7b' : '#1a251d';
+      const strokeCol = isLight ? 'rgba(238, 243, 236, 0.86)' : 'rgba(181, 207, 176, 0.68)';
+      const scale = 0.41 * Math.min(W, H);
+      const ox = W / 2, oy = H / 2;
+      const prj = (p) => {
+        const r = rot3DPoint(p, slot.yaw, slot.pitch, slot.roll);
+        return { x: ox + r[0] * scale, y: oy - r[1] * scale, z: r[2] };
+      };
+      const items = [];
+      slot.mesh.faces.forEach(f => {
+        const ps = f.map(prj);
+        const depth = ps.reduce((a, p) => a + p.z, 0) / ps.length;
+        items.push({ kind: 'f', ps, depth });
+      });
+      slot.mesh.lines.forEach(l => {
+        const a = prj(l[0]), b = prj(l[1]);
+        items.push({ kind: 'l', a, b, depth: (a.z + b.z) / 2 + 0.02 });
+      });
+      slot.mesh.dots.forEach(d => {
+        const p = prj(d);
+        items.push({ kind: 'd', p, depth: p.z + 0.04 });
+      });
+      items.sort((a, b) => a.depth - b.depth);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      for (const it of items) {
+        if (it.kind === 'f') {
+          ctx.beginPath();
+          ctx.moveTo(it.ps[0].x, it.ps[0].y);
+          for (let i = 1; i < it.ps.length; i++) ctx.lineTo(it.ps[i].x, it.ps[i].y);
+          ctx.closePath();
+          ctx.fillStyle = fillBg;
+          ctx.fill();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.08;
+          ctx.stroke();
+        } else if (it.kind === 'l') {
+          ctx.beginPath();
+          ctx.moveTo(it.a.x, it.a.y);
+          ctx.lineTo(it.b.x, it.b.y);
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.12;
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(it.p.x, it.p.y, 1.35, 0, Math.PI * 2);
+          ctx.fillStyle = strokeCol;
+          ctx.fill();
+        }
+      }
+    }
+
+    let sideLastTs = 0;
+    function tickSideOrbit(ts) {
+      if (!document.hidden && sideSlots.length) {
+        const dt = Math.min(0.05, Math.max(0.004, (ts - (sideLastTs || ts)) / 1000));
+        sideSlots.forEach(slot => {
+          if (!slot.drag) {
+            slot.yaw += slot.vy * dt;
+            slot.pitch += slot.vp * dt;
+            slot.roll += slot.vr * dt;
+          }
+          drawSideOrbitFrame(slot);
+        });
+      }
+      sideLastTs = ts;
+      requestAnimationFrame(tickSideOrbit);
+    }
+
+    initSideOrbitObjects();
+    window.addEventListener('resize', layoutSideOrbitObjects);
+    if (typeof ResizeObserver !== 'undefined') {
+      const sideRo = new ResizeObserver(layoutSideOrbitObjects);
+      const mainCol = document.getElementById('studio-main-col');
+      if (mainCol) sideRo.observe(mainCol);
+    }
+    requestAnimationFrame(tickSideOrbit);
+
+    window.addEventListener('themechange', () => { render3D(); sideSlots.forEach(drawSideOrbitFrame); });
 
     // ============ INIT ============
     const loadedFrom = loadBestVault();
@@ -5756,7 +6176,8 @@
     if (window.parent && window.parent !== window) {
       let lastPostedH = 0;
       const postHeight = () => {
-        const h = Math.ceil(document.documentElement.scrollHeight);
+        const col = document.getElementById('studio-main-col');
+        const h = Math.ceil(col ? col.offsetHeight + 48 : document.documentElement.scrollHeight);
         if (Math.abs(h - lastPostedH) > 4) {
           lastPostedH = h;
           window.parent.postMessage({ type: 'DDS_IFRAME_HEIGHT', height: h }, '*');
@@ -5764,6 +6185,8 @@
       };
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(postHeight);
+        const col = document.getElementById('studio-main-col');
+        if (col) ro.observe(col);
         ro.observe(document.body);
       }
       window.addEventListener('load', () => { postThemeToParent(); postHeight(); });
