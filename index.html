@@ -7,72 +7,143 @@
   <style id="app-styles">
     :root {
       --background: #1a251d;
-      --bg-grad: radial-gradient(circle at 50% 18%, #243429 0%, #1a251d 58%, #131b15 100%);
       --iso-fill: #1a251d;
-      --iso-stroke: #a5bea0;
+      --iso-stroke: #b5cfb0;
       --iso-opacity: 0.22;
-      --foreground: #eef3ec;
-      --card: rgba(20, 29, 23, 0.88);
-      --content: rgba(29, 42, 33, 0.92);
-      --canvas-surface: #0f172a;
-      --border: rgba(74, 102, 81, 0.72);
-      --primary: #5ea378;
-      --primary-foreground: #0b150e;
-      --secondary: rgba(42, 60, 48, 0.92);
-      --secondary-foreground: #e3ede0;
-      --muted-foreground: #9cb2a0;
-      --link: #80c99b;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #f87171;
-      --header-panel: rgba(20, 29, 23, 0.86);
+      --foreground: #f2f7f0;
+      --card: rgba(31, 46, 35, 0.72);
+      --content: rgba(24, 36, 27, 0.68);
+      --canvas-surface: #141e17;
+      --border: rgba(188, 212, 182, 0.42);
+      --primary: #eef3ec;
+      --primary-foreground: #18261b;
+      --secondary: rgba(188, 212, 182, 0.16);
+      --secondary-foreground: #eef3ec;
+      --muted-foreground: #bdd0b8;
+      --link: #bce5c8;
+      --success: #86efac;
+      --warning: #fde047;
+      --error: #fca5a5;
+      --header-panel: rgba(31, 46, 35, 0.78);
+      --blueprint-tick: rgba(210, 230, 206, 0.55);
     }
     html.light {
       --background: #839b7b;
-      --bg-grad: radial-gradient(circle at 50% 18%, #90a888 0%, #839b7b 56%, #72896a 100%);
       --iso-fill: #839b7b;
       --iso-stroke: #eef3ec;
-      --iso-opacity: 0.38;
-      --foreground: #17231a;
-      --card: rgba(250, 252, 249, 0.89);
-      --content: rgba(241, 246, 240, 0.93);
-      --canvas-surface: #ffffff;
-      --border: rgba(186, 204, 181, 0.92);
-      --primary: #2d5a3f;
-      --primary-foreground: #ffffff;
-      --secondary: rgba(224, 234, 221, 0.94);
-      --secondary-foreground: #1c2e21;
-      --muted-foreground: #4c6050;
-      --link: #235739;
-      --success: #15803d;
-      --warning: #b45309;
-      --error: #dc2626;
-      --header-panel: rgba(250, 252, 249, 0.88);
+      --iso-opacity: 0.34;
+      --foreground: #f7faf5;
+      --card: rgba(103, 126, 96, 0.54);
+      --content: rgba(88, 110, 81, 0.48);
+      --canvas-surface: #f7f8f5;
+      --border: rgba(240, 245, 238, 0.66);
+      --primary: #f4f8f2;
+      --primary-foreground: #1f3624;
+      --secondary: rgba(240, 245, 238, 0.20);
+      --secondary-foreground: #f7faf5;
+      --muted-foreground: #e3ece0;
+      --link: #f4faf2;
+      --success: #dcfce7;
+      --warning: #fef08a;
+      --error: #fecaca;
+      --header-panel: rgba(103, 126, 96, 0.60);
+      --blueprint-tick: rgba(245, 249, 243, 0.85);
     }
     body {
       background-color: var(--background);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
+      transition: background-color 220ms ease;
     }
     .iso-bg-art {
       opacity: var(--iso-opacity);
       transition: opacity 220ms ease;
     }
-    .frosted-header {
-      background: var(--header-panel);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .bg-\[var\(--card\)\] {
+    /* Translucent sage blueprint sheets with crisp white hairline & subtle corner ticks */
+    .frosted-header,
+    .blueprint-card {
+      position: relative;
+      background-color: var(--card);
+      border-color: var(--border);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 14px rgba(18, 28, 19, 0.14);
     }
-    /* Ensure 2D / 3D / Whole-Apartment design canvases remain 100% crisp & unaffected by backdrop */
+    .frosted-header {
+      background-color: var(--header-panel);
+    }
+    .frosted-header::before,
+    .blueprint-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) left top / 10px 1.5px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) left top / 1.5px 10px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) right top / 10px 1.5px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) right top / 1.5px 10px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) left bottom / 10px 1.5px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) left bottom / 1.5px 10px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) right bottom / 10px 1.5px no-repeat,
+        linear-gradient(var(--blueprint-tick), var(--blueprint-tick)) right bottom / 1.5px 10px no-repeat;
+    }
+    /* Keep 2D CAD, Whole-Apartment SVG & Popover crisp dark-ink paper on light theme */
+    html.light .design-canvas-surface,
+    html.light #inline-cm-popover {
+      --foreground: #17231a;
+      --muted-foreground: #465a4a;
+      --card: rgba(250, 252, 249, 0.96);
+      --content: rgba(240, 245, 239, 0.95);
+      --border: rgba(131, 155, 123, 0.58);
+      --primary: #2d5a3f;
+      --primary-foreground: #ffffff;
+      --secondary: #e2ece0;
+      --secondary-foreground: #1c2e21;
+      --link: #235739;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      color: #17231a;
+    }
     .design-canvas-surface {
       background-color: var(--canvas-surface) !important;
       position: relative;
       z-index: 2;
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    /* Seamless sage-green drafting canvas when 3D view is in 綠美圖：） mode */
+    .design-canvas-surface.sage-canvas-wrap {
+      background-color: #839b7b !important;
+      border-color: rgba(238, 243, 236, 0.78) !important;
+      box-shadow: none;
+    }
+    html.light .sage-canvas-wrap #canvas3d-hint {
+      background-color: rgba(103, 126, 96, 0.86) !important;
+      border-color: rgba(238, 243, 236, 0.72) !important;
+      color: #f4f8f2 !important;
+    }
+    /* Native select option readability */
+    select option {
+      background-color: #213024;
+      color: #f4f8f2;
+    }
+    html.light .design-canvas-surface select option,
+    html.light #inline-cm-popover select option {
+      background-color: #ffffff;
+      color: #17231a;
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--muted-foreground);
+      opacity: 0.78;
+    }
+    .blueprint-card input[type="text"],
+    .blueprint-card input[type="number"],
+    .blueprint-card select,
+    .blueprint-card textarea,
+    .frosted-header input,
+    .frosted-header select {
+      border-color: var(--border);
     }
     @keyframes hdrDrift1 {
       0%   { transform: translate(-2px, -1.5px) rotate(-8deg) scale(1.02); }
@@ -1251,6 +1322,40 @@
 
   <!-- Architectural Sage-Green Isometric Vector Backdrop (pointer-events-none, behind workspace) -->
   <svg id="iso-vector-backdrop" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="fixed inset-0 w-full h-full pointer-events-none select-none z-0">
+    <defs>
+      <pattern id="bp-hairline-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="var(--iso-stroke)" stroke-width="0.6" stroke-opacity="0.22" />
+        <path d="M 30 0 L 30 60 M 0 30 L 60 30" fill="none" stroke="var(--iso-stroke)" stroke-width="0.35" stroke-opacity="0.10" stroke-dasharray="2,4" />
+      </pattern>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#bp-hairline-grid)" opacity="0.65" />
+    <g stroke="var(--iso-stroke)" stroke-opacity="0.45" fill="none" stroke-width="1">
+      <!-- Corner drafting crosshairs & frame ticks -->
+      <path d="M 28 18 L 28 38 M 18 28 L 38 28" />
+      <path d="M 1572 18 L 1572 38 M 1562 28 L 1582 28" />
+      <path d="M 28 962 L 28 982 M 18 972 L 38 972" />
+      <path d="M 1572 962 L 1572 982 M 1562 972 L 1582 972" />
+      <!-- Subtle outer blueprint registration line -->
+      <rect x="28" y="28" width="1544" height="944" stroke-opacity="0.18" stroke-dasharray="14,10,3,10" />
+      <!-- Compass rose / North arrow (bottom-left) -->
+      <g transform="translate(86, 916)" stroke-opacity="0.52">
+        <circle cx="0" cy="0" r="22" stroke-dasharray="3,3" />
+        <path d="M 0 18 L 0 -18 L -6 -6 M 0 -18 L 6 -6" stroke-width="1.4" />
+        <text x="0" y="-26" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--iso-stroke)" stroke="none">N</text>
+      </g>
+      <!-- Architectural scale bar (bottom-right) -->
+      <g transform="translate(1335, 932)" stroke-opacity="0.52">
+        <line x1="0" y1="0" x2="200" y2="0" stroke-width="1.5" />
+        <line x1="0" y1="-6" x2="0" y2="6" stroke-width="1.4" />
+        <line x1="100" y1="-5" x2="100" y2="5" stroke-width="1.2" />
+        <line x1="200" y1="-6" x2="200" y2="6" stroke-width="1.4" />
+        <rect x="0" y="-3" width="50" height="3" fill="var(--iso-stroke)" fill-opacity="0.45" stroke="none" />
+        <rect x="100" y="-3" width="50" height="3" fill="var(--iso-stroke)" fill-opacity="0.45" stroke="none" />
+        <text x="0" y="-10" font-size="10" font-family="monospace" fill="var(--iso-stroke)" stroke="none">0</text>
+        <text x="100" y="-10" text-anchor="middle" font-size="10" font-family="monospace" fill="var(--iso-stroke)" stroke="none">100</text>
+        <text x="200" y="-10" text-anchor="end" font-size="10" font-family="monospace" fill="var(--iso-stroke)" stroke="none">200 cm</text>
+      </g>
+    </g>
     <g class="iso-bg-art">
       <polygon points="270.4,39 362,91.9 311.6,121 220,68.1" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
       <polygon points="270.4,48.4 345,91.5 310.2,111.6 235.6,68.5" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
@@ -1466,7 +1571,7 @@
       <polygon points="1462.6,490.6 1451.9,496.8 1451.9,451 1462.6,444.9" fill="var(--iso-fill)" stroke="var(--iso-stroke)" stroke-width="1.3" stroke-linejoin="round" />
     </g>
   </svg>
-  <div class="max-w-7xl mx-auto space-y-3 relative z-10">
+  <div class="max-w-[1440px] mx-auto space-y-3 relative z-10">
 
     <!-- Header (frosted card over sage-green isometric vector backdrop) -->
     <header class="frosted-header rounded-xl border border-[var(--border)] px-3.5 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -1520,11 +1625,12 @@
         <button data-tab="apt" class="tab-btn px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium shrink-0">全戶配置總覽</button>
         <button data-tab="audit" class="tab-btn px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium shrink-0">匯出入與規格</button>
         <button id="btn-theme-toggle" type="button" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium shrink-0 hover:opacity-85">🌙 深色模式</button>
+        <a id="btn-open-standalone" href="./index.html" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium shrink-0 hover:opacity-85">↗ 滿版視窗</a>
       </div>
     </header>
 
     <!-- Persistent Space Switcher + Version Vault Bar (accessible across 2D & 3D) -->
-    <div id="global-vault-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5 text-xs">
+    <div id="global-vault-bar" class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5 text-xs">
       <!-- Row 1: Space Switcher + Storage Status + Permanent Backup Actions -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
@@ -1579,7 +1685,7 @@
     <!-- ================= TAB 1: 2D DUAL-LAYER CAD EDITOR ================= -->
     <section id="tab-cad" class="space-y-3">
       <!-- Toolbar Card -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+      <div class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
         <!-- Row 1: Layer Mode Switcher + Space-Aware Presets -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1607,7 +1713,7 @@
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-grid" checked class="accent-[var(--primary)]" /> 輕鋼架格線</label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-dims" checked class="accent-[var(--primary)]" /> 尺寸與參考標註</label>
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-ac-flow" checked class="accent-[var(--primary)]" /> 冷氣出風區</label>
-            <label class="flex items-center gap-1 cursor-pointer font-medium text-[var(--primary)]"><input type="checkbox" id="chk-edit-grid" class="accent-[var(--primary)]" /> ⊹ 圖上調輕鋼架</label>
+            <label id="lbl-edit-grid" class="hidden flex items-center gap-1 cursor-pointer font-medium text-[var(--primary)]"><input type="checkbox" id="chk-edit-grid" class="accent-[var(--primary)]" /> ⊹ 圖上調輕鋼架</label>
             <label class="flex items-center gap-1 text-[var(--muted-foreground)]">
               吸附
               <select id="sel-snap" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs font-mono">
@@ -1647,9 +1753,9 @@
         <!-- Right Sidebar Column -->
         <div class="lg:col-span-4 space-y-3 min-w-0">
           <!-- Room & Grid Size Editor -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
+          <div class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-1.5 gap-2">
-              <h2 class="text-sm font-semibold">空間尺寸與輕鋼架（全可調）</h2>
+              <h2 id="room-card-title" class="text-sm font-semibold">空間格局尺寸</h2>
               <select id="room-preset-select" class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs max-w-[148px]">
                 <option value="">快速套用...</option>
               </select>
@@ -1668,7 +1774,7 @@
                 <input id="inp-room-h" type="number" step="0.5" min="180" max="500" class="w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
               </label>
             </div>
-            <div class="grid grid-cols-4 gap-1.5 font-mono pt-1 border-t border-[var(--border)]">
+            <div id="room-grid-fields" class="hidden grid grid-cols-4 gap-1.5 font-mono pt-1 border-t border-[var(--border)]">
               <label class="block space-y-0.5">
                 <span class="text-[var(--muted-foreground)] font-sans">格寬</span>
                 <input id="inp-tile-w" type="number" step="0.1" min="10" max="300" class="w-full px-1.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]" />
@@ -1689,7 +1795,7 @@
           </div>
 
           <!-- Unified Object Inspector -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+          <div class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-1.5">
               <h2 class="text-sm font-semibold">物件屬性編輯（全物件支援）</h2>
               <span id="sel-badge" class="text-xs font-mono text-[var(--muted-foreground)]">未選取</span>
@@ -1745,6 +1851,9 @@
                       <option value="bed">床鋪</option>
                       <option value="wardrobe">三門衣櫃 / 高櫃</option>
                       <option value="sofa">沙發 (含背靠/扶手)</option>
+                      <option value="roundSofa">小圓型沙發 (環抱背靠)</option>
+                      <option value="standTv">立式 42 吋電視 (三角腳架)</option>
+                      <option value="circleRug">圓形編織毯</option>
                       <option value="tvStand">電視矮櫃 (含螢幕)</option>
                       <option value="table">餐桌 / 茶几 / 琴桌</option>
                       <option value="desk">書桌 (含螢幕)</option>
@@ -1844,7 +1953,7 @@
           </div>
 
           <!-- Add Library + Custom Creator -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
+          <div class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-1.5">
               <h2 class="text-sm font-semibold">新增物件庫</h2>
               <span id="add-lib-badge" class="text-[var(--muted-foreground)]">平面空間</span>
@@ -1885,7 +1994,7 @@
           </div>
 
           <!-- Object List -->
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
+          <div class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2 text-xs">
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-1">
               <h2 class="text-sm font-semibold">物件清單</h2>
               <span id="obj-count" class="font-mono text-[var(--muted-foreground)]">0 件</span>
@@ -1898,7 +2007,7 @@
 
     <!-- ================= TAB 2: 3D ORBIT VIEWER ================= -->
     <section id="tab-view3d" class="hidden space-y-3">
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+      <div class="blueprint-card bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
         <!-- Row 1: 3D Scope + Dual Architectural Style Switcher -->
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)] text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -1910,7 +2019,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[var(--muted-foreground)] font-medium mr-0.5">視覺風格：</span>
             <button type="button" data-3d-style="blueprint" class="pill-btn active px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">📐 建築圖紙彩模</button>
-            <button type="button" data-3d-style="sagewire" class="pill-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">🌿 草綠白線圖</button>
+            <button type="button" data-3d-style="sagewire" class="pill-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] font-medium">🌿 綠美圖：）</button>
             <button id="btn-export-3d" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--content)] hover:opacity-85">匯出 3D 圖檔</button>
           </div>
         </div>
@@ -1933,7 +2042,7 @@
             <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="chk-3d-floor" checked class="accent-[var(--primary)]" /> 顯示平面物件</label>
           </div>
         </div>
-        <div class="rounded border border-[var(--border)] overflow-hidden design-canvas-surface relative">
+        <div id="canvas3d-wrap" class="rounded border border-[var(--border)] overflow-hidden design-canvas-surface relative">
           <canvas id="canvas3d" width="1160" height="620" class="w-full h-auto block cursor-move"></canvas>
           <div id="canvas3d-hint" class="absolute bottom-2 left-2 px-2.5 py-1 rounded text-xs bg-[var(--card)]/90 border border-[var(--border)] text-[var(--muted-foreground)] pointer-events-none">
             拖曳旋轉 · 滾輪縮放 · <strong>點兩下圖紙標註膠囊</strong>直接修改公分數
@@ -1949,7 +2058,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-sm font-semibold">全戶比例配置圖（雙空間即時同步預覽）</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">點選「分租」或「公共客廳」可檢視說明並一鍵進入 2D/3D 編輯（左＝廚衛、上＝北牆、右＝陽台）</p>
+              <p class="text-xs text-[var(--muted-foreground)]">點選房間檢視說明；<strong>點兩下任意房間、家具或公分數</strong>皆可浮動改值（左＝廚衛、上＝北牆、右＝陽台）</p>
             </div>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
               <button id="btn-apt-open-3d" type="button" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90">🧊 全戶 3D 預覽</button>
@@ -2255,6 +2364,9 @@
       dehumidifier: { type: 'cabinet', layer: 'floor', label: '除濕機', w: 34, d: 24, h: 56, z: 0, color: '#f8fafc', solid: true, note: '除濕機' },
       mirror: { type: 'cabinet', layer: 'floor', label: '全身鏡', w: 40, d: 12, h: 165, z: 0, color: '#cbd5e1', solid: true, note: '全身立鏡' },
       rug: { type: 'rug', layer: 'floor', label: '地毯', w: 160, d: 120, h: 2, z: 0, color: '#94a3b8', solid: false, note: '軟裝地毯' },
+      circleRug: { type: 'circleRug', layer: 'floor', label: '圓形編織毯', w: 156, d: 156, h: 2, z: 0, color: '#d8d0c3', solid: false, note: '圓形軟裝地毯' },
+      roundSofa: { type: 'roundSofa', layer: 'floor', label: '小圓型沙發', w: 106, d: 106, h: 74, z: 0, color: '#c9a68c', solid: true, note: '環抱式小圓型單人沙發' },
+      standTv: { type: 'standTv', layer: 'floor', label: '立式42吋電視', w: 96, d: 38, h: 128, z: 0, color: '#334155', solid: true, note: '三腳架立式 42 吋電視' },
       // Floor — living room specials
       sofa3: { type: 'sofa', layer: 'floor', label: '三人沙發', w: 190, d: 82, h: 82, z: 0, color: '#60a5fa', solid: true, note: '標準三人座沙發' },
       sofa2: { type: 'sofa', layer: 'floor', label: '雙人沙發', w: 150, d: 78, h: 80, z: 0, color: '#93c5fd', solid: true, note: '小宅雙人座沙發' },
@@ -2277,12 +2389,47 @@
 
     const FLOOR_LIB_KEYS = {
       sublet: ['wardrobe', 'rack', 'desk', 'chair', 'nightstand', 'wallShelf', 'outlet', 'dehumidifier', 'mirror', 'rug'],
-      living: ['sofa3', 'sofa2', 'tvStand', 'coffeeTable', 'diningTable', 'chair', 'shoeCab', 'floorLamp', 'piano', 'rug', 'outlet', 'rack'],
+      living: ['sofa3', 'sofa2', 'roundSofa', 'tvStand', 'standTv', 'coffeeTable', 'diningTable', 'chair', 'shoeCab', 'floorLamp', 'piano', 'rug', 'circleRug', 'outlet', 'rack'],
     };
     const CEIL_LIB_KEYS = ['downlight', 'flush', 'track', 'ac', 'beam', 'fan', 'curtainBox', 'projector'];
 
     function defaultApt() {
-      return { bathW: 215, bathD: 170, mateW: 401, mateSegA: 333, corrW: 85, alcW: 56, alcD: 119, balconyW: 120, livSouthW: 404, doorPreW: 337 };
+      return { wallH: 250, bathW: 215, bathD: 170, mateW: 401, mateSegA: 333, corrW: 85, alcW: 56, alcD: 119, balconyW: 120, livSouthW: 404, doorPreW: 337 };
+    }
+
+    function defaultRoommateItems() {
+      return [
+        { id: 'rm-rug', type: 'circleRug', layer: 'floor', label: '圓形編織毯', x: 78, y: 116, z: 0, w: 156, d: 156, h: 2, color: '#d8d0c3', solid: false, locked: false, note: '室友房休閒區圓毯' },
+        { id: 'rm-sofa', type: 'roundSofa', layer: 'floor', label: '小圓型沙發', x: 102, y: 146, z: 0, w: 106, d: 106, h: 74, color: '#c49b82', solid: true, locked: false, note: '溫潤暖陶色環抱小圓型沙發' },
+        { id: 'rm-side', type: 'circle', layer: 'floor', label: '圓形小邊几', x: 222, y: 184, z: 0, w: 46, d: 46, h: 52, color: '#cfc4b2', solid: true, locked: false, note: '小邊几' },
+        { id: 'rm-tv', type: 'standTv', layer: 'floor', label: '立式42吋電視', x: 108, y: 20, z: 0, w: 96, d: 38, h: 128, color: '#334155', solid: true, locked: false, note: '北牆前腳架立式 42 吋電視' },
+        { id: 'rm-bed', type: 'bed', layer: 'floor', label: '日式單人臥榻', x: 288, y: 18, z: 0, w: 102, d: 188, h: 42, color: '#9ab090', solid: true, locked: false, note: '東側低台單人臥榻床' },
+        { id: 'rm-rack', type: 'rack', layer: 'floor', label: '簡約開放衣架', x: 14, y: 40, z: 0, w: 42, d: 96, h: 172, color: '#8a8275', solid: true, locked: false, note: '西牆開放式吊衣架' },
+        { id: 'rm-lamp', type: 'floorLamp', layer: 'floor', label: '氛圍落地燈', x: 22, y: 244, z: 0, w: 32, d: 32, h: 156, color: '#fde68a', solid: true, locked: false, note: '暖光氣氛立燈' },
+        { id: 'rm-door', type: 'door', layer: 'floor', label: '室友房門', x: 294, y: 296, z: 0, w: 84, d: 12, h: 200, color: '#8c5a3c', wall: 'south', hinge: 'end', swing: 'inward', angle: 65, solid: false, locked: false, note: '室友房走廊門洞' },
+      ];
+    }
+
+    function ensureRoommateItems() {
+      if (!Array.isArray(state.roommateItems) || state.roommateItems.length === 0) {
+        state.roommateItems = defaultRoommateItems();
+      }
+      return state.roommateItems;
+    }
+
+    function setUnifiedWallHeight(h) {
+      const nextH = Math.max(180, Math.min(500, Math.round(Number(h) * 2) / 2 || 250));
+      ensureApt().wallH = nextH;
+      ['sublet', 'living'].forEach(k => {
+        const sp = state.spaces[k];
+        if (!sp || !sp.room) return;
+        sp.room.h = nextH;
+        sp.items.forEach(it => {
+          if (it.type === 'downlight' || it.type === 'flush') {
+            it.z = Math.max(0, nextH - (it.h || 3));
+          }
+        });
+      });
     }
 
     function defaultState() {
@@ -2303,6 +2450,7 @@
         view3dStyle: 'blueprint',
         show3dLabels: true,
         apt: defaultApt(),
+        roommateItems: defaultRoommateItems(),
         wholeCam: { yaw: 36, pitch: 34, zoom: 0.98, cutaway: true, grid3d: true, showCeil: true, showFloor: true },
         spaces: {
           sublet: {
@@ -2436,6 +2584,7 @@
           ...base,
           ...rawObj.state,
           apt: { ...base.apt, ...(rawObj.state.apt || {}) },
+          roommateItems: Array.isArray(rawObj.state.roommateItems) && rawObj.state.roommateItems.length ? rawObj.state.roommateItems : defaultRoommateItems(),
           wholeCam: { ...base.wholeCam, ...(rawObj.state.wholeCam || {}) },
           spaces: {
             sublet: { ...base.spaces.sublet, ...(rawObj.state.spaces.sublet || {}), room: { ...base.spaces.sublet.room, ...((rawObj.state.spaces.sublet || {}).room || {}) }, cam: { ...base.spaces.sublet.cam, ...((rawObj.state.spaces.sublet || {}).cam || {}) } },
@@ -2563,20 +2712,27 @@
       const box = document.getElementById('icp-fields');
       ttl.textContent = title || '調整尺寸 (cm)';
       box.innerHTML = '';
-      box.style.gridTemplateColumns = fields.length >= 3 ? 'repeat(3, minmax(0, 1fr))' : fields.length === 2 ? 'repeat(2, minmax(0, 1fr))' : '1fr';
+      const hasText = fields.some(f => f.type === 'text');
+      const numCount = fields.filter(f => f.type !== 'text').length;
+      box.style.gridTemplateColumns = numCount >= 3 ? 'repeat(3, minmax(0, 1fr))' : numCount === 2 ? 'repeat(2, minmax(0, 1fr))' : '1fr';
       const inputs = [];
       fields.forEach(f => {
         const lbl = document.createElement('label');
         lbl.className = 'block space-y-0.5';
+        if (f.type === 'text' || f.spanFull) lbl.style.gridColumn = '1 / -1';
         const sp = document.createElement('span');
         sp.className = 'text-[11px] font-sans text-[var(--muted-foreground)] block';
         sp.textContent = f.label;
         const inp = document.createElement('input');
-        inp.type = 'number';
-        inp.step = String(f.step ?? 1);
-        if (f.min !== undefined) inp.min = String(f.min);
-        if (f.max !== undefined) inp.max = String(f.max);
-        inp.value = String(Number(Number(f.value).toFixed(1)));
+        inp.type = f.type === 'text' ? 'text' : 'number';
+        if (f.type !== 'text') {
+          inp.step = String(f.step ?? 1);
+          if (f.min !== undefined) inp.min = String(f.min);
+          if (f.max !== undefined) inp.max = String(f.max);
+          inp.value = String(Number(Number(f.value).toFixed(1)));
+        } else {
+          inp.value = String(f.value ?? '');
+        }
         inp.dataset.key = f.key;
         inp.className = 'w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] text-xs';
         inp.addEventListener('keydown', (ev) => {
@@ -2589,6 +2745,11 @@
       activePopoverApply = () => {
         const vals = {};
         for (const { f, inp } of inputs) {
+          if (f.type === 'text') {
+            const txt = inp.value.trim();
+            if (txt) vals[f.key] = txt;
+            continue;
+          }
           let num = parseFloat(inp.value);
           if (isNaN(num)) continue;
           if (f.min !== undefined) num = Math.max(f.min, num);
@@ -2660,7 +2821,7 @@
           const oldW = r.w, oldD = r.d;
           if (v.w !== undefined) r.w = v.w;
           if (v.d !== undefined) r.d = v.d;
-          if (v.h !== undefined) r.h = v.h;
+          if (v.h !== undefined) setUnifiedWallHeight(v.h);
           anchorFixturesOnResize(sp, oldW, oldD, r.w, r.d);
         },
       });
@@ -2681,31 +2842,38 @@
       });
     }
 
-    function openItemPopover(e, it) {
+    function openItemPopover(e, it, titlePrefix = '') {
       if (!it) return;
       if (it.type === 'door') {
         const horiz = (it.wall || 'south') === 'north' || (it.wall || 'south') === 'south';
         openCmPopover({
           clientX: e.clientX, clientY: e.clientY,
-          title: `調整「${it.label}」尺寸 (cm)`,
+          title: `${titlePrefix}編輯「${it.label}」`,
           fields: [
+            { key: 'label', label: '名稱', type: 'text', value: it.label },
             { key: 'len', label: '門洞寬', value: horiz ? it.w : it.d, min: 50, max: 180, step: 0.5 },
             { key: 'h', label: '門高 H', value: it.h, min: 160, max: 260, step: 1 },
+            { key: 'angle', label: '開啟角°', value: it.angle ?? 75, min: 0, max: 120, step: 1 },
           ],
           onApply: (v) => {
+            if (v.label !== undefined) it.label = v.label;
             if (v.len !== undefined) { if (horiz) it.w = v.len; else it.d = v.len; }
             if (v.h !== undefined) it.h = v.h;
+            if (v.angle !== undefined) it.angle = v.angle;
           },
         });
         return;
       }
       openCmPopover({
         clientX: e.clientX, clientY: e.clientY,
-        title: `調整「${it.label}」尺寸 (cm)`,
+        title: `${titlePrefix}編輯「${it.label}」(cm)`,
         fields: [
+          { key: 'label', label: '名稱', type: 'text', value: it.label },
           { key: 'w', label: '寬 W', value: it.w, min: 1, max: 1200, step: 0.5 },
           { key: 'd', label: '深 D', value: it.d, min: 1, max: 1200, step: 0.5 },
           { key: 'h', label: '高 H', value: it.h, min: 0.5, max: 450, step: 0.5 },
+          { key: 'x', label: '位置 X', value: it.x, min: -200, max: 1200, step: 0.5 },
+          { key: 'y', label: '位置 Y', value: it.y, min: -200, max: 1200, step: 0.5 },
           { key: 'z', label: '離地 Z', value: it.z || 0, min: 0, max: 400, step: 0.5 },
         ],
         onApply: (v) => { Object.assign(it, v); },
@@ -2714,6 +2882,9 @@
 
     // Wire double-click on header dims
     document.getElementById('header-dims').addEventListener('dblclick', (e) => openRoomDimsPopover(e));
+    document.getElementById('area-readout').classList.add('cm-editable');
+    document.getElementById('area-readout').title = '點兩下直接調整房間長寬高 (cm)';
+    document.getElementById('area-readout').addEventListener('dblclick', (e) => openRoomDimsPopover(e));
 
     // ============ GEOMETRY HELPERS ============
     function nearestWall(it, rw, rd) {
@@ -2943,6 +3114,49 @@
       }
 
       const cx = it.x + it.w / 2, cy = it.y + it.d / 2;
+      if (it.type === 'circleRug') {
+        g.appendChild(el('ellipse', {
+          cx, cy, rx: it.w / 2, ry: it.d / 2,
+          fill: it.color, 'fill-opacity': '0.38', stroke: strokeCol, 'stroke-width': sw, 'stroke-dasharray': '5,3',
+        }));
+        g.appendChild(el('ellipse', {
+          cx, cy, rx: it.w * 0.36, ry: it.d * 0.36,
+          fill: 'none', stroke: '#64748b', 'stroke-opacity': '0.32', 'stroke-width': 0.9, 'stroke-dasharray': '3,3',
+        }));
+        if (!ghost) {
+          g.appendChild(el('text', { x: cx, y: it.y + it.d - 12, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9, 'font-weight': '600', fill: 'var(--foreground)', style: HALO }, `${it.label} Ø${Math.round(it.w)}`));
+        }
+        svg.appendChild(g);
+        return;
+      }
+      if (it.type === 'roundSofa') {
+        const rx = it.w / 2, ry = it.d / 2;
+        g.appendChild(el('ellipse', { cx, cy, rx, ry, fill: it.color, 'fill-opacity': '0.88', stroke: strokeCol, 'stroke-width': sw }));
+        // Curved wrap-around backrest arc (south/rear side facing TV)
+        g.appendChild(el('path', {
+          d: `M ${cx - rx * 0.86},${cy + ry * 0.08} A ${rx * 0.86} ${ry * 0.86} 0 0 0 ${cx + rx * 0.86},${cy + ry * 0.08} L ${cx + rx * 0.62},${cy + ry * 0.14} A ${rx * 0.62} ${ry * 0.62} 0 0 1 ${cx - rx * 0.62},${cy + ry * 0.14} Z`,
+          fill: shade(it.color, 0.78), stroke: strokeCol, 'stroke-width': 0.9,
+        }));
+        if (!ghost) {
+          g.appendChild(el('text', { x: cx, y: cy - 6, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.5, 'font-weight': '600', fill: '#1e293b' }, it.label));
+          g.appendChild(el('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 8.2, 'font-family': 'monospace', fill: '#1e293b' }, `Ø${Math.round(it.w)}`));
+        }
+        svg.appendChild(g);
+        return;
+      }
+      if (it.type === 'standTv') {
+        // Tripod footprint + slim 42" panel
+        g.appendChild(el('rect', { x: it.x, y: it.y, width: it.w, height: it.d, fill: 'transparent', stroke: isSel ? 'var(--primary)' : 'none', 'stroke-width': isSel ? 2 : 0, 'stroke-dasharray': '4,3' }));
+        g.appendChild(el('line', { x1: cx, y1: cy, x2: it.x + 12, y2: it.y + 4, stroke: '#475569', 'stroke-width': 2 }));
+        g.appendChild(el('line', { x1: cx, y1: cy, x2: it.x + it.w - 12, y2: it.y + 4, stroke: '#475569', 'stroke-width': 2 }));
+        g.appendChild(el('line', { x1: cx, y1: cy, x2: cx, y2: it.y + it.d - 2, stroke: '#475569', 'stroke-width': 2 }));
+        g.appendChild(el('rect', { x: it.x + 4, y: cy - 3.5, width: Math.max(12, it.w - 8), height: 7, rx: 1.5, fill: '#0f172a', stroke: strokeCol, 'stroke-width': 1 }));
+        if (!ghost) {
+          g.appendChild(el('text', { x: cx, y: it.y - 8, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9, 'font-weight': '600', fill: '#0f172a', style: HALO }, `${it.label} ${Math.round(it.w)}cm`));
+        }
+        svg.appendChild(g);
+        return;
+      }
       if (it.type === 'downlight' || it.type === 'flush' || it.type === 'fan' || it.type === 'circle' || it.type === 'floorLamp') {
         const rx = it.w / 2, ry = it.d / 2;
         g.appendChild(el('ellipse', {
@@ -3113,7 +3327,9 @@
       defs.appendChild(acGrad);
       svg.appendChild(defs);
 
-      svg.appendChild(el('rect', { x: 0, y: 0, width: rw, height: rd, fill: state.editLayer === 'ceiling' ? 'rgba(148,163,184,0.08)' : 'url(#woodPat)' }));
+      const floorBg = el('rect', { x: 0, y: 0, width: rw, height: rd, fill: state.editLayer === 'ceiling' ? 'rgba(148,163,184,0.08)' : 'url(#woodPat)' });
+      floorBg.addEventListener('dblclick', (e) => { e.stopPropagation(); openRoomDimsPopover(e); });
+      svg.appendChild(floorBg);
 
       if (state.showGrid && tileW >= 10 && tileD >= 10) {
         const g = el('g', {
@@ -3204,15 +3420,17 @@
         hBadge.appendChild(el('rect', { x: 0, y: 0, width: 74, height: 17, rx: 8.5, fill: 'var(--secondary)', stroke: 'var(--border)', 'stroke-width': 1 }));
         hBadge.appendChild(el('text', { x: 37, y: 8.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.2, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600' }, `層高 ${rh}cm`));
         hBadge.appendChild(el('title', {}, '點兩下直接調整天花層高 H (cm)'));
-        hBadge.addEventListener('dblclick', (e) => { e.stopPropagation(); openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整天花層高 H (cm)', fields: [{ key: 'h', label: '層高 H', value: rh, min: 180, max: 500, step: 0.5 }], onApply: v => { if (v.h !== undefined) sp.room.h = v.h; } }); });
+        hBadge.addEventListener('dblclick', (e) => { e.stopPropagation(); openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整全戶統一層高 H (cm)', fields: [{ key: 'h', label: '層高 H', value: rh, min: 180, max: 500, step: 0.5 }], onApply: v => { if (v.h !== undefined) setUnifiedWallHeight(v.h); } }); });
         svg.appendChild(hBadge);
 
-        const gBadge = el('g', { class: 'cm-editable', transform: 'translate(0, -26)' });
-        gBadge.appendChild(el('rect', { x: 0, y: 0, width: 152, height: 17, rx: 8.5, fill: 'var(--secondary)', stroke: 'var(--border)', 'stroke-width': 1 }));
-        gBadge.appendChild(el('text', { x: 76, y: 8.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.2, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600' }, `輕鋼架 ${tileW}×${tileD} (${tileOffX},${tileOffY})`));
-        gBadge.appendChild(el('title', {}, '點兩下直接調整輕鋼架格寬／格深／偏移 (cm)'));
-        gBadge.addEventListener('dblclick', (e) => { e.stopPropagation(); openGridPopover(e); });
-        svg.appendChild(gBadge);
+        if (state.editLayer === 'ceiling') {
+          const gBadge = el('g', { class: 'cm-editable', transform: 'translate(0, -26)' });
+          gBadge.appendChild(el('rect', { x: 0, y: 0, width: 152, height: 17, rx: 8.5, fill: 'var(--secondary)', stroke: 'var(--border)', 'stroke-width': 1 }));
+          gBadge.appendChild(el('text', { x: 76, y: 8.5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': 9.2, 'font-family': 'monospace', fill: 'var(--foreground)', 'font-weight': '600' }, `輕鋼架 ${tileW}×${tileD} (${tileOffX},${tileOffY})`));
+          gBadge.appendChild(el('title', {}, '點兩下直接調整輕鋼架格寬／格深／偏移 (cm)'));
+          gBadge.addEventListener('dblclick', (e) => { e.stopPropagation(); openGridPopover(e); });
+          svg.appendChild(gBadge);
+        }
 
         const eTx = el('text', { x: rw + 26, y: rd / 2, 'text-anchor': 'middle', 'font-size': 11, fill: dc, transform: `rotate(90 ${rw + 26} ${rd / 2})`, class: 'cm-editable' }, isLiving ? `東牆（陽台落地窗 ${rd}cm）` : `東牆 ${rd}cm（冷氣牆・鄰室友）`);
         eTx.addEventListener('dblclick', (e) => { e.stopPropagation(); openRoomDimsPopover(e); });
@@ -3244,8 +3462,8 @@
       makeGrip('south', rw / 2, rd, 'ns-resize', '↕', 24, 14);
       makeGrip('se', rw, rd, 'nwse-resize', '⤡', 16, 16);
 
-      // Direct On-Canvas Ceiling T-Bar Grid Handles (Origin Offset + Cell Pitch)
-      if (state.editGrid && state.showGrid && tileW >= 10 && tileD >= 10) {
+      // Direct On-Canvas Ceiling T-Bar Grid Handles (ONLY in 天花板 RCP mode!)
+      if (state.editLayer === 'ceiling' && state.editGrid && state.showGrid && tileW >= 10 && tileD >= 10) {
         const ox0 = ((tileOffX % tileW) + tileW) % tileW;
         const oy0 = ((tileOffY % tileD) + tileD) % tileD;
         const px1 = ox0 + tileW, py1 = oy0 + tileD;
@@ -3267,9 +3485,9 @@
       }
 
       const hints = {
-        floor: '【平面空間模式】可拖曳家具與藍點牆邊 · 雙擊任意 cm 改值（天花物件已淡化鎖定）',
-        ceiling: '【天花板 (RCP) 模式】可拖曳燈具／冷氣與輕鋼架格線控點（家具已淡化鎖定）',
-        both: '【雙層疊合模式】平面、天花、牆尺寸與輕鋼架控點皆可直接操作',
+        floor: '【平面空間模式】可拖曳家具與藍點牆邊 · 雙擊任意物件、空白地板或 cm 改值（天花物件已淡化鎖定）',
+        ceiling: '【天花板 (RCP) 模式】可拖曳燈具／冷氣與輕鋼架格線控點 · 雙擊調整尺寸或偏移',
+        both: '【雙層疊合模式】平面、天花與牆尺寸皆可直接操作（輕鋼架調整請切至天花板模式）',
       };
       document.getElementById('layer-hint').textContent = hints[state.editLayer];
       const m2 = (rw * rd) / 10000;
@@ -3309,8 +3527,8 @@
         btn.className = `w-full px-2 py-1 rounded border text-left flex items-center justify-between gap-2 ${active ? 'border-[var(--primary)] bg-[var(--primary)]/15' : 'border-[var(--border)] bg-[var(--content)] hover:opacity-85'}`;
         btn.innerHTML = `<span class="flex items-center gap-1.5 truncate"><span class="w-2.5 h-2.5 rounded-sm inline-block shrink-0 border border-black/20" style="background:${it.color}"></span><span class="truncate">${it.label}${it.locked ? ' 🔒' : ''}</span></span><span class="cm-editable font-mono text-[var(--muted-foreground)] shrink-0" title="點兩下直接調整公分數">${Math.round(it.w)}×${Math.round(it.d)}</span>`;
         btn.addEventListener('click', () => selectItem(it.id));
-        const dimSpan = btn.querySelector('.cm-editable');
-        if (dimSpan) dimSpan.addEventListener('dblclick', (e) => { e.stopPropagation(); selectItem(it.id); openItemPopover(e, it); });
+        btn.title = '點一下選取；點兩下直接浮動編輯名稱與所有尺寸';
+        btn.addEventListener('dblclick', (e) => { e.stopPropagation(); selectItem(it.id); openItemPopover(e, it); });
         box.appendChild(btn);
       }
     }
@@ -3620,9 +3838,7 @@
       syncCamInputs();
       syncInspector();
       syncUndoBtn();
-      document.getElementById('canvas3d-hint').textContent = state.activeSpace === 'living'
-        ? '拖曳旋轉 · 滾輪縮放 · 客廳含西北高白櫃、陽台落地拉門與窗簾、6 盞嵌燈、冷氣與玄關大門'
-        : '拖曳旋轉 · 滾輪縮放 · 分租房間即時同步所有自訂尺寸、離地高度 Z、冷氣、房門與天花物件';
+      syncCamInputs();
     }
 
     document.querySelectorAll('[data-space]').forEach(btn => {
@@ -3692,8 +3908,9 @@
       document.getElementById(id).addEventListener('input', e => {
         const v = parseFloat(e.target.value);
         if (isNaN(v)) return;
-        cur().room[k] = v;
-        syncSpaceBtns(); render2D(); render3D(); renderApt();
+        if (k === 'h') setUnifiedWallHeight(v);
+        else cur().room[k] = v;
+        syncRoomInputs(); syncSpaceBtns(); render2D(); render3D(); renderApt();
       });
     });
 
@@ -3706,8 +3923,9 @@
       const [r, g, b] = hexToRgb(hex);
       return `rgb(${Math.min(255, Math.max(0, Math.round(r * f)))},${Math.min(255, Math.max(0, Math.round(g * f)))},${Math.min(255, Math.max(0, Math.round(b * f)))})`;
     }
-    // ============ ARCHITECTURAL 3D ENGINE (BLUEPRINT + SAGEWIRE + WHOLE APARTMENT) ============
+    // ============ ARCHITECTURAL 3D ENGINE (BLUEPRINT + 綠美圖：） + WHOLE APARTMENT) ============
     let last3dCalloutHits = [];
+    let last3dPolyHits = [];
 
     function rgbToHsl(r, g, b) {
       r /= 255; g /= 255; b /= 255;
@@ -3743,13 +3961,70 @@
       const hx = n => Math.round(Math.max(0, Math.min(255, n * 255))).toString(16).padStart(2, '0');
       return '#' + hx(r) + hx(g) + hx(b);
     }
-    // Soft desaturated architectural model palette retaining hue recognition
     function archModelColor(hex) {
       const [r, g, b] = hexToRgb(hex || '#cbd5e1');
       const [h, s, l] = rgbToHsl(r, g, b);
-      const ns = Math.min(0.46, s * 0.62);
-      const nl = l < 0.25 ? l + 0.08 : l > 0.92 ? 0.91 : l * 0.88 + 0.10;
+      const ns = Math.min(0.46, s * 0.60);
+      const nl = l < 0.25 ? l + 0.08 : l > 0.92 ? 0.91 : l * 0.87 + 0.11;
       return hslToHex(h, ns, nl);
+    }
+
+    // 2D point-in-polygon hit test for double-clicking 3D furniture & slabs
+    function pointInPoly2D(px, py, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const xi = pts[i].x, yi = pts[i].y;
+        const xj = pts[j].x, yj = pts[j].y;
+        const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-6) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    // Monotone chain 2D convex hull for projected cast shadow footprints
+    function convexHull2D(pts) {
+      if (pts.length <= 3) return pts;
+      const s = pts.slice().sort((a, b) => a[0] === b[0] ? a[1] - b[1] : a[0] - b[0]);
+      const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+      const lo = [];
+      for (const p of s) {
+        while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop();
+        lo.push(p);
+      }
+      const hi = [];
+      for (let i = s.length - 1; i >= 0; i--) {
+        const p = s[i];
+        while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop();
+        hi.push(p);
+      }
+      lo.pop(); hi.pop();
+      return lo.concat(hi);
+    }
+
+    // Sutherland-Hodgman polygon clip against axis-aligned floor rectangle
+    function clipPolyToRect(poly, minX, minY, maxX, maxY) {
+      const clipEdge = (pts, inside, intersect) => {
+        if (!pts.length) return [];
+        const out = [];
+        for (let i = 0; i < pts.length; i++) {
+          const cur = pts[i], prev = pts[(i + pts.length - 1) % pts.length];
+          const cIn = inside(cur), pIn = inside(prev);
+          if (cIn) {
+            if (!pIn) out.push(intersect(prev, cur));
+            out.push(cur);
+          } else if (pIn) {
+            out.push(intersect(prev, cur));
+          }
+        }
+        return out;
+      };
+      const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      let out = poly;
+      out = clipEdge(out, p => p[0] >= minX, (a, b) => lerp(a, b, (minX - a[0]) / ((b[0] - a[0]) || 1e-6)));
+      out = clipEdge(out, p => p[0] <= maxX, (a, b) => lerp(a, b, (maxX - a[0]) / ((b[0] - a[0]) || 1e-6)));
+      out = clipEdge(out, p => p[1] >= minY, (a, b) => lerp(a, b, (minY - a[1]) / ((b[1] - a[1]) || 1e-6)));
+      out = clipEdge(out, p => p[1] <= maxY, (a, b) => lerp(a, b, (maxY - a[1]) / ((b[1] - a[1]) || 1e-6)));
+      return out;
     }
 
     function syncCamInputs() {
@@ -3763,6 +4038,14 @@
       document.getElementById('chk-3d-labels').checked = state.show3dLabels !== false;
       document.querySelectorAll('[data-3d-scope]').forEach(b => b.classList.toggle('active', b.getAttribute('data-3d-scope') === state.view3dScope));
       document.querySelectorAll('[data-3d-style]').forEach(b => b.classList.toggle('active', b.getAttribute('data-3d-style') === state.view3dStyle));
+      const wrap = document.getElementById('canvas3d-wrap');
+      if (wrap) wrap.classList.toggle('sage-canvas-wrap', state.view3dStyle === 'sagewire');
+      const hint = document.getElementById('canvas3d-hint');
+      if (hint) {
+        hint.innerHTML = state.view3dStyle === 'sagewire'
+          ? '綠美圖：）· 拖曳旋轉（光影與投影即時變化）· <strong>點兩下物件／地板／標註</strong>直接修改'
+          : '建築圖紙彩模 · 拖曳旋轉（光影與投影即時變化）· <strong>點兩下物件／地板／標註</strong>直接修改';
+      }
     }
 
     function render3D() {
@@ -3775,45 +4058,64 @@
       const showLabels = state.show3dLabels !== false;
       const cam = getActiveCam();
       const SAGE_BG = '#839b7b';
+      const SAGE_HI = '#91aa89';
+      const SAGE_MID = '#819a79';
+      const SAGE_SH = '#6c8564';
       const SAGE_LINE = '#eef3ec';
+
+      const wrap = document.getElementById('canvas3d-wrap');
+      if (wrap) wrap.classList.toggle('sage-canvas-wrap', isSage);
 
       ctx.clearRect(0, 0, W, H);
       if (isSage) {
         ctx.fillStyle = SAGE_BG;
         ctx.fillRect(0, 0, W, H);
       } else {
-        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.35, 80, W * 0.5, H * 0.5, W * 0.72);
-        bgGrad.addColorStop(0, '#f9fafb');
-        bgGrad.addColorStop(1, '#eceff3');
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.34, 80, W * 0.5, H * 0.5, W * 0.74);
+        bgGrad.addColorStop(0, '#fbfcfa');
+        bgGrad.addColorStop(1, '#eaeee9');
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, W, H);
       }
 
-      // Compute world bounds & camera center
+      // Compute world bounds & unified wall height
       let minX = 0, minY = 0, maxX = 422, maxY = 302, maxH = 250;
       let aptL = null;
       if (isWhole) {
         aptL = computeAptLayout();
         minX = -aptL.bathW; maxX = aptL.livEndX + aptL.balconyW;
         minY = 0; maxY = aptL.corrBottomY;
-        maxH = Math.max(aptL.subRoom.h, aptL.livRoom.h);
+        maxH = Math.max(180, Number(aptL.a.wallH) || Number(aptL.subRoom.h) || 250);
       } else {
         const r = state.spaces[scope].room;
         maxX = r.w; maxY = r.d; maxH = r.h;
       }
-      const cx0 = (minX + maxX) / 2, cy0 = (minY + maxY) / 2, cz0 = maxH * (isWhole ? 0.32 : 0.42);
+
+      const cx0 = (minX + maxX) / 2, cy0 = (minY + maxY) / 2, cz0 = maxH * (isWhole ? 0.34 : 0.42);
       const span = Math.max(maxX - minX, maxY - minY);
       const yaw = (cam.yaw * Math.PI) / 180;
       const pitch = (cam.pitch * Math.PI) / 180;
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       const cp = Math.cos(pitch), spA = Math.sin(pitch);
-      const dist = (isWhole ? span * 1.48 : span * 2.15) / (cam.zoom || 1);
+      const dist = (isWhole ? span * 1.50 : span * 2.15) / (cam.zoom || 1);
       const fov = isWhole ? 940 : 840;
 
       // Exact camera world position for true back-face culling
       const camPosX = cx0 - sy * cp * dist;
       const camPosY = cy0 + cy * cp * dist;
       const camPosZ = cz0 + spA * dist;
+
+      // View-coupled dynamic sun light vector (updates LIVE as user orbits/tilts!)
+      const sunYaw = yaw + 0.72;
+      const sunElev = Math.max(46, Math.min(64, cam.pitch + 16)) * (Math.PI / 180);
+      const Lvec = [
+        Math.cos(sunElev) * Math.sin(sunYaw),
+        -Math.cos(sunElev) * Math.cos(sunYaw),
+        Math.sin(sunElev),
+      ];
+      // Shadow offset factor per cm of height
+      const shDx = -Lvec[0] / Math.max(0.45, Lvec[2]);
+      const shDy = -Lvec[1] / Math.max(0.45, Lvec[2]);
 
       function proj(x, y, z) {
         const dx = x - cx0, dy = y - cy0, dz = z - cz0;
@@ -3826,29 +4128,57 @@
         return { x: W / 2 + rx * s, y: H / 2 - pz * s, depth };
       }
 
-      // Faint axonometric drafting reference grid (blueprint mode only)
-      if (!isSage) {
-        const gStep = isWhole ? 120 : 60;
-        const gPad = isWhole ? 360 : 240;
+      // Faint axonometric drafting reference grid
+      const gStep = isWhole ? 120 : 60;
+      const gPad = isWhole ? 360 : 240;
+      ctx.save();
+      ctx.strokeStyle = isSage ? 'rgba(238, 243, 236, 0.10)' : 'rgba(100, 116, 139, 0.11)';
+      ctx.lineWidth = isSage ? 0.65 : 0.8;
+      for (let gx = Math.floor((minX - gPad) / gStep) * gStep; gx <= maxX + gPad; gx += gStep) {
+        const p1 = proj(gx, minY - gPad, -16), p2 = proj(gx, maxY + gPad, -16);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+      for (let gy = Math.floor((minY - gPad) / gStep) * gStep; gy <= maxY + gPad; gy += gStep) {
+        const p1 = proj(minX - gPad, gy, -16), p2 = proj(maxX + gPad, gy, -16);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Subtle architectural 綠美圖：） hairline drafting ticks on canvas corners
+      if (isSage) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(100, 116, 139, 0.11)';
-        ctx.lineWidth = 0.8;
-        for (let gx = Math.floor((minX - gPad) / gStep) * gStep; gx <= maxX + gPad; gx += gStep) {
-          const p1 = proj(gx, minY - gPad, -14), p2 = proj(gx, maxY + gPad, -14);
-          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-        }
-        for (let gy = Math.floor((minY - gPad) / gStep) * gStep; gy <= maxY + gPad; gy += gStep) {
-          const p1 = proj(minX - gPad, gy, -14), p2 = proj(maxX + gPad, gy, -14);
-          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-        }
+        ctx.strokeStyle = 'rgba(238,243,236,0.42)';
+        ctx.lineWidth = 1;
+        const pad = 16;
+        [[pad, pad, 1, 1], [W - pad, pad, -1, 1], [pad, H - pad, 1, -1], [W - pad, H - pad, -1, -1]].forEach(([tx, ty, sx, sy]) => {
+          ctx.beginPath();
+          ctx.moveTo(tx, ty + sy * 14); ctx.lineTo(tx, ty); ctx.lineTo(tx + sx * 14, ty);
+          ctx.stroke();
+        });
         ctx.restore();
       }
 
       const faces = [];
-      const draftStroke = isSage ? SAGE_LINE : 'rgba(51, 65, 85, 0.58)';
-      const draftLw = isSage ? 1.25 : 0.9;
+      const draftStroke = isSage ? SAGE_LINE : 'rgba(42, 56, 70, 0.56)';
+      const draftLw = isSage ? 1.15 : 0.88;
 
-      function pushPoly(pts3, fill, stroke, alpha = 1, bias = 0, lw = draftLw, cullNormal = null) {
+      function sageTone(normal) {
+        if (!normal) return SAGE_MID;
+        const ndl = normal[0] * Lvec[0] + normal[1] * Lvec[1] + normal[2] * Lvec[2];
+        if (normal[2] > 0.6) return SAGE_HI;
+        if (ndl > 0.25) return '#8da785';
+        if (ndl < -0.18) return SAGE_SH;
+        return SAGE_MID;
+      }
+
+      function litColor(baseHex, normal, ao = 1) {
+        if (isSage) return sageTone(normal);
+        const ndl = normal ? Math.max(0, normal[0] * Lvec[0] + normal[1] * Lvec[1] + normal[2] * Lvec[2]) : 0.7;
+        const factor = (0.69 + 0.34 * ndl) * ao;
+        return shade(baseHex, factor);
+      }
+
+      function pushPoly(pts3, fill, stroke, alpha = 1, bias = 0, lw = draftLw, cullNormal = null, hitAction = null) {
         if (cullNormal) {
           const cxp = pts3.reduce((a, p) => a + p[0], 0) / pts3.length;
           const cyp = pts3.reduce((a, p) => a + p[1], 0) / pts3.length;
@@ -3858,55 +4188,224 @@
         }
         const ps = pts3.map(p => proj(p[0], p[1], p[2]));
         const depth = ps.reduce((a, p) => a + p.depth, 0) / ps.length + bias;
-        faces.push({ ps, fill: isSage ? (alpha < 0.05 ? 'transparent' : SAGE_BG) : fill, stroke: isSage ? (stroke === 'transparent' ? 'transparent' : SAGE_LINE) : stroke, alpha: isSage ? 1 : alpha, depth, lw });
+        faces.push({
+          ps,
+          fill,
+          stroke: isSage ? (stroke === 'transparent' ? 'transparent' : SAGE_LINE) : stroke,
+          alpha,
+          depth,
+          lw,
+          hitAction,
+        });
       }
-      function pushLine(p1, p2, stroke, bias = 0, lw = draftLw, dash = null) {
+
+      function pushLine(p1, p2, stroke, bias = 0, lw = draftLw, dash = null, overshoot = 0) {
         const a = proj(...p1), b = proj(...p2);
-        faces.push({ line: [a, b], stroke: isSage ? SAGE_LINE : stroke, depth: (a.depth + b.depth) / 2 + bias, lw, dash });
+        let pA = a, pB = b;
+        if (overshoot > 0) {
+          const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+          if (len > 8) {
+            const ox = (dx / len) * overshoot, oy = (dy / len) * overshoot;
+            pA = { x: a.x - ox, y: a.y - oy, depth: a.depth };
+            pB = { x: b.x + ox, y: b.y + oy, depth: b.depth };
+          }
+        }
+        faces.push({ line: [pA, pB], stroke: isSage ? (stroke === 'transparent' ? 'transparent' : stroke) : stroke, depth: (a.depth + b.depth) / 2 + bias, lw, dash });
       }
+
+      // Dynamic ray-projected convex-hull shadow onto floorZ, clipped inside room rectangle
+      function addProjectedShadow(x, y, z, w, d, h, floorZ = 0.28, clipRect = null, alphaOverride = null) {
+        if (h <= 0.5) return;
+        const corners = [
+          [x, y, z], [x + w, y, z], [x + w, y + d, z], [x, y + d, z],
+          [x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h],
+        ];
+        const projPts = corners.map(([px, py, pz]) => {
+          const dz = Math.max(0, pz - floorZ);
+          return [px + dz * shDx, py + dz * shDy];
+        });
+        let hull = convexHull2D(projPts);
+        if (clipRect) {
+          hull = clipPolyToRect(hull, clipRect.minX, clipRect.minY, clipRect.maxX, clipRect.maxY);
+        }
+        if (hull.length < 3) return;
+        const alpha = alphaOverride ?? (isSage ? 0.20 : 0.13);
+        const col = isSage ? 'rgba(32, 48, 30, ' + alpha + ')' : 'rgba(30, 41, 59, ' + alpha + ')';
+        const pts3 = hull.map(p => [p[0], p[1], floorZ]);
+        pushPoly(pts3, col, 'transparent', 1, 1080, 0, [0, 0, 1]);
+      }
+
       function addBox(x, y, z, w, d, h, color, opts = {}) {
-        const baseCol = isSage ? SAGE_BG : archModelColor(color);
+        if (w <= 0.05 || d <= 0.05 || h <= 0.05) return;
+        const baseCol = isSage ? SAGE_MID : archModelColor(color);
         const s = opts.stroke || draftStroke;
         const a = opts.alpha ?? 1;
         const b = opts.bias || 0;
         const lw = opts.lw ?? draftLw;
-        // 6 faces with exact outward normals for clean culling
-        pushPoly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], shade(baseCol, 1.07), s, a, b, lw, [0,0,1]);
-        pushPoly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]], shade(baseCol, 0.72), s, a, b, lw, [0,0,-1]);
-        pushPoly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]], shade(baseCol, 0.94), s, a, b, lw, [0,-1,0]);
-        pushPoly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]], shade(baseCol, 0.84), s, a, b, lw, [0,1,0]);
-        pushPoly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]], shade(baseCol, 0.88), s, a, b, lw, [-1,0,0]);
-        pushPoly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], shade(baseCol, 0.78), s, a, b, lw, [1,0,0]);
+        const hit = opts.hitAction || null;
+        const ao = opts.ao ?? (z < 5 ? 0.98 : 1.0);
+        // 6 faces with outward normals & live N·L Lambertian shading
+        pushPoly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], opts.capColor || litColor(baseCol, [0,0,1], ao), s, a, b, lw, [0,0,1], hit);
+        pushPoly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]], litColor(baseCol, [0,0,-1], 0.85), s, a, b, lw, [0,0,-1], hit);
+        pushPoly([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]], litColor(baseCol, [0,-1,0], ao), s, a, b, lw, [0,-1,0], hit);
+        pushPoly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]], litColor(baseCol, [0,1,0], ao), s, a, b, lw, [0,1,0], hit);
+        pushPoly([[x,y,z],[x,y+d,z],[x,y+d,z+h],[x,y,z+h]], litColor(baseCol, [-1,0,0], ao), s, a, b, lw, [-1,0,0], hit);
+        pushPoly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], litColor(baseCol, [1,0,0], ao), s, a, b, lw, [1,0,0], hit);
+
+        // Sketch overshoot corner ticks (出頭線) for authentic hand-drafted feel in 綠美圖：）
+        if (isSage && opts.sketchTicks && Math.max(w, d, h) >= 25) {
+          pushLine([x, y, z + h], [x + w, y, z + h], 'rgba(238,243,236,0.75)', b - 2, 0.9, null, 2.8);
+          pushLine([x + w, y, z + h], [x + w, y + d, z + h], 'rgba(238,243,236,0.75)', b - 2, 0.9, null, 2.8);
+        }
       }
-      function addShadow(x, y, w, d, alpha = 0.085) {
-        if (isSage) return;
-        pushPoly([[x+5,y+6,0.6],[x+w+8,y+6,0.6],[x+w+8,y+d+9,0.6],[x+5,y+d+9,0.6]], 'rgba(30,41,59,' + alpha + ')', 'transparent', 1, 520);
+
+      // Cylindrical/polygon prism helper (used for 小圓型沙發 & 圓形小邊几)
+      function addCylinder(cx, cy, z, r, h, segs, color, hitAction = null, startAng = 0, arcAng = Math.PI * 2) {
+        const baseCol = isSage ? SAGE_MID : archModelColor(color);
+        const isClosed = Math.abs(arcAng - Math.PI * 2) < 0.01;
+        const topPts = [];
+        for (let i = 0; i < segs; i++) {
+          const a0 = startAng + (arcAng * i) / segs;
+          const a1 = startAng + (arcAng * (i + 1)) / segs;
+          const x0 = cx + Math.cos(a0) * r, y0 = cy + Math.sin(a0) * r;
+          const x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+          const midA = (a0 + a1) / 2;
+          const nrm = [Math.cos(midA), Math.sin(midA), 0];
+          pushPoly([[x0,y0,z],[x1,y1,z],[x1,y1,z+h],[x0,y0,z+h]], litColor(baseCol, nrm), draftStroke, 1, 0, draftLw * 0.85, nrm, hitAction);
+          topPts.push([x0, y0, z + h]);
+        }
+        if (isClosed) {
+          pushPoly(topPts, litColor(baseCol, [0, 0, 1]), draftStroke, 1, 0, draftLw, [0, 0, 1], hitAction);
+        }
+      }
+
+      // Glass panel with diagonal architectural hatch lines
+      function addGlassPane(pts3, hitAction = null) {
+        const [p0, p1, p2, p3] = pts3;
+        pushPoly(pts3, isSage ? 'rgba(220,238,225,0.22)' : 'rgba(186,230,253,0.34)', isSage ? SAGE_LINE : '#475569', 1, 30, 1.0, null, hitAction);
+        // Subtle diagonal sketch hatch
+        for (const t of [0.22, 0.36, 0.68, 0.80]) {
+          const ax = p0[0] + (p1[0] - p0[0]) * t, ay = p0[1] + (p1[1] - p0[1]) * t;
+          const az0 = p0[2] + (p3[2] - p0[2]) * 0.16, az1 = p0[2] + (p3[2] - p0[2]) * 0.56;
+          const bx = p0[0] + (p1[0] - p0[0]) * Math.min(0.95, t + 0.11), by = p0[1] + (p1[1] - p0[1]) * Math.min(0.95, t + 0.11);
+          pushLine([ax, ay, az0], [bx, by, az1], isSage ? 'rgba(238,243,236,0.52)' : 'rgba(71,85,105,0.36)', 24, 0.75);
+        }
+      }
+
+      // Segmented architectural wall builder with openings, overhead lintels, sills, poche caps & skirting!
+      function addSegmentedWall(x0, y0, x1, y1, thickness, z0, z1, openings = [], wallCol = '#e6e9ec', opts = {}) {
+        const horiz = Math.abs(y1 - y0) < Math.abs(x1 - x0);
+        const totalLen = horiz ? Math.abs(x1 - x0) : Math.abs(y1 - y0);
+        const sCoord = horiz ? Math.min(x0, x1) : Math.min(y0, y1);
+        const fixed = horiz ? y0 : x0;
+        const capCol = isSage ? '#9bb493' : '#f1f3f5';
+        const bias = opts.bias ?? 640;
+        const hit = opts.hitAction || null;
+        const clipRect = opts.shadowClip || null;
+        const drawWallSpan = (a, b, za, zb, isTopCap = true) => {
+          if (b - a < 0.8 || zb - za < 0.8) return;
+          // Subdivide long spans into ~65cm segments for accurate painter's sorting!
+          const step = opts.subdivide || 68;
+          for (let curS = a; curS < b - 0.1; curS += step) {
+            const nxt = Math.min(b, curS + step);
+            const segLen = nxt - curS;
+            const wx = horiz ? sCoord + curS : fixed;
+            const wy = horiz ? fixed : sCoord + curS;
+            const ww = horiz ? segLen : thickness;
+            const wd = horiz ? thickness : segLen;
+            addBox(wx, wy, za, ww, wd, zb - za, wallCol, {
+              bias,
+              capColor: isTopCap ? capCol : undefined,
+              lw: isSage ? 1.15 : 0.85,
+              hitAction: hit,
+              sketchTicks: opts.sketchTicks && curS === a,
+            });
+            // Double-line wall section poche cap in 綠美圖：）
+            if (isSage && isTopCap && thickness >= 6 && zb >= z1 - 2) {
+              const ins = 2.2;
+              if (horiz && segLen > 8) {
+                pushLine([wx, wy + ins, zb + 0.3], [wx + segLen, wy + ins, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
+                pushLine([wx, wy + thickness - ins, zb + 0.3], [wx + segLen, wy + thickness - ins, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
+              } else if (!horiz && segLen > 8) {
+                pushLine([wx + ins, wy, zb + 0.3], [wx + ins, wy + segLen, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
+                pushLine([wx + thickness - ins, wy, zb + 0.3], [wx + thickness - ins, wy + segLen, zb + 0.3], 'rgba(238,243,236,0.58)', bias - 3, 0.65);
+              }
+            }
+            // Subtle 8cm interior skirting baseboard line
+            if (za < 1 && zb > 30) {
+              const baseCol = isSage ? 'rgba(238,243,236,0.45)' : 'rgba(100,116,139,0.38)';
+              if (horiz) {
+                pushLine([wx, wy + thickness + 0.2, 8], [wx + segLen, wy + thickness + 0.2, 8], baseCol, bias - 2, 0.7);
+                pushLine([wx, wy - 0.2, 8], [wx + segLen, wy - 0.2, 8], baseCol, bias - 2, 0.7);
+              } else {
+                pushLine([wx + thickness + 0.2, wy, 8], [wx + thickness + 0.2, wy + segLen, 8], baseCol, bias - 2, 0.7);
+                pushLine([wx - 0.2, wy, 8], [wx - 0.2, wy + segLen, 8], baseCol, bias - 2, 0.7);
+              }
+            }
+          }
+          // Cast wall shadow onto interior floor when tall
+          if (opts.castShadow && zb - za > 40) {
+            const wx = horiz ? sCoord + a : fixed;
+            const wy = horiz ? fixed : sCoord + a;
+            const ww = horiz ? (b - a) : thickness;
+            const wd = horiz ? thickness : (b - a);
+            addProjectedShadow(wx, wy, za, ww, wd, zb - za, 0.26, clipRect, isSage ? 0.14 : 0.085);
+          }
+        };
+
+        const sorted = openings
+          .map(o => ({ start: Math.max(0, Math.min(totalLen, o.start)), end: Math.max(0, Math.min(totalLen, o.end)), zBottom: Math.max(z0, o.zBottom ?? 0), zTop: Math.min(z1, o.zTop ?? z1), kind: o.kind || 'door' }))
+          .filter(o => o.end > o.start + 1)
+          .sort((a, b) => a.start - b.start);
+
+        let cursor = 0;
+        for (const o of sorted) {
+          if (o.start > cursor) drawWallSpan(cursor, o.start, z0, z1, true);
+          // Sill below window
+          if (o.zBottom > z0 + 1) drawWallSpan(o.start, o.end, z0, o.zBottom, true);
+          // Overhead lintel above door/window/archway
+          if (o.zTop < z1 - 1) drawWallSpan(o.start, o.end, o.zTop, z1, true);
+          // Window glass & mullions
+          if (o.kind === 'window' || o.kind === 'sliding') {
+            const midT = thickness / 2;
+            if (horiz) {
+              const gx = sCoord + o.start, gx2 = sCoord + o.end, gy = fixed + midT;
+              addGlassPane([[gx, gy, o.zBottom], [gx2, gy, o.zBottom], [gx2, gy, o.zTop], [gx, gy, o.zTop]], hit);
+              pushLine([gx + (gx2 - gx) / 2, gy, o.zBottom], [gx + (gx2 - gx) / 2, gy, o.zTop], draftStroke, 20, 1.15);
+            } else {
+              const gy = sCoord + o.start, gy2 = sCoord + o.end, gx = fixed + midT;
+              addGlassPane([[gx, gy, o.zBottom], [gx, gy2, o.zBottom], [gx, gy2, o.zTop], [gx, gy, o.zTop]], hit);
+              pushLine([gx, gy + (gy2 - gy) / 2, o.zBottom], [gx, gy + (gy2 - gy) / 2, o.zTop], draftStroke, 20, 1.15);
+            }
+          }
+          cursor = Math.max(cursor, o.end);
+        }
+        if (cursor < totalLen) drawWallSpan(cursor, totalLen, z0, z1, true);
       }
 
       // Draw room-local items shifted by (ox, oy)
-      function drawSpaceItems(sp, ox, oy, wallFlags, allowGlow) {
+      function drawSpaceItems(sp, ox, oy, wallFlags, allowGlow, roomLabelPrefix, shadowClip) {
         const rw = sp.room.w, rd = sp.room.d, rh = sp.room.h;
         for (const it of sp.items) {
           const z0 = it.z || 0;
           if (it.layer === 'ceiling' && !cam.showCeil) continue;
           if (it.layer !== 'ceiling' && !cam.showFloor && it.type !== 'door' && it.type !== 'slidingDoor') continue;
           const x = ox + it.x, y = oy + it.y;
+          const hitFn = (ev) => openItemPopover(ev, it, roomLabelPrefix ? `[${roomLabelPrefix}] ` : '');
 
           if (it.type === 'door') {
             const dg = getDoorGeom(it, sp.room);
             const hx = ox + dg.hx, hy = oy + dg.hy, lx = ox + dg.leafX, ly = oy + dg.leafY;
-            const doorCol = isSage ? SAGE_BG : archModelColor(it.color);
+            const doorCol = isSage ? '#8ba583' : archModelColor(it.color);
             const thickness = 4.2;
             const dx = lx - hx, dy = ly - hy, len = Math.hypot(dx, dy) || 1;
             const nx = -dy / len * thickness, ny = dx / len * thickness;
-            // Door frame outline
-            pushLine([hx, hy, 0], [hx, hy, it.h + 4], draftStroke, -4, isSage ? 1.3 : 1.5);
-            pushLine([hx, hy, it.h + 4], [ox + dg.cx, oy + dg.cy, it.h + 4], draftStroke, -4, isSage ? 1.3 : 1.5);
-            // Solid door leaf
-            pushPoly([[hx,hy,0],[lx,ly,0],[lx,ly,it.h],[hx,hy,it.h]], shade(doorCol, 1.06), draftStroke, 1, 0);
-            pushPoly([[hx+nx,hy+ny,0],[lx+nx,ly+ny,0],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], shade(doorCol, 0.90), draftStroke, 1, 0);
-            pushPoly([[hx,hy,it.h],[lx,ly,it.h],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], shade(doorCol, 1.12), draftStroke, 1, 0);
-            // L-lever handle
+            pushLine([hx, hy, 0], [hx, hy, it.h + 3], draftStroke, -4, isSage ? 1.25 : 1.4);
+            pushLine([hx, hy, it.h + 3], [ox + dg.cx, oy + dg.cy, it.h + 3], draftStroke, -4, isSage ? 1.25 : 1.4);
+            const dNrm = [-dy / len, dx / len, 0];
+            pushPoly([[hx,hy,0],[lx,ly,0],[lx,ly,it.h],[hx,hy,it.h]], litColor(doorCol, dNrm), draftStroke, 1, 0, draftLw, null, hitFn);
+            pushPoly([[hx+nx,hy+ny,0],[lx+nx,ly+ny,0],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], litColor(doorCol, [-dNrm[0],-dNrm[1],0]), draftStroke, 1, 0, draftLw, null, hitFn);
+            pushPoly([[hx,hy,it.h],[lx,ly,it.h],[lx+nx,ly+ny,it.h],[hx+nx,hy+ny,it.h]], litColor(doorCol, [0,0,1]), draftStroke, 1, 0, draftLw, null, hitFn);
             const handX = hx + dx * 0.84, handY = hy + dy * 0.84;
             pushLine([handX, handY, 96], [handX + nx * 1.4, handY + ny * 1.4, 96], isSage ? SAGE_LINE : '#334155', -2, 1.4);
             pushLine([handX + nx * 1.4, handY + ny * 1.4, 96], [handX + nx * 1.4 - dx * 0.14, handY + ny * 1.4 - dy * 0.14, 96], isSage ? SAGE_LINE : '#334155', -2, 1.4);
@@ -3916,32 +4415,73 @@
             const horiz = it.w >= it.d;
             const hostVis = horiz ? (it.y < rd / 2 ? wallFlags.N : wallFlags.S) : (it.x > rw / 2 ? wallFlags.E : wallFlags.W);
             if (!hostVis) {
-              addBox(x, y, 0, it.w, it.d, 4, '#64748b', { alpha: 0.7 });
+              addBox(x, y, 0, it.w, it.d, 4, '#64748b', { alpha: 0.72, hitAction: hitFn });
             } else if (!horiz) {
               const gx = it.x > rw / 2 ? ox + rw - 2 : ox + 2;
-              pushPoly([[gx,y,0],[gx,y+it.d,0],[gx,y+it.d,it.h],[gx,y,it.h]], '#bfdbfe', isSage ? SAGE_LINE : '#475569', 0.34, 40);
-              pushLine([gx, y + it.d/2, 0], [gx, y + it.d/2, it.h], isSage ? SAGE_LINE : '#475569', 36, 1.2);
-              addBox(x - (it.x > rw/2 ? 5 : 0), Math.max(oy, y - 16), 0, 10, 18, Math.min(rh - 5, 226), '#d6cec5');
-              addBox(x - (it.x > rw/2 ? 5 : 0), Math.min(oy + rd - 18, y + it.d - 2), 0, 10, 18, Math.min(rh - 5, 226), '#d6cec5');
+              addGlassPane([[gx,y,0],[gx,y+it.d,0],[gx,y+it.d,it.h],[gx,y,it.h]], hitFn);
+              pushLine([gx, y + it.d/2, 0], [gx, y + it.d/2, it.h], isSage ? SAGE_LINE : '#475569', 26, 1.2);
             } else {
               const gy = it.y < rd / 2 ? oy + 2 : oy + rd - 2;
-              pushPoly([[x,gy,0],[x+it.w,gy,0],[x+it.w,gy,it.h],[x,gy,it.h]], '#bfdbfe', isSage ? SAGE_LINE : '#475569', 0.34, 40);
+              addGlassPane([[x,gy,0],[x+it.w,gy,0],[x+it.w,gy,it.h],[x,gy,it.h]], hitFn);
             }
             continue;
           }
           if (it.type === 'outlet' || it.type === 'switch') {
             const ws = nearestWall(it, rw, rd);
             if ((ws === 'north' && !wallFlags.N) || (ws === 'south' && !wallFlags.S) || (ws === 'east' && !wallFlags.E) || (ws === 'west' && !wallFlags.W)) continue;
-            const oc = it.type === 'switch' ? '#d98a5f' : '#c96f6a';
-            if (ws === 'north') pushPoly([[x,oy+1.2,z0],[x+it.w,oy+1.2,z0],[x+it.w,oy+1.2,z0+it.h],[x,oy+1.2,z0+it.h]], oc, draftStroke, 1, 20);
-            else if (ws === 'south') pushPoly([[x,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0+it.h],[x,oy+rd-1.2,z0+it.h]], oc, draftStroke, 1, 20);
-            else if (ws === 'east') pushPoly([[ox+rw-1.2,y,z0],[ox+rw-1.2,y+it.d,z0],[ox+rw-1.2,y+it.d,z0+it.h],[ox+rw-1.2,y,z0+it.h]], oc, draftStroke, 1, 20);
-            else pushPoly([[ox+1.2,y,z0],[ox+1.2,y+it.d,z0],[ox+1.2,y+it.d,z0+it.h],[ox+1.2,y,z0+it.h]], oc, draftStroke, 1, 20);
+            const oc = isSage ? '#a8be9f' : (it.type === 'switch' ? '#d98a5f' : '#c96f6a');
+            if (ws === 'north') pushPoly([[x,oy+1.2,z0],[x+it.w,oy+1.2,z0],[x+it.w,oy+1.2,z0+it.h],[x,oy+1.2,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
+            else if (ws === 'south') pushPoly([[x,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0],[x+it.w,oy+rd-1.2,z0+it.h],[x,oy+rd-1.2,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
+            else if (ws === 'east') pushPoly([[ox+rw-1.2,y,z0],[ox+rw-1.2,y+it.d,z0],[ox+rw-1.2,y+it.d,z0+it.h],[ox+rw-1.2,y,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
+            else pushPoly([[ox+1.2,y,z0],[ox+1.2,y+it.d,z0],[ox+1.2,y+it.d,z0+it.h],[ox+1.2,y,z0+it.h]], oc, draftStroke, 1, 20, 0.9, null, hitFn);
             continue;
           }
           if (it.type === 'rug') {
-            const rc = isSage ? SAGE_BG : archModelColor(it.color);
-            pushPoly([[x,y,z0+1.2],[x+it.w,y,z0+1.2],[x+it.w,y+it.d,z0+1.2],[x,y+it.d,z0+1.2]], rc, isSage ? SAGE_LINE : '#64748b', 0.85, 360);
+            const rc = isSage ? '#7c9474' : archModelColor(it.color);
+            pushPoly([[x,y,z0+1.1],[x+it.w,y,z0+1.1],[x+it.w,y+it.d,z0+1.1],[x,y+it.d,z0+1.1]], rc, isSage ? SAGE_LINE : '#64748b', isSage ? 0.95 : 0.85, 920, draftLw * 0.85, [0,0,1], hitFn);
+            continue;
+          }
+          if (it.type === 'circleRug') {
+            const rcx = x + it.w / 2, rcy = y + it.d / 2, rr = Math.min(it.w, it.d) / 2;
+            const pts = [];
+            for (let i = 0; i < 16; i++) {
+              const a = (Math.PI * 2 * i) / 16;
+              pts.push([rcx + Math.cos(a) * rr, rcy + Math.sin(a) * rr, z0 + 1.1]);
+            }
+            pushPoly(pts, isSage ? '#7c9474' : archModelColor(it.color), isSage ? SAGE_LINE : '#64748b', isSage ? 0.95 : 0.86, 920, draftLw * 0.85, [0,0,1], hitFn);
+            continue;
+          }
+          if (it.type === 'circle') {
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+            const rcx = x + it.w / 2, rcy = y + it.d / 2, rr = Math.min(it.w, it.d) / 2;
+            addCylinder(rcx, rcy, z0, Math.max(4, rr * 0.14), Math.max(10, it.h - 4), 8, '#525b66', hitFn);
+            addCylinder(rcx, rcy, z0 + Math.max(10, it.h - 4), rr, 4, 14, it.color, hitFn);
+            continue;
+          }
+          if (it.type === 'roundSofa') {
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+            const rcx = x + it.w / 2, rcy = y + it.d / 2, rr = Math.min(it.w, it.d) / 2;
+            // Base seat drum
+            addCylinder(rcx, rcy, z0, rr * 0.92, it.h * 0.50, 12, it.color, hitFn);
+            // 210° curved backrest ring (wraps south/backside facing north TV)
+            for (let i = 0; i < 8; i++) {
+              const ang = (-0.10 + (1.20 * i) / 8) * Math.PI;
+              const bx = rcx + Math.cos(ang) * rr * 0.72;
+              const by = rcy + Math.sin(ang) * rr * 0.72;
+              addBox(bx - 12, by - 12, z0 + it.h * 0.42, 24, 24, it.h * 0.58, shade(it.color, 0.88), { hitAction: hitFn });
+            }
+            continue;
+          }
+          if (it.type === 'standTv') {
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+            const tcx = x + it.w / 2, tcy = y + it.d / 2;
+            const scrW = Math.min(96, it.w), scrH = Math.min(58, it.h * 0.48), scrZ = z0 + Math.max(42, it.h - scrH);
+            // Tripod easel legs
+            pushLine([tcx, tcy, scrZ + 12], [x + 12, y + 4, z0], draftStroke, -2, 2.1);
+            pushLine([tcx, tcy, scrZ + 12], [x + it.w - 12, y + 4, z0], draftStroke, -2, 2.1);
+            pushLine([tcx, tcy, scrZ + 12], [tcx, y + it.d - 2, z0], draftStroke, -2, 2.1);
+            // Slim 42" screen body
+            addBox(tcx - scrW / 2, tcy - 3, scrZ, scrW, 6, scrH, '#252f3d', { hitAction: hitFn, sketchTicks: true });
             continue;
           }
           if (it.type === 'downlight' || it.type === 'flush') {
@@ -3952,125 +4492,128 @@
               rg.addColorStop(1, 'rgba(253, 224, 150, 0)');
               faces.push({ custom: () => { ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(gc.x, gc.y, isWhole ? 28 : 54, 0, Math.PI * 2); ctx.fill(); }, depth: gc.depth + 20 });
             }
-            addBox(x, y, z0, it.w, it.d, Math.max(3, it.h), it.color, { stroke: isSage ? SAGE_LINE : '#b48a4e', alpha: 0.90, bias: -8 });
+            addBox(x, y, z0, it.w, it.d, Math.max(3, it.h), it.color, { stroke: isSage ? SAGE_LINE : '#b48a4e', alpha: 0.90, bias: -8, hitAction: hitFn });
             continue;
           }
           if (it.type === 'ac') {
-            addBox(x, y, z0, it.w, it.d, it.h, '#f1f5f9', { stroke: isSage ? SAGE_LINE : '#64748b', bias: -6 });
+            addBox(x, y, z0, it.w, it.d, it.h, '#f1f5f9', { stroke: isSage ? SAGE_LINE : '#64748b', bias: -6, hitAction: hitFn, sketchTicks: true });
             continue;
           }
           if (it.type === 'beam') {
-            addBox(x, y, z0, it.w, it.d, it.h, '#cbd5e1', { alpha: 0.72 });
+            addBox(x, y, z0, it.w, it.d, it.h, '#cbd5e1', { alpha: 0.72, hitAction: hitFn });
             continue;
           }
           if (it.type === 'fan') {
-            addBox(x + it.w/2 - 6, y + it.d/2 - 6, z0, 12, 12, it.h, '#7ca5bf');
-            addBox(x, y + it.d/2 - 5, z0 + 6, it.w, 10, 3, it.color);
-            addBox(x + it.w/2 - 5, y, z0 + 6, 10, it.d, 3, it.color);
+            addBox(x + it.w/2 - 6, y + it.d/2 - 6, z0, 12, 12, it.h, '#7ca5bf', { hitAction: hitFn });
+            addBox(x, y + it.d/2 - 5, z0 + 6, it.w, 10, 3, it.color, { hitAction: hitFn });
+            addBox(x + it.w/2 - 5, y, z0 + 6, 10, it.d, 3, it.color, { hitAction: hitFn });
             continue;
           }
           if (it.type === 'floorLamp') {
-            addShadow(x, y, it.w, it.d, 0.06);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.12 : 0.08);
             const lcx = x + it.w / 2, lcy = y + it.d / 2;
-            addBox(lcx - 11, lcy - 11, z0, 22, 22, 3, '#475569');
-            addBox(lcx - 2, lcy - 2, z0 + 3, 4, 4, Math.max(40, it.h - 21), '#64748b');
-            addBox(lcx - 12, lcy - 12, z0 + Math.max(43, it.h - 18), 24, 24, 18, '#f0d89e');
+            addCylinder(lcx, lcy, z0, 11, 3, 10, '#475569', hitFn);
+            addBox(lcx - 2, lcy - 2, z0 + 3, 4, 4, Math.max(40, it.h - 21), '#64748b', { hitAction: hitFn });
+            addCylinder(lcx, lcy, z0 + Math.max(43, it.h - 18), 12, 18, 10, '#f0d89e', hitFn);
             continue;
           }
           if (it.type === 'sofa') {
-            addShadow(x, y, it.w, it.d);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
             const sh = it.h * 0.46, ah = it.h * 0.68;
             if (it.w >= it.d) {
               const bk = Math.min(16, it.d * 0.25), arm = Math.min(14, it.w * 0.14);
-              addBox(x, y, z0, it.w, bk, it.h, it.color);
-              addBox(x, y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.94));
-              addBox(x + it.w - arm, y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.94));
-              addBox(x + arm, y + bk, z0, it.w - arm * 2, it.d - bk, sh, it.color);
+              addBox(x, y, z0, it.w, bk, it.h, it.color, { hitAction: hitFn, sketchTicks: true });
+              addBox(x, y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.94), { hitAction: hitFn });
+              addBox(x + it.w - arm, y + bk, z0, arm, it.d - bk, ah, shade(it.color, 0.94), { hitAction: hitFn });
+              addBox(x + arm, y + bk, z0, it.w - arm * 2, it.d - bk, sh, it.color, { hitAction: hitFn });
             } else {
               const bk = Math.min(16, it.w * 0.25), arm = Math.min(14, it.d * 0.14);
-              addBox(x + it.w - bk, y, z0, bk, it.d, it.h, it.color);
-              addBox(x, y, z0, it.w - bk, arm, ah, shade(it.color, 0.94));
-              addBox(x, y + it.d - arm, z0, it.w - bk, arm, ah, shade(it.color, 0.94));
-              addBox(x, y + arm, z0, it.w - bk, it.d - arm * 2, sh, it.color);
+              addBox(x + it.w - bk, y, z0, bk, it.d, it.h, it.color, { hitAction: hitFn, sketchTicks: true });
+              addBox(x, y, z0, it.w - bk, arm, ah, shade(it.color, 0.94), { hitAction: hitFn });
+              addBox(x, y + it.d - arm, z0, it.w - bk, arm, ah, shade(it.color, 0.94), { hitAction: hitFn });
+              addBox(x, y + arm, z0, it.w - bk, it.d - arm * 2, sh, it.color, { hitAction: hitFn });
             }
             continue;
           }
           if (it.type === 'tvStand') {
-            addShadow(x, y, it.w, it.d);
-            addBox(x, y, z0, it.w, it.d, it.h, it.color);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+            addBox(x, y, z0, it.w, it.d, it.h, it.color, { hitAction: hitFn, sketchTicks: true });
             if (it.w >= it.d) {
               const tw = Math.min(125, it.w * 0.72);
-              addBox(x + (it.w - tw)/2, y + it.d*0.58, z0 + it.h + 8, tw, 5, 58, '#2d3748');
-              addBox(x + (it.w - tw)/2 + tw*0.18, y + it.d/2 - 2, z0 + it.h, 6, 6, 8, '#475569');
-              addBox(x + (it.w - tw)/2 + tw*0.76, y + it.d/2 - 2, z0 + it.h, 6, 6, 8, '#475569');
+              addBox(x + (it.w - tw)/2, y + it.d*0.58, z0 + it.h + 8, tw, 5, 58, '#2d3748', { hitAction: hitFn });
+              addBox(x + (it.w - tw)/2 + tw*0.18, y + it.d/2 - 2, z0 + it.h, 6, 6, 8, '#475569', { hitAction: hitFn });
+              addBox(x + (it.w - tw)/2 + tw*0.76, y + it.d/2 - 2, z0 + it.h, 6, 6, 8, '#475569', { hitAction: hitFn });
             } else {
               const td = Math.min(125, it.d * 0.72);
-              addBox(x + it.w*0.58, y + (it.d - td)/2, z0 + it.h + 8, 5, td, 58, '#2d3748');
+              addBox(x + it.w*0.58, y + (it.d - td)/2, z0 + it.h + 8, 5, td, 58, '#2d3748', { hitAction: hitFn });
             }
             continue;
           }
           if (it.type === 'table') {
-            addShadow(x, y, it.w, it.d, 0.06);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.14 : 0.09);
             const lh = Math.max(12, it.h - 5);
             const lg = Math.min(5, Math.min(it.w, it.d) * 0.12);
-            addBox(x + 2, y + 2, z0, lg, lg, lh, '#525b66');
-            addBox(x + it.w - lg - 2, y + 2, z0, lg, lg, lh, '#525b66');
-            addBox(x + 2, y + it.d - lg - 2, z0, lg, lg, lh, '#525b66');
-            addBox(x + it.w - lg - 2, y + it.d - lg - 2, z0, lg, lg, lh, '#525b66');
-            addBox(x, y, z0 + lh, it.w, it.d, 5, it.color);
+            addBox(x + 2, y + 2, z0, lg, lg, lh, '#525b66', { hitAction: hitFn });
+            addBox(x + it.w - lg - 2, y + 2, z0, lg, lg, lh, '#525b66', { hitAction: hitFn });
+            addBox(x + 2, y + it.d - lg - 2, z0, lg, lg, lh, '#525b66', { hitAction: hitFn });
+            addBox(x + it.w - lg - 2, y + it.d - lg - 2, z0, lg, lg, lh, '#525b66', { hitAction: hitFn });
+            addBox(x, y, z0 + lh, it.w, it.d, 5, it.color, { hitAction: hitFn, sketchTicks: true });
             continue;
           }
           if (it.type === 'bed') {
-            addShadow(x, y, it.w, it.d, 0.09);
-            addBox(x, y, z0, it.w, it.d, it.h * 0.54, '#dce1e7');
-            addBox(x + 2, y + 2, z0 + it.h * 0.54, it.w - 4, it.d - 4, it.h * 0.46, it.color);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+            addBox(x, y, z0, it.w, it.d, it.h * 0.54, '#dce1e7', { hitAction: hitFn });
+            addBox(x + 2, y + 2, z0 + it.h * 0.54, it.w - 4, it.d - 4, it.h * 0.46, it.color, { hitAction: hitFn, sketchTicks: true });
             if (it.d >= it.w) {
-              addBox(x, y, z0, it.w, 8, Math.max(85, it.h + 40), '#cbd5e1');
-              addBox(x + 12, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc');
-              addBox(x + it.w/2 + 6, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc');
+              addBox(x, y, z0, it.w, 8, Math.max(76, it.h + 36), '#cbd5e1', { hitAction: hitFn });
+              if (it.w > 115) {
+                addBox(x + 12, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc', { hitAction: hitFn });
+                addBox(x + it.w/2 + 6, y + 12, z0 + it.h, Math.max(8, it.w/2 - 18), 28, 12, '#f8fafc', { hitAction: hitFn });
+              } else {
+                addBox(x + 16, y + 12, z0 + it.h, Math.max(12, it.w - 32), 28, 12, '#f8fafc', { hitAction: hitFn });
+              }
               pushLine([x + 3, y + it.d * 0.46, z0 + it.h + 0.5], [x + it.w - 3, y + it.d * 0.46, z0 + it.h + 0.5], draftStroke, -2, 0.9);
             } else {
-              addBox(x, y, z0, 8, it.d, Math.max(85, it.h + 40), '#cbd5e1');
-              addBox(x + 12, y + 12, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc');
-              addBox(x + 12, y + it.d/2 + 6, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc');
+              addBox(x, y, z0, 8, it.d, Math.max(76, it.h + 36), '#cbd5e1', { hitAction: hitFn });
+              addBox(x + 12, y + 12, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc', { hitAction: hitFn });
+              addBox(x + 12, y + it.d/2 + 6, z0 + it.h, 28, Math.max(8, it.d/2 - 18), 12, '#f8fafc', { hitAction: hitFn });
               pushLine([x + it.w * 0.46, y + 3, z0 + it.h + 0.5], [x + it.w * 0.46, y + it.d - 3, z0 + it.h + 0.5], draftStroke, -2, 0.9);
             }
             continue;
           }
           if (it.type === 'desk') {
-            addShadow(x, y, it.w, it.d, 0.065);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.14 : 0.09);
             const lh = Math.max(20, it.h - 5);
-            addBox(x + 2, y + 2, z0, 5.5, 5.5, lh, '#475569');
-            addBox(x + it.w - 7.5, y + 2, z0, 5.5, 5.5, lh, '#475569');
-            addBox(x + 2, y + it.d - 7.5, z0, 5.5, 5.5, lh, '#475569');
-            addBox(x + it.w - 7.5, y + it.d - 7.5, z0, 5.5, 5.5, lh, '#475569');
-            addBox(x, y, z0 + lh, it.w, it.d, 5, it.color);
+            addBox(x + 2, y + 2, z0, 5.5, 5.5, lh, '#475569', { hitAction: hitFn });
+            addBox(x + it.w - 7.5, y + 2, z0, 5.5, 5.5, lh, '#475569', { hitAction: hitFn });
+            addBox(x + 2, y + it.d - 7.5, z0, 5.5, 5.5, lh, '#475569', { hitAction: hitFn });
+            addBox(x + it.w - 7.5, y + it.d - 7.5, z0, 5.5, 5.5, lh, '#475569', { hitAction: hitFn });
+            addBox(x, y, z0 + lh, it.w, it.d, 5, it.color, { hitAction: hitFn, sketchTicks: true });
             if (it.w >= 90) {
-              addBox(x + it.w * 0.25, y + 10, z0 + it.h + 8, Math.min(72, it.w * 0.48), 4, 34, '#2d3748');
-              addBox(x + it.w * 0.47, y + 8, z0 + it.h, 12, 10, 8, '#475569');
+              addBox(x + it.w * 0.25, y + 10, z0 + it.h + 8, Math.min(72, it.w * 0.48), 4, 34, '#2d3748', { hitAction: hitFn });
+              addBox(x + it.w * 0.47, y + 8, z0 + it.h, 12, 10, 8, '#475569', { hitAction: hitFn });
             }
             continue;
           }
           if (it.type === 'rack') {
-            addShadow(x, y, it.w, it.d, 0.07);
-            [0, 50, 105, 165, it.h - 4].forEach(sz => { if (sz < it.h) addBox(x, y, z0 + sz, it.w, it.d, 4, it.color); });
-            addBox(x, y, z0, 3, 3, it.h, '#475569');
-            addBox(x + it.w - 3, y, z0, 3, 3, it.h, '#475569');
-            addBox(x, y + it.d - 3, z0, 3, 3, it.h, '#475569');
-            addBox(x + it.w - 3, y + it.d - 3, z0, 3, 3, it.h, '#475569');
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.13 : 0.09);
+            [0, 50, 105, Math.min(165, it.h - 8), it.h - 4].forEach(sz => { if (sz >= 0 && sz < it.h) addBox(x, y, z0 + sz, it.w, it.d, 4, it.color, { hitAction: hitFn }); });
+            addBox(x, y, z0, 3, 3, it.h, '#475569', { hitAction: hitFn });
+            addBox(x + it.w - 3, y, z0, 3, 3, it.h, '#475569', { hitAction: hitFn });
+            addBox(x, y + it.d - 3, z0, 3, 3, it.h, '#475569', { hitAction: hitFn });
+            addBox(x + it.w - 3, y + it.d - 3, z0, 3, 3, it.h, '#475569', { hitAction: hitFn });
             continue;
           }
           if (it.type === 'chair') {
-            addShadow(x, y, it.w, it.d, 0.055);
-            addBox(x + 8, y + 8, z0, Math.max(8, it.w - 16), Math.max(8, it.d - 16), it.h * 0.42, '#475569');
-            addBox(x + 6, y + 6, z0 + it.h * 0.42, Math.max(8, it.w - 12), Math.max(8, it.d - 12), 8, it.color);
-            if (it.h >= 65) addBox(x + 8, y + it.d - 12, z0 + it.h * 0.5, Math.max(8, it.w - 16), 8, it.h * 0.48, it.color);
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip, isSage ? 0.12 : 0.08);
+            addBox(x + 8, y + 8, z0, Math.max(8, it.w - 16), Math.max(8, it.d - 16), it.h * 0.42, '#475569', { hitAction: hitFn });
+            addBox(x + 6, y + 6, z0 + it.h * 0.42, Math.max(8, it.w - 12), Math.max(8, it.d - 12), 8, it.color, { hitAction: hitFn });
+            if (it.h >= 65) addBox(x + 8, y + it.d - 12, z0 + it.h * 0.5, Math.max(8, it.w - 16), 8, it.h * 0.48, it.color, { hitAction: hitFn });
             continue;
           }
           if (it.type === 'wardrobe') {
-            addShadow(x, y, it.w, it.d, 0.09);
-            addBox(x, y, z0, it.w, it.d, it.h, it.color);
-            // 3-door technical vertical dividers
+            addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+            addBox(x, y, z0, it.w, it.d, it.h, it.color, { hitAction: hitFn, sketchTicks: true });
             if (it.w >= it.d) {
               pushLine([x + it.w / 3, y + 0.5, z0 + 3], [x + it.w / 3, y + 0.5, z0 + it.h - 3], draftStroke, -2, 0.9);
               pushLine([x + it.w * 2 / 3, y + 0.5, z0 + 3], [x + it.w * 2 / 3, y + 0.5, z0 + it.h - 3], draftStroke, -2, 0.9);
@@ -4082,12 +4625,12 @@
             }
             continue;
           }
-          addShadow(x, y, it.w, it.d, 0.06);
-          addBox(x, y, z0, it.w, it.d, it.h, it.color);
+          addProjectedShadow(x, y, z0, it.w, it.d, it.h, 0.28, shadowClip);
+          addBox(x, y, z0, it.w, it.d, it.h, it.color, { hitAction: hitFn, sketchTicks: true });
         }
       }
 
-      const wt = 12; // 12cm architectural wall thickness
+      const wt = 12;
       const callouts = [];
 
       if (!isWhole) {
@@ -4098,15 +4641,16 @@
         const showS = !cam.cutaway || camPosY <= cy0 + 20;
         const showE = !cam.cutaway || camPosX <= cx0 + 20;
         const showW = !cam.cutaway || camPosX >= cx0 - 20;
+        const roomClip = { minX: 0, minY: 0, maxX: rw, maxY: rd };
+        const roomHit = (ev) => openRoomDimsPopover(ev, scope);
 
-        // Soft exterior ground cast shadow beneath slab (blueprint style)
-        if (!isSage) {
-          pushPoly([[-wt+24, -wt+26, -12], [rw+wt+34, -wt+26, -12], [rw+wt+34, rd+wt+34, -12], [-wt+24, rd+wt+34, -12]], 'rgba(71, 85, 105, 0.14)', 'transparent', 1, 1450);
-        }
+        // Live exterior ground cast shadow beneath two-layer 16cm structural slab!
+        addProjectedShadow(-wt, -wt, -16, rw + wt * 2, rd + wt * 2, rh * 0.48 + 16, -16.2, null, isSage ? 0.16 : 0.14);
 
-        // Architectural Floor Slab with thickness
-        addBox(-wt, -wt, -12, rw + wt * 2, rd + wt * 2, 12, isSage ? SAGE_BG : '#d6d2c9', { bias: 1350 });
-        pushPoly([[0,0,0.1],[rw,0,0.1],[rw,rd,0.1],[0,rd,0.1]], isSage ? SAGE_BG : (isLiving ? '#efe5d6' : '#f1e7d8'), draftStroke, 1, 1290, draftLw, [0,0,1]);
+        // Two-layer architectural structural slab (sub-base + concrete/wood rim)
+        addBox(-wt, -wt, -16, rw + wt * 2, rd + wt * 2, 10, isSage ? '#6a8262' : '#c7c3b8', { bias: 1390, hitAction: roomHit });
+        addBox(-wt, -wt, -6, rw + wt * 2, rd + wt * 2, 6, isSage ? '#7d9575' : '#dcd7ce', { bias: 1340, hitAction: roomHit });
+        pushPoly([[0,0,0.1],[rw,0,0.1],[rw,rd,0.1],[0,rd,0.1]], isSage ? SAGE_BG : (isLiving ? '#efe5d6' : '#f1e7d8'), draftStroke, 1, 1290, draftLw, [0,0,1], roomHit);
 
         // Floor tile grid lines
         if (cam.grid3d && tileW >= 10 && tileD >= 10) {
@@ -4119,137 +4663,197 @@
           }
         }
 
-        // 12cm Thick Walls (full height when shown, low 12cm architectural plinth when cut away)
-        const wallCap = '#e4e8ee';
-        if (showN) {
-          addBox(-wt, -wt, 0, rw + wt * 2, wt, rh, wallCap, { bias: 700 });
-          if (!isLiving && !isSage) {
-            for (let x = 28; x < rw - 16; x += 42) {
-              for (let z = 36; z < rh - 22; z += 52) {
-                pushPoly([[x, 0.6, z + 15], [x + 9, 0.6, z], [x, 0.6, z - 15], [x - 9, 0.6, z]], 'rgba(120,130,145,0.16)', 'transparent', 1, 690);
-              }
+        // Walls (segmented with baseboard, poche top cap & dynamic cast shadows)
+        const wallCap = '#e4e8ec';
+        addSegmentedWall(-wt, -wt, rw + wt, -wt, wt, 0, showN ? rh : 26, [], wallCap, { bias: 700, castShadow: showN, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
+        if (showN && !isLiving && !isSage) {
+          for (let x = 28; x < rw - 16; x += 42) {
+            for (let z = 36; z < rh - 22; z += 52) {
+              pushPoly([[x, 0.6, z + 15], [x + 9, 0.6, z], [x, 0.6, z - 15], [x - 9, 0.6, z]], 'rgba(120,130,145,0.14)', 'transparent', 1, 690);
             }
           }
-        } else {
-          addBox(-wt, -wt, 0, rw + wt * 2, wt, 12, '#cfd5de', { bias: 700 });
         }
-        if (showS) addBox(-wt, rd, 0, rw + wt * 2, wt, rh, wallCap, { bias: 700 });
-        else addBox(-wt, rd, 0, rw + wt * 2, wt, 12, '#cfd5de', { bias: 700 });
+        addSegmentedWall(-wt, rd, rw + wt, rd, wt, 0, showS ? rh : 26, [], wallCap, { bias: 700, castShadow: showS, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
+        addSegmentedWall(-wt, 0, -wt, rd, wt, 0, showW ? rh : 26, [], wallCap, { bias: 700, castShadow: showW, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
+        addSegmentedWall(rw, 0, rw, rd, wt, 0, showE ? rh : 26, [], wallCap, { bias: 700, castShadow: showE, shadowClip: roomClip, hitAction: roomHit, sketchTicks: true });
 
-        if (showW) {
-          if (isLiving) addBox(-wt, 0, 0, wt, Math.min(119, rd), rh, wallCap, { bias: 700 });
-          else addBox(-wt, 0, 0, wt, rd, rh, wallCap, { bias: 700 });
-        } else {
-          addBox(-wt, 0, 0, wt, rd, 12, '#cfd5de', { bias: 700 });
-        }
-        if (showE) addBox(rw, 0, 0, wt, rd, rh, wallCap, { bias: 700 });
-        else addBox(rw, 0, 0, wt, rd, 12, '#cfd5de', { bias: 700 });
+        drawSpaceItems(sp, 0, 0, { N: showN, S: showS, E: showE, W: showW }, true, '', roomClip);
 
-        drawSpaceItems(sp, 0, 0, { N: showN, S: showS, E: showE, W: showW }, true);
-
-        // Callout leader annotations (double-clickable!)
         callouts.push({
-          anchor: [rw * 0.5, 0, showN ? rh * 0.72 : 12],
+          anchor: [rw * 0.5, 0, showN ? rh * 0.72 : 18],
           offset: [-80, -34],
           text: isLiving ? `北牆 ${rw}cm（高白櫃 / 沙發）` : `北牆 ${rw}cm（菱格紋壁紙）`,
-          action: (ev) => openRoomDimsPopover(ev, scope),
+          action: roomHit,
         });
         callouts.push({
-          anchor: [rw * 0.5, rd, showS ? rh * 0.45 : 8],
+          anchor: [rw * 0.5, rd, showS ? rh * 0.45 : 14],
           offset: [86, 26],
           text: isLiving ? `南牆（玄關大門側 · ${state.apt?.livSouthW ?? 404}cm）` : `南牆（走廊 ${state.apt?.corrW ?? 85}cm / 房門）`,
-          action: (ev) => openRoomDimsPopover(ev, scope),
+          action: roomHit,
         });
         callouts.push({
-          anchor: [0, rd * 0.5, showW ? rh * 0.52 : 10],
+          anchor: [0, rd * 0.5, showW ? rh * 0.52 : 14],
           offset: [-92, 12],
           text: `西牆深 ${rd}cm · 層高 ${rh}cm`,
-          action: (ev) => openRoomDimsPopover(ev, scope),
+          action: roomHit,
         });
       } else {
-        // ============ WHOLE APARTMENT 3D MODE ============
+        // ============ WHOLE APARTMENT 3D MODE (COMPLETE WALLS & UNIFIED H) ============
         const L = aptL;
-        const rh = Math.max(L.subRoom.h, L.livRoom.h);
-        const lowH = cam.cutaway ? 105 : rh;
-        const wallCap = '#e4e8ee';
-        const tintFloor = (x, y, w, d, col, bias = 1280) => {
-          pushPoly([[x,y,0.1],[x+w,y,0.1],[x+w,y+d,0.1],[x,y+d,0.1]], isSage ? SAGE_BG : col, draftStroke, 1, bias, draftLw, [0,0,1]);
+        const rh = Math.max(180, Number(L.a.wallH) || Number(L.subRoom.h) || 250);
+        const lowPlinth = 30;
+        const wallCap = '#e4e8ec';
+        const showN = !cam.cutaway || camPosY >= cy0 - 20;
+        const showS = !cam.cutaway || camPosY <= cy0 + 20;
+        const showE = !cam.cutaway || camPosX <= cx0 + 20;
+        const showW = !cam.cutaway || camPosX >= cx0 - 20;
+
+        const aptClip = { minX: -L.bathW, minY: 0, maxX: L.livEndX + L.balconyW, maxY: L.corrBottomY };
+        const subHit = (ev) => openRoomDimsPopover(ev, 'sublet');
+        const livHit = (ev) => openRoomDimsPopover(ev, 'living');
+        const mateHit = (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整室友房寬度與牆高 (cm)', fields: [{ key: 'mateW', label: '室友房寬', value: L.a.mateW, min: 180, max: 700, step: 1 }, { key: 'wallH', label: '全戶牆高', value: rh, min: 180, max: 500, step: 1 }], onApply: v => { if (v.mateW !== undefined) L.a.mateW = v.mateW; if (v.wallH !== undefined) setUnifiedWallHeight(v.wallH); } });
+        const corrHit = (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整走廊淨寬 (cm)', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200, step: 1 }], onApply: v => Object.assign(L.a, v) });
+        const bathHit = (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整衛浴寬深 (cm)', fields: [{ key: 'bathW', label: '衛浴寬', value: L.a.bathW, min: 120, max: 400, step: 1 }, { key: 'bathD', label: '衛浴深', value: L.a.bathD, min: 100, max: L.corrBottomY - 100, step: 1 }], onApply: v => Object.assign(L.a, v) });
+        const balcHit = (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整陽台深度 (cm)', fields: [{ key: 'balconyW', label: '陽台深', value: L.a.balconyW, min: 60, max: 300, step: 1 }], onApply: v => Object.assign(L.a, v) });
+
+        // Live ground cast shadow under entire apartment 16cm structural slab
+        addProjectedShadow(-L.bathW - wt, -wt, -16, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, rh * 0.42 + 16, -16.2, null, isSage ? 0.16 : 0.14);
+
+        // Two-layer structural slab
+        addBox(-L.bathW - wt, -wt, -16, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 10, isSage ? '#6a8262' : '#c7c3b8', { bias: 1410 });
+        addBox(-L.bathW - wt, -wt, -6, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 6, isSage ? '#7d9575' : '#dcd7ce', { bias: 1360 });
+
+        const tintFloor = (x, y, w, d, col, hitFn = null, bias = 1280) => {
+          pushPoly([[x,y,0.1],[x+w,y,0.1],[x+w,y+d,0.1],[x,y+d,0.1]], isSage ? SAGE_BG : col, draftStroke, 1, bias, draftLw, [0,0,1], hitFn);
         };
+        tintFloor(-L.bathW, 0, L.bathW, L.bathD, '#e3e8ec', bathHit);
+        tintFloor(-L.bathW, L.bathD, L.bathW, L.corrBottomY - L.bathD, '#e7eee7', bathHit);
+        tintFloor(0, 0, L.subW, L.subD, '#f1e7d8', subHit);
+        tintFloor(L.subW, 0, L.mateW, L.subD, '#f0e9df', mateHit);
+        tintFloor(0, L.subD, L.livX + L.alcW, L.corrW, '#ebe5dc', corrHit);
+        tintFloor(L.livX, 0, L.livTotalW, L.livD, '#efe5d6', livHit);
+        tintFloor(L.livEndX, 0, L.balconyW, L.livD, '#e2ebf0', balcHit);
+        tintFloor(L.livEndX, L.livD, L.balconyW, L.foyerH, '#e5e7eb', balcHit);
 
-        // Ground shadow under apartment perimeter
-        if (!isSage) {
-          pushPoly([[ -L.bathW + 30, 28, -14], [L.livEndX + L.balconyW + 38, 28, -14], [L.livEndX + L.balconyW + 38, L.corrBottomY + 42, -14], [-L.bathW + 30, L.corrBottomY + 42, -14]], 'rgba(71, 85, 105, 0.13)', 'transparent', 1, 1500);
-        }
-
-        // Base Floor Slabs
-        addBox(-L.bathW - wt, -wt, -12, L.totalSpanW + wt * 2, L.corrBottomY + wt * 2, 12, '#d8d5ce', { bias: 1400 });
-        tintFloor(-L.bathW, 0, L.bathW, L.bathD, '#e3e8ec');                      // Bath
-        tintFloor(-L.bathW, L.bathD, L.bathW, L.corrBottomY - L.bathD, '#e7eee7'); // Kitchen
-        tintFloor(0, 0, L.subW, L.subD, '#f1e7d8');                               // Sublet
-        tintFloor(L.subW, 0, L.mateW, L.subD, '#f0e9df');                         // Roommate
-        tintFloor(0, L.subD, L.livX + L.alcW, L.corrW, '#ebe5dc');                // Corridor
-        tintFloor(L.livX, 0, L.livTotalW, L.livD, '#efe5d6');                     // Living
-        tintFloor(L.livEndX, 0, L.balconyW, L.livD, '#e2ebf0');                   // Balcony
-        tintFloor(L.livEndX, L.livD, L.balconyW, L.foyerH, '#e5e7eb');            // Storage shaft
-
-        // Floor tile grid across sublet & living
+        // Floor tile grid lines
         if (cam.grid3d) {
-          const gridStroke = isSage ? 'rgba(238,243,236,0.28)' : 'rgba(120,113,108,0.18)';
+          const gridStroke = isSage ? 'rgba(238,243,236,0.26)' : 'rgba(120,113,108,0.18)';
           for (let gx = 60.3; gx < L.subW; gx += 60.3) pushLine([gx, 0, 0.4], [gx, L.subD, 0.4], gridStroke, 1220, 0.6);
           for (let gy = 60.3; gy < L.subD; gy += 60.3) pushLine([0, gy, 0.4], [L.subW, gy, 0.4], gridStroke, 1220, 0.6);
           for (let gx = L.livX + 60.3; gx < L.livEndX; gx += 60.3) pushLine([gx, 0, 0.4], [gx, L.livD, 0.4], gridStroke, 1220, 0.6);
           for (let gy = 60.3; gy < L.livD; gy += 60.3) pushLine([L.livX, gy, 0.4], [L.livEndX, gy, 0.4], gridStroke, 1220, 0.6);
         }
 
-        // Back / Exterior Full Walls (cutaway keeps front walls low for clear interior view!)
-        const backH = rh;
-        // Long North wall across full apartment
-        addBox(-L.bathW - wt, -wt, 0, L.totalSpanW + wt * 2, wt, backH, wallCap, { bias: 700 });
-        // West exterior wall (bath + kitchen)
-        addBox(-L.bathW - wt, 0, 0, wt, L.corrBottomY, backH, wallCap, { bias: 700 });
-        // East exterior wall (balcony outer wall kept low when cutaway)
-        addBox(L.livEndX + L.balconyW, 0, 0, wt, L.corrBottomY, lowH, wallCap, { bias: 700 });
-        // South exterior wall (low cutaway so corridor & foyer open cleanly)
-        addBox(-L.bathW - wt, L.corrBottomY, 0, L.bathW + L.entryEndX + wt, wt, cam.cutaway ? 18 : rh, '#cfd5de', { bias: 700 });
-        // Interior partition walls (clean cutaway height when enabled)
-        addBox(0, 0, 0, wt * 0.75, L.subD, lowH, wallCap, { bias: 680 });                   // Bath/Sublet wet wall
-        addBox(-L.bathW, L.bathD, 0, L.bathW, wt * 0.65, lowH, wallCap, { bias: 680 });     // Bath/Kitchen
-        addBox(L.subW, 0, 0, wt * 0.75, L.subD, lowH, wallCap, { bias: 680 });              // Sublet/Roommate
-        addBox(L.livX, 0, 0, wt * 0.75, L.alcD, lowH, wallCap, { bias: 680 });              // Roommate/Living alcove
-        addBox(0, L.subD, 0, L.subW + L.mateW, wt * 0.75, lowH, wallCap, { bias: 680 });    // Corridor North wall
-        addBox(L.entryEndX, L.livD, 0, L.livEndX - L.entryEndX, wt * 0.75, lowH, wallCap, { bias: 680 }); // Living South wall
-        addBox(L.livEndX, 0, 0, wt * 0.6, L.livD, cam.cutaway ? 24 : rh, '#cbd5e1', { bias: 680 }); // Living/Balcony track curb
+        // ---- COMPLETE EXTERIOR & INTERIOR WALLS (ALL AT UNIFIED wallH!) ----
+        // 1. North Exterior Wall (continuous full span)
+        addSegmentedWall(-L.bathW - wt, -wt, L.livEndX + L.balconyW + wt, -wt, wt, 0, showN ? rh : lowPlinth, [], wallCap, { bias: 680, castShadow: showN, shadowClip: aptClip, sketchTicks: true });
 
-        // Bath & Kitchen simple architectural fixtures (matches Image 2 aesthetic!)
-        addBox(-L.bathW + 8, 12, 0, 58, 62, 85, '#e2e8f0');                  // Washer
-        addBox(-L.bathW + 82, 10, 0, 42, 60, 74, '#f1f5f9');                 // Toilet
-        addBox(-L.bathW + 10, L.bathD + 12, 0, 52, L.corrBottomY - L.bathD - 28, 78, '#d9e3d8'); // Kitchen counter
-        // Inset sink on counter
-        pushPoly([[-L.bathW+18, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+98, 78.6], [-L.bathW+18, L.bathD+98, 78.6]], '#f8fafc', draftStroke, 1, 200);
-        // Kitchen upper cabinet
-        addBox(-L.bathW + 8, L.bathD + 12, 145, 32, Math.min(130, L.corrBottomY - L.bathD - 36), 62, '#e2e8f0');
+        // 2. West Exterior Wall with Bathroom & Kitchen Windows + Sills + Lintels
+        const westOpenings = showW ? [
+          { start: 34, end: Math.min(L.bathD - 28, 122), zBottom: 118, zTop: Math.min(rh - 32, 198), kind: 'window' },
+          { start: L.bathD + 44, end: Math.min(L.corrBottomY - 34, L.bathD + 148), zBottom: 105, zTop: Math.min(rh - 30, 198), kind: 'window' },
+        ] : [];
+        addSegmentedWall(-L.bathW - wt, 0, -L.bathW - wt, L.corrBottomY, wt, 0, showW ? rh : lowPlinth, westOpenings, wallCap, { bias: 680, castShadow: showW, shadowClip: aptClip, hitAction: bathHit, sketchTicks: true });
 
-        // Live Sublet Bedroom & Public Living Room items!
-        const wFlags = { N: true, S: !cam.cutaway, E: true, W: !cam.cutaway };
-        drawSpaceItems(state.spaces.sublet, 0, 0, wFlags, false);
-        drawSpaceItems(state.spaces.living, L.livX, 0, wFlags, false);
+        // 3. East Exterior Wall (Balcony 105cm parapet + coping rail, storage shaft full wallH)
+        const parapetH = cam.cutaway && !showE ? lowPlinth : Math.min(rh, 105);
+        addSegmentedWall(L.livEndX + L.balconyW, 0, L.livEndX + L.balconyW, L.livD, wt, 0, parapetH, [], wallCap, { bias: 680, hitAction: balcHit });
+        // Balcony top coping rail
+        if (parapetH >= 90) {
+          addBox(L.livEndX + L.balconyW - 1, 0, parapetH, wt + 2, L.livD, 5, '#d5dade', { bias: 660, hitAction: balcHit });
+          // Drying rack bars overhead inside balcony
+          pushLine([L.livEndX + L.balconyW * 0.38, 22, rh - 18], [L.livEndX + L.balconyW * 0.38, L.livD - 22, rh - 18], draftStroke, 10, 1.3);
+          pushLine([L.livEndX + L.balconyW * 0.68, 22, rh - 18], [L.livEndX + L.balconyW * 0.68, L.livD - 22, rh - 18], draftStroke, 10, 1.3);
+        }
+        // Storage shaft East & South outer walls (full height when not cutaway-facing)
+        addSegmentedWall(L.livEndX + L.balconyW, L.livD, L.livEndX + L.balconyW, L.corrBottomY, wt, 0, showE ? rh : lowPlinth, [], wallCap, { bias: 680, hitAction: balcHit });
+        addSegmentedWall(L.livEndX, L.corrBottomY, L.livEndX + L.balconyW + wt, L.corrBottomY, wt, 0, showS ? rh : lowPlinth, [], wallCap, { bias: 680, hitAction: balcHit });
 
-        // Callouts for Whole Apartment 3D
-        callouts.push({ anchor: [L.subW * 0.5, L.subD * 0.45, 70], offset: [-45, -72], text: `分租 ${L.subW}×${L.subD}cm`, action: (ev) => openRoomDimsPopover(ev, 'sublet') });
-        callouts.push({ anchor: [L.subW + L.mateW * 0.5, L.subD * 0.5, 45], offset: [0, -78], text: `室友房 ${L.mateW}×${L.subD}cm`, action: (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整室友房寬度 (cm)', fields: [{ key: 'mateW', label: '室友房寬', value: L.a.mateW, min: 180, max: 700, step: 1 }], onApply: v => Object.assign(L.a, v) }) });
-        callouts.push({ anchor: [L.livX + L.livTotalW * 0.5, L.livD * 0.4, 70], offset: [45, -75], text: `公共客廳 ${L.livTotalW}×${L.livD}cm`, action: (ev) => openRoomDimsPopover(ev, 'living') });
-        callouts.push({ anchor: [L.subW * 0.8, L.subD + L.corrW * 0.5, 16], offset: [-10, 42], text: `走廊淨寬 ${L.corrW}cm`, action: (ev) => openCmPopover({ clientX: ev.clientX, clientY: ev.clientY, title: '調整走廊淨寬 (cm)', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200, step: 1 }], onApply: v => Object.assign(L.a, v) }) });
+        // 4. South Exterior Wall (corridor & kitchen bottom)
+        addSegmentedWall(-L.bathW - wt, L.corrBottomY, L.entryEndX, L.corrBottomY, wt, 0, showS ? rh : lowPlinth, [], wallCap, { bias: 680, castShadow: showS, shadowClip: aptClip });
+
+        // 5. Foyer Step Wall (west side of living foyer, x = entryEndX)
+        addSegmentedWall(L.entryEndX, L.livD, L.entryEndX, L.corrBottomY, 10, 0, showS ? rh : Math.min(rh, 120), [], wallCap, { bias: 660 });
+
+        // 6. Bath / Sublet Wet Partition Wall (full unified wallH!)
+        addSegmentedWall(-5, 0, -5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, sketchTicks: true });
+
+        // 7. Bath / Kitchen Partition Wall with Bathroom Doorway + Lintel
+        addSegmentedWall(-L.bathW, L.bathD - 5, 0, L.bathD - 5, 10, 0, rh, [
+          { start: L.bathW - 92, end: L.bathW - 14, zBottom: 0, zTop: Math.min(rh - 24, 202), kind: 'door' },
+        ], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, hitAction: bathHit });
+
+        // 8. Kitchen / Corridor Archway Lintel (overhead header spanning open 85cm passage)
+        addSegmentedWall(-5, L.subD, -5, L.corrBottomY, 10, 0, rh, [
+          { start: 0, end: L.corrW, zBottom: 0, zTop: Math.min(rh - 26, 206), kind: 'arch' },
+        ], wallCap, { bias: 640 });
+
+        // 9. Sublet / Roommate Partition Wall (full unified wallH!)
+        addSegmentedWall(L.subW - 5, 0, L.subW - 5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, sketchTicks: true });
+
+        // 10. Corridor North Wall with Sublet Doorway + Lintel AND Roommate Doorway + Lintel!
+        const rmDoor = ensureRoommateItems().find(it => it.type === 'door');
+        const rmDoorStart = rmDoor ? (L.subW + Math.max(0, Math.min(L.mateW - rmDoor.w, rmDoor.x))) : (L.subW + L.mateW - 102);
+        const rmDoorEnd = rmDoorStart + (rmDoor ? rmDoor.w : 84);
+        const corrWallH = showS ? rh : Math.min(rh, 128);
+        addSegmentedWall(0, L.subD - 5, L.subW + L.mateW, L.subD - 5, 10, 0, corrWallH, [
+          { start: L.doorX, end: L.doorX + L.doorW, zBottom: 0, zTop: Math.min(corrWallH - 6, 202), kind: 'door' },
+          { start: rmDoorStart, end: rmDoorEnd, zBottom: 0, zTop: Math.min(corrWallH - 6, 202), kind: 'door' },
+        ], wallCap, { bias: 635, castShadow: true, shadowClip: aptClip });
+
+        // 11. Roommate East Wall (full unified wallH!) + NW high-white-cabinet alcove return wall
+        addSegmentedWall(L.livX - 5, 0, L.livX - 5, L.subD, 10, 0, rh, [], wallCap, { bias: 640, castShadow: true, shadowClip: aptClip, sketchTicks: true });
+        if (L.alcW > 0 && L.alcD > 0) {
+          addSegmentedWall(L.livX + L.alcW - 4, 0, L.livX + L.alcW - 4, L.alcD, 8, 0, rh, [], wallCap, { bias: 635 });
+          addBox(L.livX + 5, 2, 0, Math.max(10, L.alcW - 10), Math.max(10, L.alcD - 4), Math.min(rh, 215), '#f1f5f9', { bias: 580, hitAction: livHit, sketchTicks: true });
+        }
+
+        // 12. Living / Balcony Wall with wide Sliding Glass Door Opening + Overhead Lintel
+        addSegmentedWall(L.livEndX - 5, 0, L.livEndX - 5, L.livD, 10, 0, showE ? rh : Math.min(rh, 128), [
+          { start: 26, end: Math.max(60, L.livD - 26), zBottom: 0, zTop: Math.min(rh - 22, 214), kind: 'sliding' },
+        ], wallCap, { bias: 630, hitAction: balcHit });
+
+        // 13. Living South Wall with Main Entry Door Opening + Lintel
+        const livSouthH = showS ? rh : Math.min(rh, 118);
+        addSegmentedWall(L.entryEndX, L.livD - 5, L.livEndX, L.livD - 5, 10, 0, livSouthH, [
+          { start: 14, end: 102, zBottom: 0, zTop: Math.min(livSouthH - 6, 204), kind: 'door' },
+        ], wallCap, { bias: 630, castShadow: true, shadowClip: aptClip });
+
+        // 14. Storage Shaft West Wall (separating living/foyer from shaft)
+        addSegmentedWall(L.livEndX - 5, L.livD, L.livEndX - 5, L.corrBottomY, 10, 0, showE ? rh : Math.min(rh, 128), [], wallCap, { bias: 635, hitAction: balcHit });
+
+        // Bath & Kitchen fixtures (with cast shadows!)
+        addProjectedShadow(-L.bathW + 8, 12, 0, 58, 62, 85, 0.28, aptClip);
+        addBox(-L.bathW + 8, 12, 0, 58, 62, 85, '#e2e8f0', { hitAction: bathHit, sketchTicks: true });
+        addBox(-L.bathW + 82, 10, 0, 42, 60, 74, '#f1f5f9', { hitAction: bathHit });
+        addBox(-L.bathW + 10, L.bathD + 12, 0, 52, Math.max(40, L.corrBottomY - L.bathD - 28), 78, '#d9e3d8', { hitAction: bathHit, sketchTicks: true });
+        pushPoly([[-L.bathW+18, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+48, 78.6], [-L.bathW+52, L.bathD+98, 78.6], [-L.bathW+18, L.bathD+98, 78.6]], isSage ? SAGE_HI : '#f8fafc', draftStroke, 1, 200);
+        addBox(-L.bathW + 8, L.bathD + 12, 145, 32, Math.min(130, Math.max(40, L.corrBottomY - L.bathD - 36)), 62, '#e2e8f0', { hitAction: bathHit });
+
+        // Live Sublet, Roommate & Public Living Room items!
+        const wFlags = { N: showN, S: showS, E: showE, W: showW };
+        drawSpaceItems(state.spaces.sublet, 0, 0, wFlags, false, '分租', { minX: 0, minY: 0, maxX: L.subW, maxY: L.subD });
+        drawSpaceItems({ room: { w: L.mateW, d: L.subD, h: rh }, items: ensureRoommateItems() }, L.subW, 0, wFlags, false, '室友房', { minX: L.subW, minY: 0, maxX: L.subW + L.mateW, maxY: L.subD });
+        drawSpaceItems(state.spaces.living, L.livX, 0, wFlags, false, '客廳', { minX: L.livX, minY: 0, maxX: L.livEndX, maxY: L.livD });
+
+        // Callouts for Whole Apartment 3D (double-clickable!)
+        callouts.push({ anchor: [L.subW * 0.5, L.subD * 0.45, 70], offset: [-50, -76], text: `分租 ${L.subW}×${L.subD} · H${rh}`, action: subHit });
+        callouts.push({ anchor: [L.subW + L.mateW * 0.5, L.subD * 0.45, 65], offset: [0, -82], text: `室友房 ${L.mateW}×${L.subD}cm`, action: mateHit });
+        callouts.push({ anchor: [L.livX + L.livTotalW * 0.5, L.livD * 0.4, 70], offset: [50, -76], text: `公共客廳 ${L.livTotalW}×${L.livD}cm`, action: livHit });
+        callouts.push({ anchor: [L.subW * 0.8, L.subD + L.corrW * 0.5, 16], offset: [-10, 42], text: `走廊淨寬 ${L.corrW}cm`, action: corrHit });
       }
 
-      // Painter's sort back-to-front
+      // Painter's sort back-to-front & record hit polygons
       faces.sort((a, b) => b.depth - a.depth);
+      last3dPolyHits = [];
       for (const f of faces) {
         if (f.custom) { f.custom(); continue; }
         if (f.line) {
+          if (f.stroke === 'transparent') continue;
           ctx.save();
           if (f.dash) ctx.setLineDash(f.dash);
           ctx.beginPath(); ctx.moveTo(f.line[0].x, f.line[0].y); ctx.lineTo(f.line[1].x, f.line[1].y);
-          ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lw || 1; ctx.stroke();
+          ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lw || 1; ctx.lineCap = 'round'; ctx.stroke();
           ctx.restore();
         } else {
           ctx.save(); ctx.globalAlpha = f.alpha; ctx.beginPath();
@@ -4259,6 +4863,7 @@
           if (f.fill !== 'transparent') { ctx.fillStyle = f.fill; ctx.fill(); }
           if (f.stroke !== 'transparent') { ctx.strokeStyle = f.stroke; ctx.lineWidth = f.lw || 1; ctx.lineJoin = 'round'; ctx.stroke(); }
           ctx.restore();
+          if (f.hitAction) last3dPolyHits.push({ ps: f.ps, action: f.hitAction });
         }
       }
 
@@ -4272,27 +4877,24 @@
           const lx = Math.max(92, Math.min(W - 92, p.x + c.offset[0]));
           const ly = Math.max(28, Math.min(H - 36, p.y + c.offset[1]));
           const midX = lx + (p.x < lx ? -16 : 16);
-          // Dashed leader line
           ctx.beginPath();
           ctx.setLineDash([4, 3]);
-          ctx.strokeStyle = isSage ? 'rgba(238,243,236,0.85)' : 'rgba(71,85,105,0.68)';
+          ctx.strokeStyle = isSage ? 'rgba(238,243,236,0.88)' : 'rgba(71,85,105,0.68)';
           ctx.lineWidth = 1.1;
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(midX, ly);
           ctx.lineTo(lx, ly);
           ctx.stroke();
           ctx.setLineDash([]);
-          // Anchor dot
           ctx.beginPath(); ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
           ctx.fillStyle = isSage ? SAGE_LINE : '#334155'; ctx.fill();
-          // Stadium pill
           const tw = ctx.measureText(c.text).width + 20;
           const th = 24;
           const rx = Math.max(8, Math.min(W - tw - 8, lx - tw / 2));
           const ry = ly - th / 2;
           ctx.beginPath();
           ctx.roundRect(rx, ry, tw, th, 12);
-          ctx.fillStyle = isSage ? 'rgba(131,155,123,0.92)' : 'rgba(255,255,255,0.92)';
+          ctx.fillStyle = isSage ? 'rgba(104,128,96,0.94)' : 'rgba(255,255,255,0.92)';
           ctx.fill();
           ctx.strokeStyle = isSage ? SAGE_LINE : 'rgba(100,116,139,0.55)';
           ctx.lineWidth = 1.1;
@@ -4335,8 +4937,12 @@
       const rect = c3d.getBoundingClientRect();
       const sx = (e.clientX - rect.left) * (c3d.width / rect.width);
       const sy = (e.clientY - rect.top) * (c3d.height / rect.height);
-      const hit = last3dCalloutHits.find(h => sx >= h.x && sx <= h.x + h.w && sy >= h.y && sy <= h.y + h.h);
-      if (hit && hit.action) hit.action(e);
+      const callHit = last3dCalloutHits.find(h => sx >= h.x && sx <= h.x + h.w && sy >= h.y && sy <= h.y + h.h);
+      if (callHit && callHit.action) { callHit.action(e); return; }
+      for (let i = last3dPolyHits.length - 1; i >= 0; i--) {
+        const ph = last3dPolyHits[i];
+        if (pointInPoly2D(sx, sy, ph.ps)) { ph.action(e); return; }
+      }
     });
 
     // ============ RENDER WHOLE APARTMENT (REAL CM SCALE + LIVE DUAL FURNITURE) ============
@@ -4344,7 +4950,7 @@
       bath: { title: '衛浴 + 洗衣機', body: '<p>配置滾筒洗衣機、西側對外氣窗、馬桶、懸空洗手台與乾濕分離淋浴間。</p><p><strong>提醒：</strong>淋浴濕區緊鄰分租房西牆北段，建議維持通風與除濕。</p>' },
       kitchen: { title: '廚房', body: '<p>位於走廊西端（85cm 通道盡頭），含系統廚櫃、水槽與爐具區。</p>' },
       sublet: { title: '分租房間（可進入 2D/3D 編輯）', editSpace: 'sublet', body: () => `<p>目前設定：<strong>${state.spaces.sublet.room.w} × ${state.spaces.sublet.room.d} × ${state.spaces.sublet.room.h} cm</strong>（${state.spaces.sublet.items.length} 件物件）。</p><p>走廊側 <code>337 + 86（門）= 423 cm</code>，預設採用 422 × 302 cm。</p>` },
-      roommate: { title: '室友房（鄰房參考區）', body: '<p>位於走廊中段北側（<code>333 + 68 = 401 cm</code>），參考尺寸約 <strong>401 × 302–309 cm</strong>。</p>' },
+      roommate: { title: '室友房（休閒臥室配置）', body: () => `<p>位於走廊中段北側（參考寬 <strong>${ensureApt().mateW} cm</strong>），已配置 <strong>小圓型沙發、立式 42 吋電視、圓形編織毯、日式單人臥榻、開放衣架與氛圍立燈</strong>。</p><p>點兩下全戶圖上的任意室友房家具或牆面，即可直接調整名稱與公分數！</p>` },
       corridor: { title: '走廊通道', body: '<p>淨寬 <strong>85 cm</strong>、南側連續長牆 <strong>918 cm</strong>，串聯客廳、臥室與廚衛。</p>' },
       living: { title: '公共客廳（可進入 2D/3D 編輯）', editSpace: 'living', body: () => `<p>目前設定：<strong>${state.spaces.living.room.w} × ${state.spaces.living.room.d} × ${state.spaces.living.room.h} cm</strong>（${state.spaces.living.items.length} 件物件）。</p><p>整合西北高白櫃凹槽 <code>56×119cm</code> 與櫃東淨牆 <code>442cm</code>，東側接陽台落地門 <code>283cm</code>。</p>` },
       balcony: { title: '陽台', body: '<p>接於客廳東側 <strong>283 cm</strong> 落地拉門外，附雙開窗簾、曬衣區與南側儲藏管道區。</p>' },
@@ -4385,6 +4991,7 @@
         { k: '客廳南牆淨長', val: `${L.livSouthW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整客廳南牆淨長 (cm)', fields: [{ key: 'livSouthW', label: '南牆淨長', value: L.a.livSouthW, min: 150, max: L.livTotalW, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
         { k: '衛浴寬×深', val: `${L.bathW} × ${L.bathD} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整衛浴尺寸 (cm)', fields: [{ key: 'bathW', label: '衛浴寬', value: L.a.bathW, min: 120, max: 400, step: 1 }, { key: 'bathD', label: '衛浴深', value: L.a.bathD, min: 100, max: L.corrBottomY - 100, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
         { k: '陽台深度', val: `${L.balconyW} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整陽台深度 (cm)', fields: [{ key: 'balconyW', label: '陽台深', value: L.a.balconyW, min: 60, max: 300, step: 1 }], onApply: v => Object.assign(L.a, v) }) },
+        { k: '全戶統一牆高', val: `${Math.round(L.a.wallH || L.subRoom.h)} cm`, fn: e => openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整全戶統一牆高 H (cm)', fields: [{ key: 'wallH', label: '牆高 H', value: L.a.wallH || L.subRoom.h, min: 180, max: 500, step: 0.5 }], onApply: v => { if (v.wallH !== undefined) setUnifiedWallHeight(v.wallH); } }) },
         { k: '全戶參考總長', val: `${L.totalSpanW} cm`, fn: e => openRoomDimsPopover(e, 'sublet') },
       ];
       tbl.innerHTML = '';
@@ -4412,9 +5019,29 @@
       const livingPts = `${L.livX},0 ${L.livEndX},0 ${L.livEndX},${L.livD} ${L.livX},${L.livD} ${L.livX},0`;
 
       // Base room fills (100% flush alignment — ZERO gaps or slant!)
+      const openAptZoneEditor = (k, e) => {
+        if (k === 'sublet' || k === 'living') { openRoomDimsPopover(e, k); return; }
+        if (k === 'bath' || k === 'kitchen') {
+          openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整衛浴與廚房區尺寸 (cm)', fields: [{ key: 'bathW', label: '寬 W', value: L.a.bathW, min: 120, max: 400 }, { key: 'bathD', label: '衛浴深', value: L.a.bathD, min: 100, max: L.corrBottomY - 100 }], onApply: v => Object.assign(L.a, v) });
+          return;
+        }
+        if (k === 'roommate') {
+          openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整室友房寬度與牆高 (cm)', fields: [{ key: 'mateW', label: '室友房寬', value: L.a.mateW, min: 180, max: 700 }, { key: 'wallH', label: '全戶牆高', value: L.a.wallH || L.subRoom.h, min: 180, max: 500 }], onApply: v => { if (v.mateW !== undefined) L.a.mateW = v.mateW; if (v.wallH !== undefined) setUnifiedWallHeight(v.wallH); } });
+          return;
+        }
+        if (k === 'corridor') {
+          openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整走廊淨寬 (cm)', fields: [{ key: 'corrW', label: '走廊淨寬', value: L.a.corrW, min: 60, max: 200 }], onApply: v => Object.assign(L.a, v) });
+          return;
+        }
+        if (k === 'balcony') {
+          openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整陽台深度 (cm)', fields: [{ key: 'balconyW', label: '陽台深', value: L.a.balconyW, min: 60, max: 300 }], onApply: v => Object.assign(L.a, v) });
+        }
+      };
       const addRoomRect = (k, x, y, w, h, fill, stroke, sw) => {
         const r = el('rect', { x, y, width: w, height: h, fill, 'fill-opacity': (k === 'sublet' || k === 'living') ? '0.18' : '0.13', stroke, 'stroke-width': sw, class: 'cursor-pointer' });
+        r.appendChild(el('title', {}, '點一下看說明 · 點兩下調整尺寸'));
         r.addEventListener('click', () => showAptDetail(k));
+        r.addEventListener('dblclick', (e) => { e.stopPropagation(); openAptZoneEditor(k, e); });
         svg.appendChild(r);
       };
       addRoomRect('bath', -L.bathW, 0, L.bathW, L.bathD, '#94a3b8', '#64748b', 3);
@@ -4429,6 +5056,7 @@
         fill: '#eab308', 'fill-opacity': '0.10', class: 'cursor-pointer',
       });
       corrBg.addEventListener('click', () => showAptDetail('corridor'));
+      corrBg.addEventListener('dblclick', (e) => { e.stopPropagation(); openAptZoneEditor('corridor', e); });
       svg.appendChild(corrBg);
 
       // Living room unified L-block (includes NW alcove cleanly)
@@ -4437,40 +5065,60 @@
         fill: '#3b82f6', 'fill-opacity': '0.17', stroke: '#2563eb', 'stroke-width': 3.5, class: 'cursor-pointer',
       });
       livPoly.addEventListener('click', () => showAptDetail('living'));
+      livPoly.addEventListener('dblclick', (e) => { e.stopPropagation(); openAptZoneEditor('living', e); });
       svg.appendChild(livPoly);
 
-      // NW cabinet alcove dashed guide
+      // NW cabinet alcove dashed guide (double-clickable!)
       if (L.alcW > 0 && L.alcD > 0) {
-        svg.appendChild(el('rect', { x: L.livX, y: 0, width: L.alcW, height: L.alcD, fill: '#64748b', 'fill-opacity': '0.18', stroke: '#475569', 'stroke-dasharray': '8,6', 'stroke-width': 2.2 }));
+        const alcRect = el('rect', { x: L.livX, y: 0, width: L.alcW, height: L.alcD, fill: '#64748b', 'fill-opacity': '0.18', stroke: '#475569', 'stroke-dasharray': '8,6', 'stroke-width': 2.2, class: 'cursor-pointer' });
+        alcRect.appendChild(el('title', {}, '點兩下調整高白櫃凹槽 (cm)'));
+        alcRect.addEventListener('dblclick', (e) => { e.stopPropagation(); openCmPopover({ clientX: e.clientX, clientY: e.clientY, title: '調整高白櫃凹槽 (cm)', fields: [{ key: 'alcW', label: '凹槽寬', value: L.a.alcW, min: 0, max: 200 }, { key: 'alcD', label: '凹槽深', value: L.a.alcD, min: 0, max: L.livD - 60 }], onApply: v => Object.assign(L.a, v) }); });
+        svg.appendChild(alcRect);
       }
 
-      // Live dual-space mini furniture layer clipped accurately to room walls
+      // Live triple-space mini furniture layer (sublet + roommate + living), all dblclickable!
       if (showFurn) {
         const defs = el('defs');
         const cs = el('clipPath', { id: 'clip-apt-sublet' });
         cs.appendChild(el('rect', { x: 0, y: 0, width: L.subW, height: L.subD }));
+        const cm = el('clipPath', { id: 'clip-apt-mate' });
+        cm.appendChild(el('rect', { x: L.subW, y: 0, width: L.mateW, height: L.subD }));
         const cl = el('clipPath', { id: 'clip-apt-living' });
         cl.appendChild(el('rect', { x: L.livX, y: 0, width: L.livTotalW, height: L.livD }));
-        defs.appendChild(cs); defs.appendChild(cl);
+        defs.appendChild(cs); defs.appendChild(cm); defs.appendChild(cl);
         svg.appendChild(defs);
-        const drawMini = (items, ox, oy, clipId) => {
-          const mg = el('g', { opacity: '0.62', 'pointer-events': 'none', 'clip-path': `url(#${clipId})` });
+        const drawMini = (items, ox, oy, clipId, prefix) => {
+          const mg = el('g', { opacity: '0.78', 'clip-path': `url(#${clipId})` });
           items.forEach(it => {
             if (it.layer === 'ceiling' || it.type === 'outlet' || it.type === 'switch' || it.type === 'door' || it.type === 'slidingDoor') return;
-            mg.appendChild(el('rect', {
-              x: ox + it.x, y: oy + it.y, width: it.w, height: it.d,
-              fill: it.color, 'fill-opacity': it.type === 'rug' ? '0.32' : '0.78',
-              stroke: '#334155', 'stroke-width': 1.8,
-            }));
+            const isRound = it.type === 'circleRug' || it.type === 'roundSofa' || it.type === 'circle' || it.type === 'floorLamp';
+            const shape = isRound
+              ? el('ellipse', {
+                  cx: ox + it.x + it.w / 2, cy: oy + it.y + it.d / 2, rx: it.w / 2, ry: it.d / 2,
+                  fill: it.color, 'fill-opacity': it.type === 'circleRug' ? '0.38' : '0.86',
+                  stroke: '#334155', 'stroke-width': 1.8, class: 'cursor-pointer',
+                })
+              : el('rect', {
+                  x: ox + it.x, y: oy + it.y, width: it.w, height: it.d, rx: it.type === 'chair' ? 6 : 2,
+                  fill: it.color, 'fill-opacity': it.type === 'rug' ? '0.32' : '0.82',
+                  stroke: '#334155', 'stroke-width': 1.8, class: 'cursor-pointer',
+                });
+            shape.appendChild(el('title', {}, `[${prefix}] ${it.label} — 點兩下直接編輯名稱與尺寸`));
+            shape.addEventListener('dblclick', (e) => { e.stopPropagation(); openItemPopover(e, it, `[${prefix}] `); });
+            mg.appendChild(shape);
           });
           svg.appendChild(mg);
         };
-        drawMini(state.spaces.sublet.items, 0, 0, 'clip-apt-sublet');
-        drawMini(state.spaces.living.items, L.livX, 0, 'clip-apt-living');
+        drawMini(state.spaces.sublet.items, 0, 0, 'clip-apt-sublet', '分租');
+        drawMini(ensureRoommateItems(), L.subW, 0, 'clip-apt-mate', '室友房');
+        drawMini(state.spaces.living.items, L.livX, 0, 'clip-apt-living', '客廳');
       }
 
-      // Utility / Storage box (flush with balcony & corridor bottom)
-      svg.appendChild(el('rect', { x: L.livEndX, y: L.foyerY, width: L.balconyW, height: L.foyerH, fill: '#f1f5f9', 'fill-opacity': '0.5', stroke: '#64748b', 'stroke-width': 2.5 }));
+      // Utility / Storage box (double-clickable!)
+      const shaftRect = el('rect', { x: L.livEndX, y: L.foyerY, width: L.balconyW, height: L.foyerH, fill: '#f1f5f9', 'fill-opacity': '0.5', stroke: '#64748b', 'stroke-width': 2.5, class: 'cursor-pointer' });
+      shaftRect.appendChild(el('title', {}, '點兩下調整管道/儲藏區寬度 (cm)'));
+      shaftRect.addEventListener('dblclick', (e) => { e.stopPropagation(); openAptZoneEditor('balcony', e); });
+      svg.appendChild(shaftRect);
       svg.appendChild(el('line', { x1: L.livEndX, y1: L.foyerY, x2: L.livEndX + L.balconyW, y2: L.corrBottomY, stroke: '#94a3b8', 'stroke-width': 1.8 }));
       svg.appendChild(el('line', { x1: L.livEndX + L.balconyW, y1: L.foyerY, x2: L.livEndX, y2: L.corrBottomY, stroke: '#94a3b8', 'stroke-width': 1.8 }));
       svg.appendChild(el('text', { x: L.livEndX + L.balconyW / 2, y: L.foyerY + L.foyerH / 2 + 6, 'text-anchor': 'middle', 'font-size': 18, fill: 'var(--foreground)', style: titleHalo }, '管道/儲藏'));
@@ -4570,7 +5218,14 @@
 
     // ============ TABS, LAYERS & ROOM PRESETS ============
     function syncLayerBtns() {
+      const isCeil = state.editLayer === 'ceiling';
       document.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('active', b.getAttribute('data-layer') === state.editLayer));
+      const lblGrid = document.getElementById('lbl-edit-grid');
+      if (lblGrid) lblGrid.classList.toggle('hidden', !isCeil);
+      const gridFields = document.getElementById('room-grid-fields');
+      if (gridFields) gridFields.classList.toggle('hidden', !isCeil);
+      const roomTitle = document.getElementById('room-card-title');
+      if (roomTitle) roomTitle.textContent = isCeil ? '空間尺寸與天花輕鋼架' : '空間格局尺寸';
     }
     document.querySelectorAll('[data-layer]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -5051,9 +5706,16 @@
 
     // Theme toggle (persisted locally)
     const themeBtn = document.getElementById('btn-theme-toggle');
+    function postThemeToParent() {
+      if (window.parent && window.parent !== window) {
+        const isLight = document.documentElement.classList.contains('light');
+        window.parent.postMessage({ type: 'DDS_THEME_CHANGE', theme: isLight ? 'light' : 'dark' }, '*');
+      }
+    }
     function syncThemeBtn() {
       const isLight = document.documentElement.classList.contains('light');
       if (themeBtn) themeBtn.textContent = isLight ? '🌙 深色模式' : '☀️ 淺色模式';
+      postThemeToParent();
     }
     try {
       const savedTheme = localStorage.getItem(THEME_KEY);
@@ -5068,6 +5730,12 @@
         syncThemeBtn();
         window.dispatchEvent(new Event('themechange'));
       });
+    }
+    // Show standalone full-window button ONLY when embedded inside an iframe
+    const standaloneBtn = document.getElementById('btn-open-standalone');
+    if (standaloneBtn && window.parent && window.parent !== window) {
+      standaloneBtn.classList.remove('hidden');
+      standaloneBtn.href = window.location.href;
     }
 
     window.addEventListener('themechange', () => render3D());
@@ -5098,8 +5766,8 @@
         const ro = new ResizeObserver(postHeight);
         ro.observe(document.body);
       }
-      window.addEventListener('load', postHeight);
-      setTimeout(postHeight, 150);
+      window.addEventListener('load', () => { postThemeToParent(); postHeight(); });
+      setTimeout(() => { postThemeToParent(); postHeight(); }, 150);
     }
   })();
   </script>
